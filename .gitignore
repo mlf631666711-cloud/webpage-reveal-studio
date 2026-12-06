@@ -1,0 +1,12 @@
+# Local webpage captures & rendered archives
+captures/
+output/
+*.mp4
+*.webm
+*.mov
+
+# Dependencies & OS clutter
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

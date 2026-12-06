@@ -1,0 +1,27 @@
+{
+  "name": "webpage-reveal-studio",
+  "version": "1.0.0",
+  "description": "Zero-dependency URL-to-Webpage Motion Showcase Studio: 25 deterministic 60fps animations (Wireframe / Liquid Glass / Deconstruct / Cinema Camera / Reveal) with Visual Highlight Director.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build.mjs",
+    "capture": "node capture.mjs",
+    "export": "node export-video.mjs"
+  },
+  "keywords": [
+    "webpage-animation",
+    "motion-design",
+    "wireframe-reveal",
+    "liquid-glass",
+    "product-showcase",
+    "headless-chrome",
+    "zero-dependency",
+    "video-export"
+  ],
+  "author": "Xian Fish <mlf631666711-cloud>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
