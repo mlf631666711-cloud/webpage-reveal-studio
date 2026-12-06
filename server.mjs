@@ -12,10 +12,27 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { captureWebpage, loadCapturePayload } from './capture.mjs';
 import { buildShowcase, findLatestCaptureDir } from './build.mjs';
+import { renderEffectVideo } from './export-video.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 4188);
+const VIDEOS_DIR = path.join(__dirname, 'output', 'videos');
+
+let exportJob = { status: 'idle', phase: 'idle', percent: 0, frame: 0, totalFrames: 0, etaSec: 0, message: '', result: null, error: null };
+let exportAbort = null;
+
+function listExportedVideos() {
+  if (!fs.existsSync(VIDEOS_DIR)) return [];
+  return fs.readdirSync(VIDEOS_DIR)
+    .filter((f) => /\.(mp4|mov|webm)$/i.test(f))
+    .map((name) => {
+      const st = fs.statSync(path.join(VIDEOS_DIR, name));
+      return { name, bytes: st.size, mtime: st.mtimeMs, url: '/api/exports/' + encodeURIComponent(name) };
+    })
+    .sort((a, b) => b.mtime - a.mtime)
+    .slice(0, 20);
+}
 
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
@@ -192,6 +209,129 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    if (req.method === 'GET' && pathname === '/api/export/status') {
+      return sendJson(res, 200, { job: exportJob, videos: listExportedVideos() });
+    }
+
+    if (req.method === 'POST' && pathname === '/api/export/cancel') {
+      if (exportAbort) {
+        exportAbort.abort();
+        exportJob = { ...exportJob, status: 'cancelled', phase: 'cancelled', message: '正在取消渲染...' };
+      }
+      return sendJson(res, 200, { ok: true, job: exportJob });
+    }
+
+    if (req.method === 'POST' && pathname === '/api/export') {
+      if (exportJob.status === 'running') {
+        return sendJson(res, 429, { error: '已有视频正在渲染中，请稍候或先取消当前任务' });
+      }
+      const body = await readJsonBody(req);
+      const slug = String(body.slug || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      const effect = String(body.effect || '21');
+      const resPreset = String(body.res || '1080p');
+      const format = String(body.format || 'mp4');
+      const fps = Number(body.fps || 60);
+      const stageMode = String(body.stageMode || 'auto');
+
+      // 为选定站点准备精确的渲染输入 HTML（支持多站点切换后精准渲染）
+      let htmlPath = path.join(__dirname, 'index.html');
+      if (slug) {
+        const capDir = path.join(__dirname, 'captures', slug);
+        if (fs.existsSync(path.join(capDir, 'manifest.json'))) {
+          const payload = loadCapturePayload(capDir);
+          const tmpHtml = path.join(__dirname, 'output', `${slug}.html`);
+          buildShowcase(payload, { outPath: tmpHtml });
+          htmlPath = tmpHtml;
+        }
+      }
+
+      exportAbort = new AbortController();
+      exportJob = {
+        status: 'running',
+        phase: 'launching',
+        percent: 1,
+        frame: 0,
+        totalFrames: 0,
+        etaSec: 0,
+        message: '正在启动 60fps 渲染引擎...',
+        result: null,
+        error: null,
+      };
+
+      console.log(`\n[export] 开始后台渲染: effect=${effect} res=${resPreset} format=${format} fps=${fps}`);
+      renderEffectVideo({
+        effect,
+        res: resPreset,
+        format,
+        fps,
+        stageMode,
+        htmlPath,
+        highlight: body.highlight,
+        rois: body.rois,
+        signal: exportAbort.signal,
+        onProgress: (p) => {
+          exportJob = { ...exportJob, status: 'running', ...p };
+        },
+      }).then((result) => {
+        exportJob = {
+          status: 'done',
+          phase: 'done',
+          percent: 100,
+          frame: exportJob.totalFrames,
+          totalFrames: exportJob.totalFrames,
+          etaSec: 0,
+          message: '视频渲染完成！',
+          result: { ...result, url: '/api/exports/' + encodeURIComponent(result.fileName) },
+          error: null,
+        };
+        exportAbort = null;
+        console.log(`[export] 渲染完成: ${result.fileName} (${(result.bytes / 1024 / 1024).toFixed(2)} MB)`);
+      }).catch((err) => {
+        const aborted = exportAbort?.signal?.aborted;
+        exportJob = {
+          status: aborted ? 'cancelled' : 'error',
+          phase: aborted ? 'cancelled' : 'error',
+          percent: 0,
+          frame: 0,
+          totalFrames: 0,
+          etaSec: 0,
+          message: aborted ? '已取消渲染' : ('渲染失败: ' + (err.message || err)),
+          result: null,
+          error: err.message || String(err),
+        };
+        exportAbort = null;
+        console.error('[export] 渲染终止:', err.message);
+      });
+
+      return sendJson(res, 202, { ok: true, job: exportJob });
+    }
+
+    if (req.method === 'GET' && pathname.startsWith('/api/exports/')) {
+      const fileName = path.basename(decodeURIComponent(pathname.slice('/api/exports/'.length)));
+      const fullPath = path.resolve(VIDEOS_DIR, fileName);
+      if (!fullPath.startsWith(path.resolve(VIDEOS_DIR) + path.sep) || !fs.existsSync(fullPath)) {
+        return sendJson(res, 404, { error: '找不到该导出视频文件' });
+      }
+      const stat = fs.statSync(fullPath);
+      const mime = fileName.endsWith('.mov') ? 'video/quicktime' : (fileName.endsWith('.webm') ? 'video/webm' : 'video/mp4');
+      res.writeHead(200, {
+        'Content-Type': mime,
+        'Content-Length': stat.size,
+        'Content-Disposition': `attachment; filename="${encodeURIComponent(fileName)}"`,
+        'Cache-Control': 'no-store',
+      });
+      return fs.createReadStream(fullPath).pipe(res);
+    }
+
+    if (req.method === 'DELETE' && pathname.startsWith('/api/exports/')) {
+      const fileName = path.basename(decodeURIComponent(pathname.slice('/api/exports/'.length)));
+      const fullPath = path.resolve(VIDEOS_DIR, fileName);
+      if (fullPath.startsWith(path.resolve(VIDEOS_DIR) + path.sep) && fs.existsSync(fullPath)) {
+        fs.unlinkSync(fullPath);
+      }
+      return sendJson(res, 200, { ok: true, videos: listExportedVideos() });
+    }
+
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
       const indexPath = path.join(__dirname, 'index.html');
       if (!fs.existsSync(indexPath)) {
@@ -215,6 +355,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`\n✦ 网页展示动画工作台已启动: http://127.0.0.1:${PORT}`);
-  console.log(`  在页面顶部输入任意 URL 即可自动抓取并实时刷新 5 种网页展开动效！\n`);
+  console.log(`\n✦ Halo Stage 网页展示动画工作台已启动: http://127.0.0.1:${PORT}`);
+  console.log(`  支持 25 式高清动效 · 全页高光自定义 · 4K/1080P MP4 & 带 Alpha 透明底 MOV 视频渲染导出！\n`);
 });

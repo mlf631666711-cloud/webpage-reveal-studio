@@ -513,6 +513,66 @@ body.cinema .d-btn{background:rgba(255,255,255,.10);border-color:rgba(255,255,25
 .cinema-exit{display:none;position:fixed;right:20px;top:18px;z-index:90}
 body.cinema .cinema-exit{display:inline-flex}
 
+/* Alpha 透明底实时棋盘格预览 & 无损透明通道导出 */
+.stage-box.alpha-preview{
+  background-color:#151d24;
+  background-image:linear-gradient(45deg,#222d36 25%,transparent 25%,transparent 75%,#222d36 75%),
+    linear-gradient(45deg,#222d36 25%,transparent 25%,transparent 75%,#222d36 75%);
+  background-size:20px 20px;background-position:0 0,10px 10px;
+}
+html.alpha-export,body.alpha-export,
+body.alpha-export .main-board,body.alpha-export .stage-wrap,body.alpha-export .stage-box{
+  background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+}
+
+/* ============ 液态玻璃视频渲染导出弹层 (4K / 1080P / MP4 / Alpha MOV) ============ */
+.exp-panel{
+  width:min(760px,95vw);max-height:88vh;border-radius:28px;padding:20px 22px;
+  background:linear-gradient(168deg,rgba(252,255,254,.96) 0%,rgba(241,250,248,.94) 100%);
+  border:1px solid #fff;-webkit-backdrop-filter:blur(34px) saturate(1.35);backdrop-filter:blur(34px) saturate(1.35);
+  box-shadow:inset 0 1px 0 #fff, 0 34px 86px rgba(10,32,38,.34);color:#0E2328;
+  display:flex;flex-direction:column;gap:14px;animation:popIn .24s var(--spring);overflow-y:auto;
+}
+body.night .exp-panel{
+  background:linear-gradient(168deg,rgba(19,46,51,.96) 0%,rgba(10,28,33,.95) 100%);
+  border-color:rgba(159,196,192,.32);color:#EAF6F3;
+}
+.exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fmt-card{
+  border-radius:16px;padding:12px 13px;border:1.5px solid var(--line-soft);background:rgba(255,255,255,.68);
+  cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;transition:all .16s var(--ease);color:inherit;
+}
+body.night .fmt-card{background:rgba(255,255,255,.06);border-color:rgba(159,196,192,.18)}
+.fmt-card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.fmt-card.on{border-color:var(--teal);background:rgba(11,106,91,.10);box-shadow:0 0 0 3px rgba(11,106,91,.14)}
+body.night .fmt-card.on{background:rgba(79,191,166,.16);border-color:#4FBFA6}
+.fmt-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fmt-top strong{font-size:13.5px;font-weight:750}
+.fmt-badge{font:700 10px/1 ui-monospace,monospace;padding:3px 7px;border-radius:999px;background:rgba(11,106,91,.14);color:var(--teal)}
+.fmt-badge.alpha{background:linear-gradient(150deg,#18947D,#0B6A5B);color:#fff}
+.fmt-card small{font-size:11.5px;color:var(--ink3);line-height:1.45}
+.exp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 13px;border-radius:16px;background:rgba(11,106,91,.06);border:1px solid var(--line-soft)}
+body.night .exp-row{background:rgba(79,191,166,.08)}
+.exp-row-lbl{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.exp-prog{display:none;flex-direction:column;gap:8px;padding:13px 14px;border-radius:16px;
+  background:linear-gradient(168deg,#14383C,#0E2A2E);color:#EEF8F6;border:1px solid rgba(79,191,166,.35)}
+.exp-prog.on{display:flex}
+.exp-prog-top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:650}
+.exp-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.exp-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#34D399,#4FBFA6,#F59E0B);transition:width .25s}
+.exp-cli{background:#0B1E22;color:#D6F2EC;padding:10px 12px;border-radius:12px;font:500 11.5px/1.55 ui-monospace,monospace;
+  word-break:break-all;user-select:all;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exp-vlist{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto}
+.exp-vitem{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:12px;
+  background:rgba(255,255,255,.65);border:1px solid var(--line-soft);font-size:12px;
+}
+body.night .exp-vitem{background:rgba(255,255,255,.06);border-color:rgba(159,196,192,.18)}
+.exp-vitem .vn{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.exp-vitem .vs{font:600 11px/1 ui-monospace,monospace;color:var(--ink3);flex:none}
+@media (max-width:640px){.exp-grid{grid-template-columns:1fr}}
+
 /* ============ 液态玻璃 ⌘K 命令面板 (Exact VS-10 #cmd) ============ */
 .modal-mask{
   position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;
@@ -906,6 +966,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
               <button type="button" data-spd="1.5">1.5×</button>
             </div>
             <label class="sw-lbl" style="margin-left:4px"><input type="checkbox" id="loop-chk" checked> 循环</label>
+            <label class="sw-lbl" style="margin-left:4px" title="以透明底棋盘格实时预览 Alpha 透明通道效果"><input type="checkbox" id="alpha-chk"> 透明底</label>
             <div class="sp"></div>
             <button class="d-btn" id="cinema-btn" type="button">⛶ 影院全屏</button>
           </div>
@@ -942,9 +1003,9 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
         </div>
 
         <div class="ins-actions">
-          <button class="ins-btn accent" id="export-one-btn" type="button">⬇ 导出单动效</button>
+          <button class="ins-btn accent" id="open-export-btn" type="button">🎬 渲染视频</button>
           <button class="ins-btn" id="ins-roi-btn" type="button">✨ 高光展示区</button>
-          <button class="ins-btn" id="copy-cli-btn" type="button">⌘ 采集命令</button>
+          <button class="ins-btn" id="export-one-btn" type="button">⬇ 导出 HTML</button>
           <button class="ins-btn" id="upload-trigger-btn" type="button">🖼 替换截图</button>
           <input type="file" id="upload-file-input" accept="image/*" style="display:none">
         </div>
@@ -1022,6 +1083,90 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   <div class="lb-box">
     <img id="lb-img" src="" alt="">
     <span class="lb-cap" id="lb-cap"></span>
+  </div>
+</div>
+
+<!-- 液态玻璃视频渲染导出弹层 (4K / 1080P / MP4 / Alpha MOV) -->
+<div class="modal-mask" id="export-mask" style="align-items:center;padding:18px">
+  <div class="exp-panel">
+    <div class="roi-head">
+      <div>
+        <h3>🎬 渲染导出高清视频</h3>
+        <p id="exp-sub">当前动效：21 · 线框玻璃 · 显影落板（支持 4K/1080P · MP4 &amp; 带 Alpha 透明底 MOV）</p>
+      </div>
+      <div class="roi-head-r">
+        <button class="d-btn icon-only" id="exp-close-x" type="button" title="关闭 (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div class="exp-grid" id="exp-fmt-grid">
+      <button type="button" class="fmt-card on" data-fmt="mp4">
+        <div class="fmt-top"><strong>MP4 · H.264</strong><span class="fmt-badge">高清通用</span></div>
+        <small>yuv420p · CRF 15 · 全平台兼容，适合 B 站/小红书/PPT 直接播放</small>
+      </button>
+      <button type="button" class="fmt-card" data-fmt="mov-alpha">
+        <div class="fmt-top"><strong>MOV · ProRes 4444</strong><span class="fmt-badge alpha">Alpha 透明底</span></div>
+        <small>16-bit 透明通道母版 · 剪映 / Premiere / AE / Final Cut 拖入即抠底</small>
+      </button>
+      <button type="button" class="fmt-card" data-fmt="mov-qtrle">
+        <div class="fmt-top"><strong>MOV · Animation</strong><span class="fmt-badge alpha">无损 Alpha</span></div>
+        <small>ARGB 无损透明通道 · 编码更轻快，适合叠加纯 UI 动效素材</small>
+      </button>
+      <button type="button" class="fmt-card" data-fmt="mov">
+        <div class="fmt-top"><strong>MOV · ProRes 422 HQ</strong><span class="fmt-badge">广电母版</span></div>
+        <small>10-bit 4:2:2 超高码率不透明母版，适合后期调色剪辑</small>
+      </button>
+    </div>
+
+    <div class="exp-row">
+      <span class="exp-row-lbl">分辨率规格</span>
+      <div class="seg-glass" id="exp-res-seg">
+        <button type="button" data-res="1080p" class="on">1080P (1920×1080)</button>
+        <button type="button" data-res="4k">4K UHD (3840×2160)</button>
+        <button type="button" data-res="16x10">16:10 (1920×1200)</button>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <span class="exp-row-lbl">帧率与透明预览</span>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="seg-glass" id="exp-fps-seg">
+          <button type="button" data-fps="60" class="on">60 fps (丝滑)</button>
+          <button type="button" data-fps="30">30 fps (高速)</button>
+        </div>
+        <label class="sw-lbl"><input type="checkbox" id="exp-alpha-prev"> 舞台预览透明底</label>
+      </div>
+    </div>
+
+    <div class="exp-prog" id="exp-prog">
+      <div class="exp-prog-top">
+        <span id="exp-prog-txt">准备渲染...</span>
+        <span class="mono" id="exp-prog-pct">0%</span>
+      </div>
+      <div class="exp-bar"><i id="exp-bar-fill"></i></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:rgba(218,238,234,.75)">
+        <span id="exp-prog-eta">逐帧无损渲染中，请勿关闭本地服务</span>
+        <button class="ins-btn" id="exp-cancel-btn" type="button" style="height:28px;padding:0 10px;font-size:11.5px">✕ 取消渲染</button>
+      </div>
+    </div>
+
+    <div class="exp-cli" id="exp-cli-wrap">
+      <span id="exp-cli-txt">node export-video.mjs --effect=21 --res=1080p --format=mp4 --fps=60</span>
+      <button class="d-btn" id="exp-copy-cli" type="button" style="height:28px;padding:0 10px;font-size:11px;flex:none">复制命令</button>
+    </div>
+
+    <div id="exp-vlist-wrap" style="display:none;flex-direction:column;gap:6px">
+      <div style="font-size:11.5px;font-weight:700;color:var(--ink3)">已渲染视频（点击直接下载到本地）</div>
+      <div class="exp-vlist" id="exp-vlist"></div>
+    </div>
+
+    <div class="roi-foot">
+      <span style="font-size:11.5px;color:var(--ink3)" id="exp-mode-hint">需运行 node server.mjs 在线直出，或复制上方命令终端渲染</span>
+      <div style="display:flex;gap:8px">
+        <button class="d-btn" id="exp-close-btn" type="button">关闭</button>
+        <button class="btn-teal" id="exp-start-btn" type="button">🚀 立即开始渲染</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1608,7 +1753,10 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     + '.wr-hl-tag{position:absolute;left:10px;top:-24px;padding:4px 10px;border-radius:6px;background:var(--wr-accent);color:#fff;'
     + 'font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",ui-monospace,sans-serif;letter-spacing:.04em;white-space:nowrap;'
     + 'box-shadow:0 6px 16px rgba(0,0,0,.32);}'
-    + '.wr-hl-tag.inside{top:8px;}';
+    + '.wr-hl-tag.inside{top:8px;}'
+    /* Alpha 透明底导出与棋盘格预览模式：隐去所有不透明舞台底幕，仅保留主体浏览器/线框/3D 玻璃/浮卡与阴影 */
+    + '.wr-root.wr-alpha,.wr-root.wr-alpha .wr-bg,.wr-root.wr-alpha .wr-vignette{background:transparent!important;box-shadow:none!important;}'
+    + '.wr-root.wr-alpha .wr-bg,.wr-root.wr-alpha .wr-vignette,.wr-root.wr-alpha .w22-bg,.wr-root.wr-alpha .w22-gridbg,.wr-root.wr-alpha .e2-floor,.wr-root.wr-alpha .c19-floor{display:none!important;}';
 
   var LOCK_SVG = '<svg class="wr-lock" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
@@ -5440,6 +5588,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     root.style.setProperty('--wr-page-bg', pal.pageBg);
 
     root.innerHTML = '<style>' + SHARED_CSS + '</style>' + effect.html(page, pal);
+    if (options.transparent) root.classList.add('wr-alpha');
     container.appendChild(root);
 
     effect.setup(root, { page: page, palette: pal });
@@ -5490,6 +5639,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       effect: effect,
       fit: fit,
       seek: seek,
+      setTransparent: function (on) { root.classList.toggle('wr-alpha', !!on); },
       destroy: function () {
         if (ro) ro.disconnect();
         container.innerHTML = '';
@@ -5771,6 +5921,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     heroMount = Engine.mountEffect($('hero-stage'), ef, CURRENT_PAGE, {
       stageMode: state.stageMode,
       initialTime: state.t,
+      transparent: !!state.transparent,
     });
 
     $('hero-idx').textContent = ef.index;
@@ -6612,11 +6763,171 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   $('cinema-btn').addEventListener('click', function () { document.body.classList.add('cinema'); setTimeout(function () { heroMount && heroMount.fit(); }, 30); });
   $('cinema-exit').addEventListener('click', function () { document.body.classList.remove('cinema'); setTimeout(function () { heroMount && heroMount.fit(); }, 30); });
   $('export-one-btn').addEventListener('click', exportStandaloneEffect);
-  $('copy-cli-btn').addEventListener('click', function () {
-    var url = $('url-input').value.trim() || CURRENT_PAGE.url;
-    var cmd = 'node capture.mjs "' + url + '" --build';
-    navigator.clipboard && navigator.clipboard.writeText(cmd);
-    toast('已复制采集命令');
+
+  /* ---------- Alpha 透明底实时预览 & 4K/1080P MP4/MOV 视频渲染导出 ---------- */
+  var expCfg = { format: 'mp4', res: '1080p', fps: 60, pollTid: null };
+  function setTransparentPreview(on, forExport) {
+    state.transparent = !!on;
+    if (forExport) {
+      document.documentElement.classList.toggle('alpha-export', state.transparent);
+      document.body.classList.toggle('alpha-export', state.transparent);
+      document.querySelector('.stage-box').classList.remove('alpha-preview');
+    } else {
+      document.documentElement.classList.remove('alpha-export');
+      document.body.classList.remove('alpha-export');
+      document.querySelector('.stage-box').classList.toggle('alpha-preview', state.transparent);
+    }
+    if ($('alpha-chk')) $('alpha-chk').checked = state.transparent;
+    if ($('exp-alpha-prev')) $('exp-alpha-prev').checked = state.transparent;
+    if (heroMount && heroMount.setTransparent) heroMount.setTransparent(state.transparent);
+  }
+  $('alpha-chk').addEventListener('change', function () { setTransparentPreview(this.checked, false); });
+  $('exp-alpha-prev').addEventListener('change', function () { setTransparentPreview(this.checked, false); });
+
+  function updateExportCli() {
+    var ef = EFFECTS[state.activeIdx];
+    var cmd = 'node export-video.mjs --effect=' + ef.id + ' --res=' + expCfg.res + ' --format=' + expCfg.format + ' --fps=' + expCfg.fps;
+    if (state.stageMode !== 'auto') cmd += ' --stage-mode=' + state.stageMode;
+    $('exp-cli-txt').textContent = cmd;
+    $('exp-sub').textContent = '当前动效：' + ef.index + ' · ' + ef.name + '（' + ef.dur.toFixed(1) + 's · 支持 4K/1080P · MP4 & 带 Alpha 透明底 MOV）';
+    $('exp-mode-hint').textContent = state.serverOnline
+      ? '本地渲染服务已就绪，点击「立即开始渲染」即可后台直出并下载'
+      : '当前为离线单文件模式，可复制上方命令在终端一键渲染导出';
+    $('exp-start-btn').textContent = state.serverOnline ? '🚀 立即开始渲染' : '⌘ 复制终端渲染命令';
+  }
+
+  function renderExportVideosList(videos) {
+    var wrap = $('exp-vlist-wrap');
+    var list = $('exp-vlist');
+    if (!videos || !videos.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'flex';
+    list.innerHTML = videos.map(function (v) {
+      var mb = (v.bytes / 1024 / 1024).toFixed(2) + ' MB';
+      return '<div class="exp-vitem"><span class="vn mono" title="' + v.name + '">' + v.name + '</span>'
+        + '<span class="vs">' + mb + '</span>'
+        + '<a class="d-btn" href="' + v.url + '" download style="height:26px;padding:0 10px;font-size:11px;text-decoration:none">⬇ 下载</a>'
+        + '<button type="button" class="d-btn exp-vdel" data-fn="' + v.name + '" style="height:26px;padding:0 8px;font-size:11px">删</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('.exp-vdel'), function (btn) {
+      btn.addEventListener('click', function () {
+        var fn = btn.getAttribute('data-fn');
+        fetch('/api/exports/' + encodeURIComponent(fn), { method: 'DELETE' })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { renderExportVideosList(d.videos || []); toast('已删除导出视频'); });
+      });
+    });
+  }
+
+  function pollExportStatus() {
+    if (!state.serverOnline) return;
+    fetch('/api/export/status').then(function (r) { return r.json(); }).then(function (d) {
+      renderExportVideosList(d.videos || []);
+      var job = d.job || {};
+      var prog = $('exp-prog');
+      if (job.status === 'running') {
+        prog.classList.add('on');
+        $('exp-prog-txt').textContent = job.message || '正在逐帧渲染...';
+        $('exp-prog-pct').textContent = (job.percent || 0) + '%';
+        $('exp-bar-fill').style.width = (job.percent || 0) + '%';
+        $('exp-prog-eta').textContent = job.etaSec ? ('预计剩余约 ' + job.etaSec + ' 秒 · 请保持本地服务运行') : '正在初始化渲染器...';
+        $('exp-start-btn').disabled = true;
+        clearTimeout(expCfg.pollTid);
+        expCfg.pollTid = setTimeout(pollExportStatus, 600);
+      } else {
+        $('exp-start-btn').disabled = false;
+        if (job.status === 'done' && job.result) {
+          prog.classList.add('on');
+          $('exp-prog-txt').textContent = '✓ 渲染完成：' + job.result.fileName + ' (' + (job.result.bytes / 1024 / 1024).toFixed(2) + ' MB)';
+          $('exp-prog-pct').textContent = '100%';
+          $('exp-bar-fill').style.width = '100%';
+          $('exp-prog-eta').textContent = '总耗时 ' + job.result.durationSec + 's · 点击下方按钮立即下载';
+        } else if (job.status === 'error') {
+          prog.classList.add('on');
+          $('exp-prog-txt').textContent = job.message || '渲染失败';
+          $('exp-prog-pct').textContent = 'ERR';
+        } else {
+          prog.classList.remove('on');
+        }
+      }
+    }).catch(function () {});
+  }
+
+  function openExportModal() {
+    updateExportCli();
+    $('export-mask').classList.add('on');
+    if (state.serverOnline) pollExportStatus();
+  }
+
+  Array.prototype.forEach.call($('exp-fmt-grid').querySelectorAll('.fmt-card'), function (card) {
+    card.addEventListener('click', function () {
+      expCfg.format = card.getAttribute('data-fmt');
+      Array.prototype.forEach.call($('exp-fmt-grid').querySelectorAll('.fmt-card'), function (c) { c.classList.toggle('on', c === card); });
+      var isAlpha = expCfg.format === 'mov-alpha' || expCfg.format === 'mov-qtrle';
+      setTransparentPreview(isAlpha, false);
+      updateExportCli();
+    });
+  });
+  Array.prototype.forEach.call($('exp-res-seg').querySelectorAll('button'), function (btn) {
+    btn.addEventListener('click', function () {
+      expCfg.res = btn.getAttribute('data-res');
+      Array.prototype.forEach.call($('exp-res-seg').querySelectorAll('button'), function (b) { b.classList.toggle('on', b === btn); });
+      updateExportCli();
+    });
+  });
+  Array.prototype.forEach.call($('exp-fps-seg').querySelectorAll('button'), function (btn) {
+    btn.addEventListener('click', function () {
+      expCfg.fps = parseInt(btn.getAttribute('data-fps'), 10);
+      Array.prototype.forEach.call($('exp-fps-seg').querySelectorAll('button'), function (b) { b.classList.toggle('on', b === btn); });
+      updateExportCli();
+    });
+  });
+
+  $('open-export-btn').addEventListener('click', openExportModal);
+  $('exp-close-x').addEventListener('click', function () { $('export-mask').classList.remove('on'); });
+  $('exp-close-btn').addEventListener('click', function () { $('export-mask').classList.remove('on'); });
+  $('export-mask').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+  $('exp-copy-cli').addEventListener('click', function () {
+    navigator.clipboard && navigator.clipboard.writeText($('exp-cli-txt').textContent);
+    toast('已复制渲染命令');
+  });
+  $('exp-cancel-btn').addEventListener('click', function () {
+    fetch('/api/export/cancel', { method: 'POST' }).then(function () { toast('正在取消渲染...'); pollExportStatus(); });
+  });
+  $('exp-start-btn').addEventListener('click', function () {
+    if (!state.serverOnline) {
+      navigator.clipboard && navigator.clipboard.writeText($('exp-cli-txt').textContent);
+      toast('离线模式已复制终端渲染命令，在项目目录运行即可导出！');
+      return;
+    }
+    var ef = EFFECTS[state.activeIdx];
+    $('exp-start-btn').disabled = true;
+    $('exp-prog').classList.add('on');
+    $('exp-prog-txt').textContent = '正在提交渲染任务...';
+    $('exp-prog-pct').textContent = '1%';
+    $('exp-bar-fill').style.width = '2%';
+    fetch('/api/export', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slug: CURRENT_PAGE.slug || '',
+        effect: ef.id,
+        res: expCfg.res,
+        format: expCfg.format,
+        fps: expCfg.fps,
+        stageMode: state.stageMode,
+        highlight: CURRENT_PAGE.highlight,
+        rois: CURRENT_PAGE.rois,
+      }),
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.data.error || '提交失败');
+        toast('已启动后台渲染：' + expCfg.res.toUpperCase() + ' · ' + expCfg.format.toUpperCase());
+        pollExportStatus();
+      })
+      .catch(function (err) {
+        $('exp-start-btn').disabled = false;
+        toast('启动渲染失败：' + err.message);
+      });
   });
   $('modal-copy-btn').addEventListener('click', function () {
     navigator.clipboard && navigator.clipboard.writeText($('modal-cmd-a').textContent);
@@ -6639,6 +6950,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       $('modal-mask').classList.remove('on');
       $('lb-mask').classList.remove('on');
       $('roi-mask').classList.remove('on');
+      $('export-mask').classList.remove('on');
     }
   });
 
@@ -6677,6 +6989,8 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     },
     openRoiEditor: openRoiEditor,
     openHighlightEditor: function () { openRoiEditor('highlight'); },
+    openExportModal: openExportModal,
+    setTransparent: function (on) { setTransparentPreview(on, true); },
     setRois: function (rois) { applyCustomRois(rois, true); },
     getRois: function () { return Engine.getFocusBoxes(CURRENT_PAGE); },
     setHighlight: function (hl) { applyCustomHighlight(hl, true); },

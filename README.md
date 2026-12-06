@@ -51,12 +51,29 @@ node capture.mjs https://example.com --theme=dark --build
 node build.mjs [slug]
 ```
 
-### 方式三：逐帧渲染 1080p / 60fps MP4 视频（需本机安装 `ffmpeg`）
+### 方式三：渲染导出 4K / 1080P MP4 或带 Alpha 透明底 MOV 视频（需本机安装 `ffmpeg`）
+
+既可直接在工作台右侧检视卡点击 **「🎬 渲染视频」** 可视化选择格式、分辨率、帧率并在舞台实时预览透明底棋盘格，也可在命令行一键渲染：
 
 ```bash
-# 导出指定动效为高清 MP4
-node export-video.mjs --effect=willphan-wireframe-reveal --fps=60 --width=1920 --height=1080
+# 导出 1080P 60fps 高清通用 MP4
+node export-video.mjs --effect=willphan-wireframe-reveal --res=1080p --format=mp4 --fps=60
+
+# 导出 4K UHD (3840×2160) Apple ProRes 4444 MOV（带 Alpha 透明底，剪映/PR/AE/FCP 拖入即抠底）
+node export-video.mjs --effect=willphan-wireframe-reveal --res=4k --format=mov-alpha --fps=60
+
+# 导出 1080P QuickTime Animation MOV（无损 ARGB Alpha 透明底）
+node export-video.mjs --effect=21 --res=1080p --format=mov-qtrle --fps=60
 ```
+
+| 导出格式参数 | 容器 / 编码 | 透明通道 | 适用场景 |
+| :--- | :--- | :---: | :--- |
+| `--format=mp4` | MP4 / H.264 (`yuv420p`) | 否 | B 站 / 小红书 / 网页 / PPT 直接播放 |
+| `--format=mov-alpha` | MOV / ProRes 4444 (`yuva444p10le`) | **16-bit Alpha** | Premiere / AE / Final Cut / 剪映专业叠加抠底 |
+| `--format=mov-qtrle` | MOV / Animation (`argb`) | **无损 Alpha** | 轻快无损 UI 动效透明素材叠加 |
+| `--format=mov` | MOV / ProRes 422 HQ (`yuv422p10le`) | 否 | 10-bit 广播级高码率后期母版 |
+
+![4K 与带 Alpha 透明底视频导出弹层](docs/preview-export.png)
 
 ## 🎬 25 式动效目录
 

@@ -483,7 +483,10 @@
     + '.wr-hl-tag{position:absolute;left:10px;top:-24px;padding:4px 10px;border-radius:6px;background:var(--wr-accent);color:#fff;'
     + 'font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",ui-monospace,sans-serif;letter-spacing:.04em;white-space:nowrap;'
     + 'box-shadow:0 6px 16px rgba(0,0,0,.32);}'
-    + '.wr-hl-tag.inside{top:8px;}';
+    + '.wr-hl-tag.inside{top:8px;}'
+    /* Alpha 透明底导出与棋盘格预览模式：隐去所有不透明舞台底幕，仅保留主体浏览器/线框/3D 玻璃/浮卡与阴影 */
+    + '.wr-root.wr-alpha,.wr-root.wr-alpha .wr-bg,.wr-root.wr-alpha .wr-vignette{background:transparent!important;box-shadow:none!important;}'
+    + '.wr-root.wr-alpha .wr-bg,.wr-root.wr-alpha .wr-vignette,.wr-root.wr-alpha .w22-bg,.wr-root.wr-alpha .w22-gridbg,.wr-root.wr-alpha .e2-floor,.wr-root.wr-alpha .c19-floor{display:none!important;}';
 
   var LOCK_SVG = '<svg class="wr-lock" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
@@ -4315,6 +4318,7 @@
     root.style.setProperty('--wr-page-bg', pal.pageBg);
 
     root.innerHTML = '<style>' + SHARED_CSS + '</style>' + effect.html(page, pal);
+    if (options.transparent) root.classList.add('wr-alpha');
     container.appendChild(root);
 
     effect.setup(root, { page: page, palette: pal });
@@ -4365,6 +4369,7 @@
       effect: effect,
       fit: fit,
       seek: seek,
+      setTransparent: function (on) { root.classList.toggle('wr-alpha', !!on); },
       destroy: function () {
         if (ro) ro.disconnect();
         container.innerHTML = '';
