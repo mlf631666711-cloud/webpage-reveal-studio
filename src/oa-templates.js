@@ -25,7 +25,7 @@
        02 · 清爽 MG  · 三步引导卡片     (oa-mg-guide)
        06 · MG 圆形虹膜 · 波普几何切镜  (oa-mg-circle-wipe)
        07 · MG 杂志拼贴 · 左文右图教学  (oa-mg-editorial-split)
-       08 · MG 动态条幅 · 弹幕波普转场  (oa-mg-kinetic-tape)
+       08 · MG 卡牌聚拢 · 扇形洗牌切镜  (oa-mg-kinetic-tape)
        09 · MG 扁平手机 · 弹性气泡导览  (oa-mg-phone-frame)
        10 · MG 阶梯波浪 · 四色色块节奏  (oa-mg-grid-pop)
    ========================================================================== */
@@ -1432,49 +1432,63 @@
   };
 
   /* =========================================================================
-     08 · MG 动态条幅 · 弹幕波普转场（8.0s · MG 展示模板）
+     08 · MG 卡牌聚拢 · 扇形洗牌切镜（8.0s · MG 展示模板）
      ========================================================================= */
   var oa08 = {
     id: 'oa-mg-kinetic-tape',
     index: '08',
     group: 'oa-mg',
-    name: 'MG 动态条幅 · 弹幕波普转场',
-    en: 'Kinetic Marquee & Tape Wipe',
-    tag: 'MG 动态条幅',
+    name: 'MG 卡牌聚拢 · 扇形洗牌切镜',
+    en: 'Card Fan Gather & Deal MG',
+    tag: 'MG 卡牌聚拢',
     dur: 8.0,
-    rest: 4.86,
-    summary: '潮流短视频爆款 MG：背景斜向滚动关键词动态条幅，卡片配扁平撞色实心投影弹性落位，点击「私信」后三道撞色斜条幅高速横切转场进入图 2 键入关键词！',
-    refs: ['斜向动态文字条幅', '新粗野撞色投影', '三色斜条幅切镜', '潮流贴纸定格'],
+    rest: 1.55,
+    summary: '生动好玩的卡牌桌游感 MG：开场五张撞色卡牌从四周飞散聚拢、扇形合牌亮出图 1，推镜点击「私信」后图 1 帅气抽牌飞离、图 2 从牌背顺势抽出一记反手落牌并键入关键词，尾段收牌聚拢定格！',
+    refs: ['五卡飞散聚拢', '扇形微晃牌堆', '抽牌甩卡切镜', '收牌贴纸定格'],
     beats: [
-      { t: 0.0, label: '条幅滚动与图1弹跳落位' },
-      { t: 2.3, label: '锁焦私信与波普准星' },
-      { t: 4.6, label: '三色斜条幅高速横切' },
-      { t: 6.4, label: '全画面拉出与关键词贴纸' },
+      { t: 0.0, label: '五张卡牌飞散聚拢扇形合牌' },
+      { t: 2.2, label: '弹性推近点击「私信」' },
+      { t: 4.5, label: '图1甩牌飞离 · 图2抽牌落位' },
+      { t: 6.4, label: '拉远收牌聚拢与关键词贴纸' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
-      var f1 = fitBox(cfg.img1W, cfg.img1H, 344, 466);
-      var f2 = fitBox(cfg.img2W, cfg.img2H, 444, 466);
-      var l1 = Math.round((W - f1.w) / 2), t1 = Math.round((H - f1.h) / 2);
-      var l2 = Math.round((W - f2.w) / 2), t2 = Math.round((H - f2.h) / 2);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, 336, 458);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 438, 458);
+      var l1 = Math.round((W - f1.w) / 2), t1 = Math.round((H - f1.h) / 2) + 4;
+      var l2 = Math.round((W - f2.w) / 2), t2 = Math.round((H - f2.h) / 2) + 4;
       var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
       var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
-      var lineTxt = (esc(cfg.accountName) + '  ✦  私信回复  ✦  ' + esc(cfg.keyword) + '  ✦  ').repeat(5);
 
-      return '<div class="oa-bg" style="background:radial-gradient(ellipse 90% 80% at 50% 45%,#0f272c 0%,#071115 74%,#04090c 100%)">'
-        /* 两条背景斜向动态文字条幅 */
-        + '<div style="position:absolute;left:-140px;top:96px;width:1360px;transform:rotate(-8deg);padding:9px 0;background:rgba(16,185,129,.12);border-top:1px solid rgba(52,211,153,.22);border-bottom:1px solid rgba(52,211,153,.22);overflow:hidden">'
-        + '  <div class="oa08-mq1 oa-mono" style="white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.12em;color:rgba(94,234,212,.38)">' + lineTxt + '</div>'
-        + '</div>'
-        + '<div style="position:absolute;left:-140px;bottom:86px;width:1360px;transform:rotate(-8deg);padding:9px 0;background:rgba(251,191,36,.10);border-top:1px solid rgba(251,191,36,.22);border-bottom:1px solid rgba(251,191,36,.22);overflow:hidden">'
-        + '  <div class="oa08-mq2 oa-mono" style="white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.12em;color:rgba(251,191,36,.36)">' + lineTxt + '</div>'
-        + '</div></div>'
+      // 3 张装饰性牌堆背卡（暖米白 / 薄荷绿 / 珊瑚橘 — 充满手工印刷质感，无廉价霓虹）
+      var deckSpecs = [
+        { cls: 'oa08-dk0', bg: '#f5efe6', bd: '#e7dcc8', tag: '01 · 关注', tc: '#78350f', w: f1.w, h: f1.h, l: l1, t: t1 },
+        { cls: 'oa08-dk1', bg: '#10b981', bd: '#34d399', tag: '02 · 私信', tc: '#042f2e', w: f1.w, h: f1.h, l: l1, t: t1 },
+        { cls: 'oa08-dk2', bg: '#f97316', bd: '#fdba74', tag: '03 · ' + esc(cfg.keyword), tc: '#431407', w: f1.w, h: f1.h, l: l1, t: t1 },
+      ];
+      var deckHtml = deckSpecs.map(function (dk, i) {
+        return '<div class="' + dk.cls + '" style="position:absolute;left:' + dk.l + 'px;top:' + dk.t + 'px;width:' + dk.w + 'px;height:' + dk.h + 'px;border-radius:16px;background:' + dk.bg + ';border:2px solid ' + dk.bd + ';box-shadow:0 20px 44px rgba(0,0,0,.38);transform-origin:50% 82%;z-index:' + (6 + i) + ';pointer-events:none;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:' + dk.tc + ';letter-spacing:.05em"><span>' + dk.tag + '</span><span>✦</span></div>'
+          + '<div style="font-size:11px;font-weight:700;color:' + dk.tc + ';opacity:.65;text-align:right">' + esc(cfg.accountName) + '</div>'
+          + '</div>';
+      }).join('');
+
+      return '<div class="oa-bg" style="background:radial-gradient(ellipse 86% 78% at 50% 48%,#13262b 0%,#0a1518 76%,#060d10 100%)">'
+        + '<div class="oa-grid" style="opacity:.38"></div></div>'
         + '<div class="oa-scene">'
-        /* 图 1（带撞色硬阴影底板） */
-        + '  <div class="oa-cam oa08-cam1">'
-        + '    <div class="oa08-sh1" style="position:absolute;left:' + (l1 + 12) + 'px;top:' + (t1 + 12) + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px;border-radius:14px;background:#10b981"></div>'
-        + '    <div class="oa-card oa08-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
-        + '      <div class="oa-face" style="border:2px solid #f8fafc;box-shadow:none">'
+        /* 整个牌桌摄像机容器 */
+        + '  <div class="oa-cam oa08-cam">'
+        + deckHtml
+        /* 图 2（前期藏在牌堆后方，4.5s 时从右翼抽牌切入主位！） */
+        + '    <div class="oa-card oa08-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px;transform-origin:50% 78%;z-index:10;opacity:0">'
+        + '      <div class="oa-face" style="border:2.5px solid #f8fafc;box-shadow:0 24px 56px rgba(0,0,0,.52)">'
+        + '        <img src="' + cfg.img2 + '" alt="">'
+        + chatOverlaysHtml(cfg, f2.w)
+        + '      </div>'
+        + '    </div>'
+        /* 图 1（开场从正上方聚拢落位主卡，4.5s 抽牌飞离！） */
+        + '    <div class="oa-card oa08-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px;transform-origin:50% 82%;z-index:16">'
+        + '      <div class="oa-face" style="border:2.5px solid #f8fafc;box-shadow:0 24px 56px rgba(0,0,0,.55)">'
         + '        <img src="' + cfg.img1 + '" alt="">'
         + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
@@ -1482,39 +1496,23 @@
         + '      </div>'
         + '    </div>'
         + '  </div>'
-        /* 图 2（带撞色硬阴影底板） */
-        + '  <div class="oa-cam oa08-cam2" style="display:none">'
-        + '    <div class="oa08-sh2" style="position:absolute;left:' + (l2 + 12) + 'px;top:' + (t2 + 12) + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px;border-radius:14px;background:#fbbf24"></div>'
-        + '    <div class="oa-card oa08-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
-        + '      <div class="oa-face" style="border:2px solid #f8fafc;box-shadow:none">'
-        + '        <img src="' + cfg.img2 + '" alt="">'
-        + chatOverlaysHtml(cfg, f2.w)
-        + '      </div>'
-        + '    </div>'
-        + '  </div>'
-        /* 三道高速撞色斜条幅转场 */
-        + '  <div class="oa08-tp0" style="position:absolute;left:-280px;top:-140px;width:1520px;height:310px;background:#10b981;transform:rotate(-12deg) translateX(-1600px);z-index:42;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#052e23;letter-spacing:.12em">' + esc(cfg.keyword) + '</div>'
-        + '  <div class="oa08-tp1" style="position:absolute;left:-280px;top:155px;width:1520px;height:310px;background:#38bdf8;transform:rotate(-12deg) translateX(1600px);z-index:43;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#082f49;letter-spacing:.12em">MESSAGE NOW ✦</div>'
-        + '  <div class="oa08-tp2" style="position:absolute;left:-280px;top:445px;width:1520px;height:310px;background:#fbbf24;transform:rotate(-12deg) translateX(-1600px);z-index:44;pointer-events:none"></div>'
-        /* 潮流贴纸角标 */
-        + '  <div class="oa08-stk" style="position:absolute;left:56px;top:48px;padding:10px 18px;border-radius:12px;background:#fbbf24;color:#111827;border:2.5px solid #fff;box-shadow:6px 6px 0 #10b981;font-size:15px;font-weight:900;transform:rotate(-5deg);z-index:35;opacity:0;pointer-events:none">⚡ 回复：' + esc(cfg.keyword) + '</div>'
+        /* 俏皮手绘风贴纸（尾段收牌后弹出） */
+        + '  <div class="oa08-stk" style="position:absolute;left:54px;top:46px;padding:10px 18px;border-radius:14px;background:#f5efe6;color:#111827;border:2px solid #fff;box-shadow:5px 5px 0 #10b981;font-size:14.5px;font-weight:850;z-index:35;opacity:0;pointer-events:none">🃏 回复「' + esc(cfg.keyword) + '」</div>'
+        + '  <div class="oa08-stk2" style="position:absolute;right:52px;bottom:44px;padding:9px 16px;border-radius:999px;background:#10b981;color:#042019;font-size:13px;font-weight:850;box-shadow:0 12px 26px rgba(16,185,129,.38);z-index:35;opacity:0;pointer-events:none">✓ ' + esc(cfg.replyNote) + '</div>'
         + '</div>';
     },
     setup: function (r, ctx) {
       var cfg = normCfg(ctx.oa);
       r._cfg = cfg;
-      r._mq1 = r.querySelector('.oa08-mq1');
-      r._mq2 = r.querySelector('.oa08-mq2');
-      r._cam1 = r.querySelector('.oa08-cam1');
-      r._cam2 = r.querySelector('.oa08-cam2');
+      r._cam = r.querySelector('.oa08-cam');
+      r._dks = [r.querySelector('.oa08-dk0'), r.querySelector('.oa08-dk1'), r.querySelector('.oa08-dk2')];
       r._c1 = r.querySelector('.oa08-c1');
-      r._sh1 = r.querySelector('.oa08-sh1');
       r._c2 = r.querySelector('.oa08-c2');
       r._dmHot = r.querySelector('.oa-dm-hot');
       r._rip1 = r.querySelector('.oa-rip1');
       r._cur = r.querySelector('.oa08-cur');
-      r._tps = [r.querySelector('.oa08-tp0'), r.querySelector('.oa08-tp1'), r.querySelector('.oa08-tp2')];
       r._stk = r.querySelector('.oa08-stk');
+      r._stk2 = r.querySelector('.oa08-stk2');
       cacheChat(r);
 
       r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
@@ -1525,56 +1523,101 @@
       r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
     },
     tick: function (r, t) {
-      r._mq1.style.transform = 'translateX(' + (-(t * 58) % 360).toFixed(1) + 'px)';
-      r._mq2.style.transform = 'translateX(' + (((t * 48) % 360) - 360).toFixed(1) + 'px)';
+      // 阶段 1 (0.0–1.5s)：五张卡牌从四周飞散聚拢 → 扇形微展开呼吸
+      // 阶段 2 (2.2–4.3s)：推镜聚焦私信，牌堆微收集中注意力
+      // 阶段 3 (4.42–5.15s)：图 1 向左上甩牌飞离，图 2 从右侧抽牌划弧落回牌顶
+      // 阶段 4 (6.3–8.0s)：镜头拉远，背景 3 张卡牌轻盈扇出再聚拢托住图 2
+      var gather = seg(t, 0.0, 1.05, E.outBack);
+      var focusTuck = seg(t, 2.20, 3.20, E.inOutCubic) * (1 - seg(t, 6.45, 7.35, E.outBack));
+      var dealOut = seg(t, 4.42, 4.98, E.inOutQuart);
+      var dealIn = seg(t, 4.56, 5.22, E.outBack);
+      var breath = Math.sin(t * 2.4) * 1.4;
 
-      // 三道斜条幅高速横切（4.52s – 5.20s）
-      for (var k = 0; k < 3; k++) {
-        var dir = k === 1 ? -1 : 1;
-        var st = 4.50 + k * 0.05;
-        var p = inv(t, st, st + 0.58);
-        var xOff = p <= 0 ? -1600 * dir : (p >= 1 ? 1600 * dir : lerp(-1600 * dir, 1600 * dir, E.inOutCubic(p)));
-        r._tps[k].style.transform = 'rotate(-12deg) translateX(' + xOff.toFixed(1) + 'px)';
+      // 3 张装饰牌堆（飞散起点 -> 扇形聚拢位置）
+      var startPos = [
+        { x: -340, y: 180, rot: -42 },
+        { x: 360,  y: 150, rot: 38 },
+        { x: -240, y: -260, rot: -26 },
+      ];
+      var fanPos = [
+        { x: -34, y: 8,  rot: -9.5 },
+        { x: 34,  y: 10, rot: 9.2 },
+        { x: -16, y: 14, rot: -4.2 },
+      ];
+      for (var i = 0; i < 3; i++) {
+        var gp = seg(t, i * 0.09, 0.95 + i * 0.11, E.outBack);
+        var gCl = clamp(gp, 0, 1.08);
+        var dx = lerp(startPos[i].x, fanPos[i].x * (1 - focusTuck * 0.72), gCl);
+        var dy = lerp(startPos[i].y, fanPos[i].y * (1 - focusTuck * 0.72), gCl);
+        var dr = lerp(startPos[i].rot, (fanPos[i].rot + (i === 1 ? breath : -breath * 0.7)) * (1 - focusTuck * 0.78), gCl);
+        // 换牌瞬间牌堆轻微抖动呼应洗牌手感
+        var shuf = Math.sin(inv(t, 4.45, 5.10) * Math.PI) * (i === 1 ? 18 : -16);
+        r._dks[i].style.opacity = seg(t, i * 0.08, 0.35 + i * 0.08, E.outCubic).toFixed(3);
+        r._dks[i].style.transform = 'translate(' + (dx + shuf).toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + (dr + shuf * 0.25).toFixed(2) + 'deg) scale(' + lerp(0.72, 0.94, clamp(gp, 0, 1)).toFixed(4) + ')';
       }
 
-      var show1 = t < 4.86;
-      r._cam1.style.display = show1 ? 'block' : 'none';
-      if (show1) {
-        var pop = seg(t, 0.0, 0.78, E.outBack);
-        var sq = Math.sin(inv(t, 0.0, 0.65) * Math.PI) * 0.08;
-        var tr = 'translateY(' + lerp(80, 0, clamp(pop, 0, 1.06)).toFixed(1) + 'px) scaleX(' + (lerp(0.84, 1.0, clamp(pop, 0, 1.05)) + sq).toFixed(4) + ') scaleY(' + (lerp(0.84, 1.0, clamp(pop, 0, 1.05)) - sq).toFixed(4) + ')';
-        r._c1.style.transform = tr;
-        r._sh1.style.transform = tr;
+      // 主卡 1：从右下飞入聚拢 → 4.42s 甩牌向左上飞离
+      var c1In = seg(t, 0.22, 1.15, E.outBack);
+      var c1x = lerp(260, 0, clamp(c1In, 0, 1.06)) - dealOut * 460;
+      var c1y = lerp(-210, 0, clamp(c1In, 0, 1.06)) - dealOut * 160;
+      var c1r = lerp(22, 0, clamp(c1In, 0, 1.04)) - dealOut * 28;
+      var c1Op = seg(t, 0.18, 0.45, E.outCubic) * (1 - seg(t, 4.78, 5.05, E.inCubic));
+      r._c1.style.display = t <= 5.10 ? 'block' : 'none';
+      r._c1.style.opacity = c1Op.toFixed(3);
+      r._c1.style.transform = 'translate(' + c1x.toFixed(1) + 'px,' + c1y.toFixed(1) + 'px) rotate(' + c1r.toFixed(2) + 'deg) scale(' + lerp(0.78, 1.0, clamp(c1In, 0, 1.04)).toFixed(4) + ')';
 
-        var dolly = seg(t, 2.25, 3.45, E.inOutQuart);
-        var z1 = lerp(1.0, 2.62, dolly);
-        setMgCam(r._cam1, (W * 0.5 - r._dmX) * (z1 - 1) * dolly, (H * 0.5 - r._dmY) * (z1 - 1) * dolly, z1);
-
-        var dip = Math.sin(inv(t, 4.05, 4.38) * Math.PI);
-        r._dmHot.style.opacity = seg(t, 2.85, 3.35, E.outCubic).toFixed(3);
-        r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
-        var cm = seg(t, 3.35, 3.98, E.outQuart);
-        r._cur.style.opacity = seg(t, 3.25, 3.55, E.outCubic).toFixed(3);
-        r._cur.style.transform = 'translate3d(' + lerp(76, 0, cm).toFixed(1) + 'px,' + lerp(58, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-        var rp = inv(t, 4.14, 4.72);
-        r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
-        r._rip1.style.transform = 'scale(' + lerp(0.08, 1.12, E.outQuart(rp)).toFixed(3) + ')';
-      }
-
-      var show2 = t >= 4.84;
-      r._cam2.style.display = show2 ? 'block' : 'none';
+      // 主卡 2：前期藏于牌后，4.56s 划弧抽牌落到牌顶
+      var show2 = t >= 4.48;
+      r._c2.style.display = show2 ? 'block' : 'none';
       if (show2) {
-        var pull = seg(t, 6.28, 7.36, E.inOutQuart);
-        var z2 = lerp(2.14, 1.0, pull);
-        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull), z2);
-        tickChatSequence(r, r._cfg, t, 5.12, 6.02, 6.22);
-
-        var stkP = seg(t, 6.75, 7.35, E.outBack);
-        r._stk.style.opacity = seg(t, 6.72, 7.02, E.outCubic).toFixed(3);
-        r._stk.style.transform = 'rotate(' + lerp(-16, -5, clamp(stkP, 0, 1.06)).toFixed(1) + 'deg) scale(' + lerp(0.45, 1.0, clamp(stkP, 0, 1.08)).toFixed(3) + ')';
-      } else {
-        r._stk.style.opacity = '0';
+        var dCl = clamp(dealIn, 0, 1.06);
+        var arcX = Math.sin(inv(t, 4.56, 5.18) * Math.PI) * 190;
+        var c2x = lerp(110, 0, dCl) + arcX;
+        var c2y = lerp(55, 0, dCl) - Math.sin(inv(t, 4.56, 5.18) * Math.PI) * 32;
+        var c2r = lerp(16, 0, dCl);
+        r._c2.style.zIndex = t >= 4.78 ? '20' : '10';
+        r._c2.style.opacity = seg(t, 4.50, 4.72, E.outCubic).toFixed(3);
+        r._c2.style.transform = 'translate(' + c2x.toFixed(1) + 'px,' + c2y.toFixed(1) + 'px) rotate(' + c2r.toFixed(2) + 'deg) scale(' + lerp(0.84, 1.0, dCl).toFixed(4) + ')';
+        tickChatSequence(r, r._cfg, t, 5.20, 6.04, 6.24);
       }
+
+      // 摄像机运镜：聚拢全景 → 推近私信 → 移到图2输入框 → 拉远收牌
+      var zDm = seg(t, 2.25, 3.40, E.inOutQuart);
+      var backMid = seg(t, 4.35, 4.82, E.inOutCubic);
+      var toIn = seg(t, 4.95, 5.42, E.inOutQuart);
+      var toWide = seg(t, 6.32, 7.36, E.inOutQuart);
+
+      var z = lerp(1.0, 2.52, zDm);
+      z = lerp(z, 1.0, backMid);
+      z = lerp(z, 2.08, toIn);
+      z = lerp(z, 1.0, toWide);
+
+      var fx = lerp(W * 0.5, r._dmX, zDm * (1 - backMid));
+      fx = lerp(fx, r._inX, toIn * (1 - toWide));
+      var fy = lerp(H * 0.5, r._dmY, zDm * (1 - backMid));
+      fy = lerp(fy, r._inY, toIn * (1 - toWide));
+      setMgCam(r._cam, (W * 0.5 - fx) * (z - 1), (H * 0.5 - fy) * (z - 1), z);
+
+      // 图 1 私信点击交互
+      if (t <= 5.0) {
+        var dip = Math.sin(inv(t, 3.92, 4.24) * Math.PI);
+        r._dmHot.style.opacity = (seg(t, 2.80, 3.30, E.outCubic) * (1 - dealOut)).toFixed(3);
+        r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
+        var cm = seg(t, 3.25, 3.86, E.outQuart);
+        r._cur.style.opacity = (seg(t, 3.15, 3.45, E.outCubic) * (1 - dealOut)).toFixed(3);
+        r._cur.style.transform = 'translate3d(' + lerp(74, 0, cm).toFixed(1) + 'px,' + lerp(56, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
+        var rp = inv(t, 4.00, 4.55);
+        r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
+        r._rip1.style.transform = 'scale(' + lerp(0.08, 1.10, E.outQuart(rp)).toFixed(3) + ')';
+      }
+
+      // 尾段双贴纸俏皮弹出
+      var stk1 = seg(t, 6.72, 7.30, E.outBack);
+      r._stk.style.opacity = seg(t, 6.70, 7.00, E.outCubic).toFixed(3);
+      r._stk.style.transform = 'rotate(' + lerp(-14, -4, clamp(stk1, 0, 1.06)).toFixed(1) + 'deg) scale(' + lerp(0.55, 1.0, clamp(stk1, 0, 1.08)).toFixed(3) + ')';
+      var stk2 = seg(t, 6.88, 7.45, E.outBack);
+      r._stk2.style.opacity = seg(t, 6.86, 7.15, E.outCubic).toFixed(3);
+      r._stk2.style.transform = 'translateY(' + lerp(24, 0, clamp(stk2, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.75, 1.0, clamp(stk2, 0, 1.06)).toFixed(3) + ')';
     },
   };
 
@@ -1739,53 +1782,53 @@
     id: 'oa-mg-grid-pop',
     index: '10',
     group: 'oa-mg',
-    name: 'MG 阶梯波浪 · 四色色块节奏',
-    en: 'Staggered 4-Bar Wave MG',
+    name: 'MG 阶梯波浪 · 极简步骤卡',
+    en: 'Staggered 4-Bar Editorial MG',
     tag: 'MG 阶梯波浪',
     dur: 8.0,
-    rest: 4.86,
-    summary: '强节奏感扁平 MG：四柱撞色色块如音阶般阶梯波浪开合转场，底部配备三阶段实时填满进度条，点击「私信」触发波浪清屏进入图 2 打字，尾段礼花刻度绽放定格！',
-    refs: ['四柱阶梯波浪转场', '底部实时进度条', 'MG 旋转十字装饰', '礼花刻度定格'],
+    rest: 7.35,
+    summary: '清爽去噪扁平 MG：杂志暖色调四柱阶梯波浪开合转场，底部采用克制耐看的极简白底步骤胶囊与细线导轨（告别花哨霓虹进度条），尾段轻盈刻度绽放定格！',
+    refs: ['杂志四柱波浪切镜', '极简白底步骤胶囊', 'MG 旋转十字装饰', '轻盈刻度定格'],
     beats: [
       { t: 0.0, label: '四色阶梯波浪揭幕主页' },
       { t: 2.3, label: '聚焦私信按键弹性点击' },
       { t: 4.6, label: '四柱色块波浪切入图2' },
-      { t: 6.4, label: '拉出全图与礼花刻度绽放' },
+      { t: 6.4, label: '拉出全图与步骤胶囊定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
-      var f1 = fitBox(cfg.img1W, cfg.img1H, 336, 446);
-      var f2 = fitBox(cfg.img2W, cfg.img2H, 434, 446);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, 336, 444);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 434, 444);
       var l1 = Math.round((W - f1.w) / 2), t1 = 44;
       var l2 = Math.round((W - f2.w) / 2), t2 = 44;
       var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
       var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
 
-      var barCols = ['#0f766e', '#10b981', '#38bdf8', '#f59e0b'];
+      // 更克制耐看的杂志暖色调四柱波浪
+      var barCols = ['#1e293b', '#f4f1ea', '#10b981', '#f97316'];
       var barsHtml = barCols.map(function (c, i) {
         return '<div class="oa10-bar" data-bi="' + i + '" style="position:absolute;left:' + (i * 240) + 'px;top:0;width:242px;height:600px;background:' + c + ';z-index:' + (42 + i) + ';pointer-events:none;transform:translateY(0px)"></div>';
       }).join('');
 
-      // 8 根尾段礼花放射刻度
       var sparksHtml = '';
       for (var s = 0; s < 8; s++) {
         var ang = s * 45;
-        sparksHtml += '<i class="oa10-spk" style="position:absolute;left:50%;top:50%;width:5px;height:20px;margin:-10px 0 0 -2.5px;border-radius:99px;background:' + barCols[s % 4] + ';transform:rotate(' + ang + 'deg) translateY(-250px);opacity:0"></i>';
+        sparksHtml += '<i class="oa10-spk" style="position:absolute;left:50%;top:50%;width:4px;height:16px;margin:-8px 0 0 -2px;border-radius:99px;background:' + (s % 2 === 0 ? '#f4f1ea' : '#10b981') + ';transform:rotate(' + ang + 'deg) translateY(-250px);opacity:0"></i>';
       }
 
-      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.48"></div></div>'
+      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.38"></div></div>'
         + '<div class="oa-scene">'
-        /* 四角旋转 MG 十字装饰 */
-        + '  <div class="oa10-x1" style="position:absolute;left:76px;top:72px;font-size:26px;font-weight:900;color:#34d399;opacity:.65;pointer-events:none">+</div>'
-        + '  <div class="oa10-x2" style="position:absolute;right:76px;top:72px;font-size:26px;font-weight:900;color:#38bdf8;opacity:.65;pointer-events:none">+</div>'
-        + '  <div class="oa10-x3" style="position:absolute;left:76px;bottom:104px;font-size:26px;font-weight:900;color:#f59e0b;opacity:.65;pointer-events:none">+</div>'
-        + '  <div class="oa10-x4" style="position:absolute;right:76px;bottom:104px;font-size:26px;font-weight:900;color:#34d399;opacity:.65;pointer-events:none">+</div>'
-        /* 尾段礼花放射刻度层 */
+        /* 四角极简细十字装饰 */
+        + '  <div class="oa10-x1" style="position:absolute;left:76px;top:70px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
+        + '  <div class="oa10-x2" style="position:absolute;right:76px;top:70px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
+        + '  <div class="oa10-x3" style="position:absolute;left:76px;bottom:100px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
+        + '  <div class="oa10-x4" style="position:absolute;right:76px;bottom:100px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
+        /* 尾段放射刻度层 */
         + '  <div style="position:absolute;inset:0;pointer-events:none;z-index:26">' + sparksHtml + '</div>'
         /* 图 1 */
         + '  <div class="oa-cam oa10-cam1">'
         + '    <div class="oa-card oa10-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
-        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1.5px rgba(52,211,153,.35)">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14)">'
         + '        <img src="' + cfg.img1 + '" alt="">'
         + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
@@ -1796,22 +1839,19 @@
         /* 图 2 */
         + '  <div class="oa-cam oa10-cam2" style="display:none">'
         + '    <div class="oa-card oa10-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
-        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1.5px rgba(56,189,248,.38)">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16)">'
         + '        <img src="' + cfg.img2 + '" alt="">'
         + chatOverlaysHtml(cfg, f2.w)
         + '      </div>'
         + '    </div>'
         + '  </div>'
-        /* 底部三阶段实时 MG 进度条 */
-        + '  <div class="oa10-progwrap" style="position:absolute;left:130px;right:130px;bottom:26px;padding:10px 18px;border-radius:16px;background:rgba(10,24,28,.86);border:1px solid rgba(94,234,212,.28);box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:34">'
-        + '    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:7px;color:#cbd5e1">'
-        + '      <span class="oa10-pl">01 关注「' + esc(cfg.accountName) + '」</span>'
-        + '      <span class="oa10-pm">02 点击「私信」</span>'
-        + '      <span class="oa10-pr">03 回复「' + esc(cfg.keyword) + '」</span>'
-        + '    </div>'
-        + '    <div style="height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">'
-        + '      <div class="oa10-pfill" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b)"></div>'
-        + '    </div>'
+        /* 底部去 AI 味极简步骤指示器（无黑框、无发光边框、无彩虹渐变） */
+        + '  <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:34;pointer-events:none">'
+        + '    <div class="oa10-st" data-s="0" style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;transition:none"><i class="oa10-dot" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800">1</i><span>搜「' + esc(cfg.accountName) + '」</span></div>'
+        + '    <div style="width:28px;height:1.5px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden"><i class="oa10-l1" style="display:block;height:100%;width:0%;background:#f4f1ea"></i></div>'
+        + '    <div class="oa10-st" data-s="1" style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;transition:none"><i class="oa10-dot" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800">2</i><span>点击私信</span></div>'
+        + '    <div style="width:28px;height:1.5px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden"><i class="oa10-l2" style="display:block;height:100%;width:0%;background:#f4f1ea"></i></div>'
+        + '    <div class="oa10-st" data-s="2" style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;transition:none"><i class="oa10-dot" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800">3</i><span>发「' + esc(cfg.keyword) + '」</span></div>'
         + '  </div>'
         /* 四柱阶梯波浪色块幕布 */
         + barsHtml
@@ -1830,10 +1870,10 @@
       r._bars = r.querySelectorAll('.oa10-bar');
       r._xs = [r.querySelector('.oa10-x1'), r.querySelector('.oa10-x2'), r.querySelector('.oa10-x3'), r.querySelector('.oa10-x4')];
       r._spks = r.querySelectorAll('.oa10-spk');
-      r._pfill = r.querySelector('.oa10-pfill');
-      r._pl = r.querySelector('.oa10-pl');
-      r._pm = r.querySelector('.oa10-pm');
-      r._pr = r.querySelector('.oa10-pr');
+      r._sts = r.querySelectorAll('.oa10-st');
+      r._dots = r.querySelectorAll('.oa10-dot');
+      r._l1 = r.querySelector('.oa10-l1');
+      r._l2 = r.querySelector('.oa10-l2');
       cacheChat(r);
 
       r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
@@ -1844,17 +1884,45 @@
       r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
     },
     tick: function (r, t) {
-      // 四角十字持续缓慢旋转
       for (var xi = 0; xi < 4; xi++) {
-        r._xs[xi].style.transform = 'rotate(' + ((xi % 2 === 0 ? 1 : -1) * t * 48).toFixed(1) + 'deg)';
+        r._xs[xi].style.transform = 'rotate(' + ((xi % 2 === 0 ? 1 : -1) * t * 38).toFixed(1) + 'deg)';
       }
 
-      // 底部三阶段进度条平滑填充
-      var progPct = clamp(t / 7.2, 0, 1) * 100;
-      r._pfill.style.width = progPct.toFixed(1) + '%';
-      r._pl.style.color = '#34d399';
-      r._pm.style.color = t >= 2.25 ? '#38bdf8' : '#64748b';
-      r._pr.style.color = t >= 4.85 ? '#fbbf24' : '#64748b';
+      // 极简实体白底胶囊步骤条（当前步纯白高亮，已完成显示清爽小勾，未开始低饱和灰）
+      var curStep = t < 2.25 ? 0 : (t < 4.85 ? 1 : 2);
+      var allDone = t >= 6.55;
+      r._l1.style.width = (seg(t, 1.9, 2.5, E.outCubic) * 100).toFixed(0) + '%';
+      r._l2.style.width = (seg(t, 4.5, 5.1, E.outCubic) * 100).toFixed(0) + '%';
+      for (var si = 0; si < 3; si++) {
+        var st = r._sts[si], dt = r._dots[si];
+        var isDone = allDone ? (si < 2) : (si < curStep);
+        var isCur = allDone ? (si === 2) : (si === curStep);
+        if (isCur) {
+          st.style.background = '#f8f7f3';
+          st.style.color = '#111827';
+          st.style.boxShadow = '0 8px 20px rgba(0,0,0,.32)';
+          st.style.transform = 'scale(1.04)';
+          dt.style.background = allDone ? '#10b981' : '#111827';
+          dt.style.color = '#ffffff';
+          dt.textContent = allDone ? '✓' : String(si + 1);
+        } else if (isDone) {
+          st.style.background = 'rgba(255,255,255,.08)';
+          st.style.color = 'rgba(241,245,249,.82)';
+          st.style.boxShadow = 'none';
+          st.style.transform = 'scale(1)';
+          dt.style.background = '#10b981';
+          dt.style.color = '#052e23';
+          dt.textContent = '✓';
+        } else {
+          st.style.background = 'transparent';
+          st.style.color = 'rgba(226,232,240,.38)';
+          st.style.boxShadow = 'none';
+          st.style.transform = 'scale(1)';
+          dt.style.background = 'rgba(255,255,255,.12)';
+          dt.style.color = 'rgba(226,232,240,.55)';
+          dt.textContent = String(si + 1);
+        }
+      }
 
       // 四柱色块波浪：0.0–0.85s 揭幕向上退场；4.48–5.22s 波浪落下再向上切入图 2
       for (var i = 0; i < 4; i++) {

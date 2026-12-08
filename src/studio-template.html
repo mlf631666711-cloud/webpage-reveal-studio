@@ -326,6 +326,28 @@ body.night .site-del:hover{background:rgba(248,113,113,.18);color:#fca5a5}
 .site-del.armed{background:#dc2626;color:#fff;padding:0 8px}
 .site-del svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+/* 侧栏底部极简 3 步使用说明卡片 */
+.rail-guide{
+  border-radius:var(--r-md);padding:11px 12px;display:flex;flex-direction:column;gap:8px;
+  background:rgba(11,106,91,.065);border:1px solid var(--g-bd);
+}
+body.night .rail-guide{background:rgba(79,191,166,.08)}
+.rail-guide-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;font-weight:750;color:var(--teal);letter-spacing:.3px;
+}
+.rail-guide-hd span:last-child{font-size:10px;color:var(--ink3);font-weight:600}
+.rail-guide-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.rail-guide-list li{
+  display:flex;align-items:flex-start;gap:7px;font-size:11.5px;line-height:1.42;color:var(--ink2);font-weight:500;
+}
+.rail-guide-list i{
+  width:16px;height:16px;border-radius:50%;flex:none;margin-top:1px;display:grid;place-items:center;
+  font:700 10px/1 ui-monospace,monospace;font-style:normal;
+  background:linear-gradient(155deg,#18947D,#0B6A5B);color:#fff;
+}
+@media(max-width:1060px){.rail-guide{display:none}}
+
 /* 侧栏底部当前页名片 (.g-chip) */
 .rail-card{border-radius:var(--r-md);padding:11px 12px;display:flex;align-items:center;gap:10px}
 .rail-av{
@@ -1112,6 +1134,32 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         <div class="rn" id="rail-title">Webpage</div>
         <div class="rs mono" id="rail-sub">2× PNG · READY</div>
       </div>
+    </div>
+
+    <!-- 左侧栏极简 3 步使用说明（按当前分类自动切换） -->
+    <div class="rail-guide ws-oa-only">
+      <div class="rail-guide-hd"><span>使用说明</span><span>3 步出片</span></div>
+      <ol class="rail-guide-list">
+        <li><i>1</i><span>点上方「图1 / 图2」换你的截图</span></li>
+        <li><i>2</i><span>顶栏改公众号名与回复关键词</span></li>
+        <li><i>3</i><span>选套模板，点右侧「渲染视频」</span></li>
+      </ol>
+    </div>
+    <div class="rail-guide ws-img-only">
+      <div class="rail-guide-hd"><span>使用说明</span><span>3 步出片</span></div>
+      <ol class="rail-guide-list">
+        <li><i>1</i><span>顶栏上传或直接拖入本地图片</span></li>
+        <li><i>2</i><span>可点「调整元素拆解」微调范围</span></li>
+        <li><i>3</i><span>选套动效，点右侧「渲染视频」</span></li>
+      </ol>
+    </div>
+    <div class="rail-guide ws-web-only">
+      <div class="rail-guide-hd"><span>使用说明</span><span>3 步出片</span></div>
+      <ol class="rail-guide-list">
+        <li><i>1</i><span>顶栏贴网址，点「获取网页并生成」</span></li>
+        <li><i>2</i><span>框选「高光展示区」锁定重点</span></li>
+        <li><i>3</i><span>选套动效，点右侧「渲染视频」</span></li>
+      </ol>
     </div>
   </aside>
 
