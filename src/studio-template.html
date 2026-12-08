@@ -163,6 +163,125 @@ body.night .nav-item .cnt{background:rgba(255,255,255,.08)}
 .nav-item.on{color:var(--ink);font-weight:650}
 .nav-item.on .cnt{background:linear-gradient(160deg,#12806D,#0B6A5B);color:#fff}
 
+/* 顶层工作台界面分类切换（网页展示 25 / 图片动画 24 / 公众号回复 05） */
+.ws-switch{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;
+  background:var(--g-in-bg);border:1px solid var(--g-bd);box-shadow:var(--g-in-sh);
+}
+.ws-btn{
+  border:0;border-radius:12px;background:transparent;color:var(--ink2);
+  padding:7px 6px;display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:11.5px;font-weight:650;cursor:pointer;white-space:nowrap;
+  transition:background .2s var(--ease),color .18s,box-shadow .2s;
+}
+.ws-btn.ws-full{grid-column:1 / -1}
+.ws-btn em{
+  font-style:normal;font-size:10px;padding:1.5px 5.5px;border-radius:999px;
+  background:rgba(14,35,40,.08);color:var(--ink3);font-weight:700;
+}
+body.night .ws-btn em{background:rgba(255,255,255,.10);color:var(--ink2)}
+.ws-btn:hover{color:var(--ink)}
+.ws-btn.on{background:var(--pill-bg);color:var(--ink);box-shadow:var(--pill-sh)}
+.ws-btn.on em{background:linear-gradient(160deg,#12806D,#0B6A5B);color:#fff}
+
+/* 按当前工作台模式自动显隐对应面板 */
+body:not(.ws-web) .ws-web-only{display:none !important}
+body:not(.ws-image) .ws-img-only{display:none !important}
+body:not(.ws-oa) .ws-oa-only{display:none !important}
+
+/* 公众号留言回复顶栏与双图资产区 */
+.oa-bar{
+  flex:1 1 520px;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;
+  background:var(--g-in-bg);border:1px solid var(--g-bd-strong);box-shadow:var(--g-in-sh), inset 0 1px 0 rgba(255,255,255,.55);
+  flex-wrap:wrap;
+}
+.oa-field-in{
+  height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.56);color:var(--ink);font-size:12px;font-weight:600;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+body.night .oa-field-in{background:rgba(255,255,255,.08);color:var(--ink)}
+.oa-field-in:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,106,91,.16)}
+.oa-assets-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.oa-shot-card{
+  border-radius:16px;overflow:hidden;border:1.5px dashed rgba(18,148,125,.32);background:var(--g-chip);
+  display:flex;flex-direction:column;transition:all .18s var(--ease);cursor:pointer;
+}
+.oa-shot-card:hover,.oa-shot-card.dragover{border-color:var(--teal);border-style:solid;transform:translateY(-2px);box-shadow:var(--g-sh-sm)}
+.oa-shot-preview{
+  height:186px;background:#091115;display:flex;align-items:center;justify-content:center;padding:10px;position:relative;overflow:hidden;
+}
+.oa-shot-preview img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.oa-shot-badge{
+  position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:999px;
+  background:rgba(8,22,26,.82);color:#7AE3CA;border:1px solid rgba(79,191,166,.4);
+  font:700 10.5px/1 ui-monospace,monospace;backdrop-filter:blur(8px);
+}
+.oa-shot-foot{
+  padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--line-soft);font-size:12px;color:var(--ink2);
+}
+.oa-shot-foot strong{color:var(--ink);font-size:12.5px}
+.oa-extra-row{
+  margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 13px;border-radius:14px;background:rgba(11,106,91,.06);border:1px solid var(--line-soft);
+}
+body.night .oa-extra-row{background:rgba(79,191,166,.08)}
+@media(max-width:760px){.oa-assets-grid{grid-template-columns:1fr}}
+
+/* 图片转动画顶栏控制胶囊 */
+.img-bar{
+  flex:1 1 480px;display:flex;align-items:center;gap:9px;padding:6px 6px 6px 10px;border-radius:999px;
+  background:var(--g-in-bg);border:1px solid var(--g-bd-strong);box-shadow:var(--g-in-sh), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:border-color .18s,box-shadow .18s;
+}
+.img-bar.dragover{border-color:var(--teal);box-shadow:var(--g-in-sh), 0 0 0 3px rgba(18,148,125,.28)}
+.img-bar-thumb{
+  width:34px;height:34px;border-radius:999px;overflow:hidden;flex:none;
+  border:1.5px solid rgba(255,255,255,.65);box-shadow:0 3px 10px rgba(8,26,30,.2);background:#071317;
+}
+.img-bar-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.img-title-in{
+  flex:1 1 auto;min-width:120px;height:34px;border:0;background:transparent;color:var(--ink);
+  font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;outline:none;
+}
+.img-title-in::placeholder{color:var(--ink3);font-weight:500}
+.img-assets-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:stretch}
+.img-preview-card{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--g-bd-strong);
+  background:#071317;aspect-ratio:4/3;cursor:zoom-in;box-shadow:var(--g-sh-sm);
+}
+.img-preview-card img{width:100%;height:100%;object-fit:cover;display:block}
+.img-dropzone{
+  border-radius:16px;border:1.5px dashed rgba(18,148,125,.38);background:rgba(18,148,125,.05);
+  padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px;
+  cursor:pointer;transition:all .18s var(--ease);
+}
+.img-dropzone:hover,.img-dropzone.dragover{border-color:var(--teal);background:rgba(18,148,125,.11);transform:translateY(-1px)}
+.img-dropzone h3{margin:0;font-size:14.5px;font-weight:750;color:var(--ink)}
+.img-dropzone p{margin:0;font-size:12px;line-height:1.65;color:var(--ink2)}
+.img-drop-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.img-drop-chips span{
+  font-size:11px;padding:3px 9px;border-radius:999px;background:var(--g-chip);
+  border:1px solid var(--g-bd);color:var(--ink2);font-weight:600;
+}
+.img-layers-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin-top:14px}
+.img-layer-chip{
+  border-radius:12px;border:1px solid var(--g-bd);background:var(--g-chip);padding:8px;
+  display:flex;flex-direction:column;gap:6px;transition:transform .16s var(--spring),border-color .16s;cursor:pointer;
+}
+.img-layer-chip:hover{transform:translateY(-2px);border-color:var(--teal)}
+.img-layer-thumb{
+  height:56px;border-radius:8px;overflow:hidden;display:grid;place-items:center;padding:4px;
+  background-color:#0b1519;
+  background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%),linear-gradient(-45deg,rgba(255,255,255,.06) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(255,255,255,.06) 75%),linear-gradient(-45deg,transparent 75%,rgba(255,255,255,.06) 75%);
+  background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0;
+}
+.img-layer-thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.img-layer-nm{font-size:11px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.img-layer-rl{font-size:9.5px;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+@media(max-width:760px){.img-assets-grid{grid-template-columns:1fr}}
+
 .rail-div{height:1px;background:var(--line-soft);margin:0 8px}
 
 /* 侧栏已采集站点切换区 */
@@ -452,6 +571,7 @@ body.cinema .stage-foot{display:none}
 .ecard[data-group="camera"] .ecard-pill{border-color:rgba(217,138,82,.55);color:#F3BE92}
 .ecard[data-group="creative"] .ecard-pill{border-color:rgba(167,139,250,.65);color:#DDD6FE}
 .ecard[data-group="wireframe"] .ecard-pill{border-color:rgba(125,211,252,.72);color:#BAE6FD}
+.ecard[data-group="oa-tpl"] .ecard-pill{border-color:rgba(40,210,160,.72);color:#A7F3D0}
 .ecard-play-hint{
   position:absolute;right:10px;bottom:10px;z-index:5;padding:4px 10px;border-radius:999px;
   font:600 10.5px/1 -apple-system,sans-serif;background:rgba(10,20,24,.74);color:#fff;
@@ -800,6 +920,25 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 14px 34px rgba(11,106,91,.38);
   transition:opacity .2s var(--ease),transform .24s var(--spring);
 }
+/* 极速无头渲染模式 (?render=1)：完全剥离画廊/光球/侧栏等后台 DOM，仅挂载单一 100vh 舞台 */
+body.render-mode{background:#000 !important;overflow:hidden !important}
+body.render-mode .atmo,
+body.render-mode .rail,
+body.render-mode .topbar,
+body.render-mode .stage-top,
+body.render-mode .transport,
+body.render-mode .stage-foot,
+body.render-mode .inspector,
+body.render-mode .sec-head,
+body.render-mode #cards-grid,
+body.render-mode .assets-panel,
+body.render-mode .cinema-exit{display:none !important}
+body.render-mode .shell,
+body.render-mode .main-board,
+body.render-mode .studio-hero,
+body.render-mode .stage-wrap{padding:0 !important;margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;max-width:none !important;width:100vw !important;height:100vh !important}
+body.render-mode .stage-box{width:100vw !important;height:100vh !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
+
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:1320px){
@@ -839,15 +978,28 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   <!-- ============ 左侧独立液态玻璃侧栏 ============ -->
   <aside class="rail g-panel">
     <div class="rail-brand">
-      <div class="logo-mark">25×</div>
+      <div class="logo-mark" id="brand-mark">24×</div>
       <div>
         <h1>Halo Stage</h1>
-        <small>LIQUID GLASS</small>
+        <small id="brand-sub">IMAGE MOTION</small>
       </div>
     </div>
 
-    <nav class="rail-nav" id="rail-nav">
-      <div class="nav-pill" id="nav-pill"></div>
+    <!-- 顶层界面分类：网页展示 (25) / 图片转动画 (24) / 公众号回复模板 (05) -->
+    <div class="ws-switch" id="ws-switch" title="切换工作台界面分类">
+      <button type="button" class="ws-btn" data-ws="web">
+        <span>🌐 网页</span><em class="mono">25</em>
+      </button>
+      <button type="button" class="ws-btn" data-ws="image">
+        <span>🖼 图片</span><em class="mono">24</em>
+      </button>
+      <button type="button" class="ws-btn on ws-full" data-ws="oa">
+        <span>💬 公众号回复模板</span><em class="mono">05</em>
+      </button>
+    </div>
+
+    <nav class="rail-nav ws-web-only" id="rail-nav-web">
+      <div class="nav-pill" id="nav-pill-web"></div>
       <button type="button" class="nav-item on" data-g="all">
         <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
         <span>全部动效</span><span class="cnt mono">25</span>
@@ -874,13 +1026,74 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       </button>
     </nav>
 
+    <nav class="rail-nav ws-img-only" id="rail-nav-img">
+      <div class="nav-pill" id="nav-pill-img"></div>
+      <button type="button" class="nav-item on" data-g="all">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+        <span>全部图片动效</span><span class="cnt mono">24</span>
+      </button>
+      <button type="button" class="nav-item" data-g="im-mg">
+        <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><polygon points="16.5,4.5 20.5,11.5 12.5,11.5"/><rect x="5" y="14.5" width="14" height="5" rx="2.5"/></svg>
+        <span>MG 动画</span><span class="cnt mono">05</span>
+      </button>
+      <button type="button" class="nav-item" data-g="im-wire">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <span>玻璃线框</span><span class="cnt mono">05</span>
+      </button>
+      <button type="button" class="nav-item" data-g="im-choreo">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="3"/><path d="M17 10l4-2.5v9L17 14"/></svg>
+        <span>镜头叙事</span><span class="cnt mono">05</span>
+      </button>
+      <button type="button" class="nav-item" data-g="im-decon">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>空间解构</span><span class="cnt mono">05</span>
+      </button>
+      <button type="button" class="nav-item" data-g="im-style">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span>视觉风格</span><span class="cnt mono">04</span>
+      </button>
+    </nav>
+
+    <nav class="rail-nav ws-oa-only" id="rail-nav-oa">
+      <div class="nav-pill" id="nav-pill-oa"></div>
+      <button type="button" class="nav-item on" data-g="all">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>全部回复模板</span><span class="cnt mono">05</span>
+      </button>
+    </nav>
+
     <div class="rail-div"></div>
 
-    <div class="rail-sec-lbl">
+    <div class="rail-sec-lbl ws-web-only">
       <span>已采网页</span>
       <span class="srv-dot" id="srv-pill"><i></i><span id="srv-txt">离线</span></span>
     </div>
-    <div class="site-list" id="site-list"></div>
+    <div class="site-list ws-web-only" id="site-list"></div>
+
+    <div class="rail-sec-lbl ws-img-only">
+      <span>图片素材库</span>
+      <button type="button" class="d-btn" id="img-rail-add" style="height:22px;padding:0 8px;font-size:10.5px">+ 导入</button>
+    </div>
+    <div class="site-list ws-img-only" id="img-list"></div>
+
+    <div class="rail-sec-lbl ws-oa-only">
+      <span>双图槽位</span>
+      <span class="mono" style="font-size:10px;color:var(--teal)">8.0s · 60fps</span>
+    </div>
+    <div class="site-list ws-oa-only" id="oa-slot-list">
+      <div class="site-row on">
+        <button type="button" class="site-btn" id="oa-rail-slot1">
+          <span class="s-ico"><img id="oa-rail-img1" src="" alt="" style="width:100%;height:100%;object-fit:cover"></span>
+          <span class="s-tx"><span class="s-nm">图 1 · 公众号主页</span><span class="s-h mono" id="oa-rail-dim1">点击替换主页图</span></span>
+        </button>
+      </div>
+      <div class="site-row on">
+        <button type="button" class="site-btn" id="oa-rail-slot2">
+          <span class="s-ico"><img id="oa-rail-img2" src="" alt="" style="width:100%;height:100%;object-fit:cover"></span>
+          <span class="s-tx"><span class="s-nm">图 2 · 私信回复页</span><span class="s-h mono" id="oa-rail-dim2">点击替换回复图</span></span>
+        </button>
+      </div>
+    </div>
 
     <div class="rail-div"></div>
 
@@ -897,7 +1110,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   <div class="main-board g-board">
     <!-- 顶部栏：URL 液态输入胶囊 + 工具球 -->
     <header class="topbar">
-      <form class="url-form" id="url-form">
+      <form class="url-form ws-web-only" id="url-form">
         <svg class="link-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <input class="url-input" id="url-input" type="text" placeholder="输入任意网页链接，自动拆解组件并生成 25 式高清动效…" autocomplete="off">
         <select class="pill-sel" id="theme-select" title="网页采集配色">
@@ -907,6 +1120,32 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
         </select>
         <button class="btn-teal" id="capture-btn" type="submit">获取网页并生成</button>
       </form>
+
+      <div class="img-bar ws-img-only" id="img-bar">
+        <div class="img-bar-thumb"><img id="img-bar-thumb" src="" alt=""></div>
+        <input class="img-title-in" id="img-title-in" type="text" placeholder="输入海报/封面展示标题（拖拽图片至此或 Ctrl+V 粘贴）…" autocomplete="off">
+        <select class="pill-sel" id="img-fit-sel" title="画面适配模式">
+          <option value="smart">原比例适配</option>
+          <option value="cover">16:10 满幅</option>
+        </select>
+        <select class="pill-sel" id="img-sharp-sel" title="2× 超清超分与文字锐化清晰度">
+          <option value="hd">✨ 2×超清</option>
+          <option value="ultra">💎 极致锐利</option>
+          <option value="off">原图直出</option>
+        </select>
+        <button class="btn-teal" id="img-upload-btn" type="button">📁 上传本地图片</button>
+        <input type="file" id="img-file-input" accept="image/*" style="display:none">
+      </div>
+
+      <div class="oa-bar ws-oa-only" id="oa-bar">
+        <input class="oa-field-in" id="oa-name-in" type="text" value="星辰动效实验室" placeholder="公众号名称" style="width:124px" title="公众号名称（同步至 MG 引导栏与悬浮气泡）">
+        <input class="oa-field-in" id="oa-kw-in" type="text" value="Halo2026" placeholder="私信回复关键词…" style="flex:1 1 160px;min-width:130px" title="输入框逐字敲击的关键词">
+        <label class="sw-lbl" style="font-size:11.5px;white-space:nowrap" title="自动遮盖图 2 右侧个人头像，保护隐私"><input type="checkbox" id="oa-hideav-chk" checked> 隐藏右侧头像</label>
+        <button class="d-btn" id="oa-up1-btn" type="button" style="height:32px;padding:0 11px;font-size:11.5px">📁 图1主页</button>
+        <button class="btn-teal" id="oa-up2-btn" type="button" style="height:32px;padding:0 12px;font-size:11.5px">📁 图2回复</button>
+        <input type="file" id="oa-file1" accept="image/*" style="display:none">
+        <input type="file" id="oa-file2" accept="image/*" style="display:none">
+      </div>
 
       <div class="orb-tools">
         <div class="seg-glass" id="stage-mode" title="舞台灯光模式">
@@ -934,7 +1173,11 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
             <span class="en" id="hero-en">Document Typewriter Reveal</span>
           </div>
           <div style="display:flex;gap:6px;flex:none;align-items:center">
-            <button class="d-btn roi-hot" id="roi-edit-btn" type="button" title="自定义全页高光展示部分与聚焦框文字（同步全部 25 式动效）">✨ 自定义高光展示</button>
+            <button class="d-btn roi-hot ws-web-only" id="roi-edit-btn" type="button" title="自定义全页高光展示部分与聚焦框文字（同步全部 25 式动效）">✨ 自定义高光展示</button>
+            <button class="d-btn roi-hot ws-img-only" id="iel-edit-btn" type="button" title="可视化调整图片内拆解出的文字与画面元素框，实时重编全部 24 式动效">🧩 调整元素拆解</button>
+            <button class="d-btn ws-img-only" id="img-replace-btn" type="button" title="上传或拖拽任意本地图片自动解析元素并生成 24 式动效">📁 换图</button>
+            <button class="d-btn ws-oa-only" id="oa-stage-up1" type="button" title="替换图 1（公众号主页截图）">📁 换图1</button>
+            <button class="d-btn ws-oa-only" id="oa-stage-up2" type="button" title="替换图 2（私信自动回复截图）">📁 换图2</button>
             <button class="d-btn icon-only" id="prev-btn" type="button" title="上一式 (←)">
               <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
             </button>
@@ -1004,17 +1247,19 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
 
         <div class="ins-actions">
           <button class="ins-btn accent" id="open-export-btn" type="button">🎬 渲染视频</button>
-          <button class="ins-btn" id="ins-roi-btn" type="button">✨ 高光展示区</button>
+          <button class="ins-btn ws-web-only" id="ins-roi-btn" type="button">✨ 高光展示区</button>
+          <button class="ins-btn ws-img-only" id="ins-iel-btn" type="button">🧩 元素拆解</button>
+          <button class="ins-btn ws-oa-only" id="ins-oa-av-btn" type="button">🙈 头像已隐藏</button>
           <button class="ins-btn" id="export-one-btn" type="button">⬇ 导出 HTML</button>
-          <button class="ins-btn" id="upload-trigger-btn" type="button">🖼 替换截图</button>
+          <button class="ins-btn" id="upload-trigger-btn" type="button">🖼 替换图片</button>
           <input type="file" id="upload-file-input" accept="image/*" style="display:none">
         </div>
       </aside>
     </section>
 
-    <!-- 25 式液态玻璃卡片画廊 -->
+    <!-- 动效液态玻璃卡片画廊 -->
     <div class="sec-head">
-      <h2>25 式网页展示动效 <span id="gallery-sub">悬停实时预览 · 光斑跟随 · 点击载入主舞台</span></h2>
+      <h2><span id="gallery-title">24 式图片转动画预设</span> <span id="gallery-sub">悬停实时预览 · 光斑跟随 · 点击载入主舞台</span></h2>
       <div class="sec-right">
         <div class="seg-glass" id="col-switch" title="切换画廊列数">
           <button type="button" data-c="3" class="on">三列</button>
@@ -1026,8 +1271,8 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     </div>
     <section class="cards-grid" id="cards-grid"></section>
 
-    <!-- 实时采集资产玻璃 Bento 条 -->
-    <section class="assets-panel g-panel">
+    <!-- 实时采集资产玻璃 Bento 条（网页模式） -->
+    <section class="assets-panel g-panel ws-web-only">
       <div class="assets-head">
         <div class="assets-info">
           <img id="meta-fav" src="" alt="" style="display:none">
@@ -1043,6 +1288,83 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
         </div>
       </div>
       <div class="shots-strip" id="shots-strip"></div>
+    </section>
+
+    <!-- 图片资产与拖拽区 Bento 条（图片转动画模式） -->
+    <section class="assets-panel g-panel ws-img-only">
+      <div class="assets-head">
+        <div class="assets-info">
+          <div>
+            <p class="pt" id="img-meta-title">Halo WebStage 封面</p>
+            <div class="pu"><span class="mono" id="img-meta-sub">1024×768 · 4:3 · 默认内置高清演示封面</span></div>
+          </div>
+        </div>
+        <div class="swatch-row">
+          <span class="swatch"><i id="img-meta-swatch"></i><span id="img-meta-accent">#28d2a0</span></span>
+          <span class="swatch mono" id="img-meta-dims">1024 × 768</span>
+          <span class="swatch">24 式预设 · 60fps</span>
+        </div>
+      </div>
+      <div class="img-assets-grid">
+        <div class="img-preview-card" id="img-preview-card" title="点击查看大图">
+          <img id="img-preview-src" src="" alt="">
+        </div>
+        <div class="img-dropzone" id="img-dropzone">
+          <h3>🧩 自动解析画面文字与视觉元素 · 生成干净底图 + 24 式创意分镜 / MG / 玻璃线框</h3>
+          <p>上传、拖拽任意海报/封面/产品图或按 <kbd>Ctrl+V</kbd> 粘贴，引擎将自动拆解其中的标志、标题、按钮与主体并漫水去底抠像；点击下方任意元素层或上方「🧩 调整元素拆解」即可自由微调范围与角色。</p>
+          <div class="img-drop-chips">
+            <span id="img-el-cnt-chip">已拆解 8 个独立元素</span>
+            <span>边框漫水透明抠像</span>
+            <span>干净底图自动修补</span>
+            <span>支持 1080P/4K 极速渲染</span>
+          </div>
+        </div>
+      </div>
+      <div class="img-layers-strip" id="img-layers-strip"></div>
+    </section>
+
+    <!-- 公众号留言回复双图资产与文案区 Bento 条（公众号模板模式） -->
+    <section class="assets-panel g-panel ws-oa-only" id="assets-panel-oa">
+      <div class="assets-head">
+        <div class="assets-info">
+          <div>
+            <p class="pt" id="oa-meta-title">星辰动效实验室 · 公众号留言自动回复模板</p>
+            <div class="pu"><span class="mono" id="oa-meta-sub">关键词：Halo2026 · 5 套风格 · 自动隐藏右侧头像</span></div>
+          </div>
+        </div>
+        <div class="swatch-row">
+          <span class="swatch"><i style="background:#28d2a0"></i><span id="oa-meta-av">右侧头像：已隐藏</span></span>
+          <span class="swatch mono">8.0s · 60fps</span>
+          <span class="swatch">支持 1080P/4K &amp; 透明底</span>
+        </div>
+      </div>
+      <div class="oa-assets-grid">
+        <div class="oa-shot-card" id="oa-drop-1" title="点击或拖拽图片替换「图 1 · 公众号主页」">
+          <div class="oa-shot-preview">
+            <span class="oa-shot-badge">STEP 01 · 主页</span>
+            <img id="oa-prev-1" src="" alt="">
+          </div>
+          <div class="oa-shot-foot">
+            <div><strong>图 1 · 公众号主页截图</strong><div class="mono" id="oa-dim-1" style="font-size:10.5px;color:var(--ink3)">532 × 768</div></div>
+            <span class="d-btn" style="height:28px;padding:0 10px;font-size:11px">点击/拖入替换</span>
+          </div>
+        </div>
+        <div class="oa-shot-card" id="oa-drop-2" title="点击或拖拽图片替换「图 2 · 私信回复页」">
+          <div class="oa-shot-preview">
+            <span class="oa-shot-badge">STEP 02 · 回复</span>
+            <img id="oa-prev-2" src="" alt="">
+          </div>
+          <div class="oa-shot-foot">
+            <div><strong>图 2 · 私信自动回复截图</strong><div class="mono" id="oa-dim-2" style="font-size:10.5px;color:var(--ink3)">593 × 628</div></div>
+            <span class="d-btn" style="height:28px;padding:0 10px;font-size:11px">点击/拖入替换</span>
+          </div>
+        </div>
+      </div>
+      <div class="oa-extra-row">
+        <span style="font-size:12px;font-weight:700;color:var(--ink2)">回复提示标签：</span>
+        <input class="oa-field-in" id="oa-reply-in" type="text" value="自动回复开源资料" placeholder="例如：自动回复开源资料 / 领取模板包" style="flex:1 1 200px">
+        <button class="d-btn" id="oa-reset-btn" type="button" style="height:32px;padding:0 12px;font-size:11.5px">↺ 恢复默认演示素材</button>
+      </div>
     </section>
   </div>
 </div>
@@ -1266,18 +1588,109 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   </div>
 </div>
 
+<!-- 图片元素拆解可视化编辑器 -->
+<div class="modal-mask" id="iel-mask">
+  <div class="roi-modal">
+    <div class="roi-head">
+      <div class="roi-head-l">
+        <h2>🧩 图片元素拆解与镜头编排编辑器</h2>
+        <span style="font-size:12px;color:var(--ink3)">拖拽/缩放调整解析出的文字与画面元素框，点击「应用」将自动重做干净底图与漫水抠像，并驱动全部 15 式动效</span>
+      </div>
+      <div class="roi-head-r">
+        <button class="d-btn" id="iel-auto-btn" type="button">🪄 自动重新解析</button>
+        <button class="d-btn" id="iel-add-btn" type="button">＋ 新增元素框</button>
+        <button class="d-btn icon-only" id="iel-close-x" type="button" title="关闭">✕</button>
+      </div>
+    </div>
+    <div class="roi-body">
+      <div class="roi-canvas-col">
+        <div class="roi-canvas" id="iel-canvas" style="aspect-ratio:4/3">
+          <img id="iel-img" src="" alt="" style="width:100%;height:100%;object-fit:fill;display:block">
+          <div class="roi-boxes-layer" id="iel-boxes-layer"></div>
+        </div>
+        <div class="roi-tip">
+          <span>操作提示：点击元素框选中 → 拖拽移动 / 四角缩放 / 在右侧切换语义角色（标志/主标题/按钮/主视觉/手机）</span>
+          <span class="mono" id="iel-active-read">元素 01</span>
+        </div>
+      </div>
+      <div class="roi-side">
+        <div id="iel-slots" style="max-height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px"></div>
+        <div class="roi-foot">
+          <button class="d-btn" id="iel-del-btn" type="button" style="color:#dc2626">🗑 删除选中</button>
+          <div style="display:flex;gap:7px">
+            <button class="d-btn" id="iel-cancel-btn" type="button">取消</button>
+            <button class="btn-teal" id="iel-apply-btn" type="button">✓ 应用并重编 15 式动效</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
-<script>/*__ANIMATIONS_JS__*/</script>
+<script id="web-engine-script">/*__ANIMATIONS_JS__*/</script>
+<script id="img-parser-script">/*__IMAGE_PARSER_JS__*/</script>
+<script id="img-engine-script">/*__IMAGE_ANIMATIONS_JS__*/</script>
+<script id="oa-engine-script">/*__OA_TEMPLATES_JS__*/</script>
 <script id="initial-page-data" type="application/json">/*__PAGE_DATA__*/</script>
+<script id="initial-image-data" type="application/json">/*__DEFAULT_IMAGE_DATA__*/</script>
+<script id="initial-oa-data" type="application/json">/*__DEFAULT_OA_DATA__*/</script>
 
 <script>
 (function () {
   'use strict';
 
+  var RENDER_MODE = /[?&]render=1\b/.test(location.search);
   var Engine = window.WebRevealEngine;
-  var EFFECTS = Engine.EFFECTS;
+  var ImgEngine = window.ImageMotionEngine;
+  var OAEngine = window.OAMotionEngine;
+  var WEB_EFFECTS = Engine.EFFECTS;
+  var IMG_EFFECTS = ImgEngine ? ImgEngine.EFFECTS : [];
+  var OA_EFFECTS = OAEngine ? OAEngine.EFFECTS : [];
   var CURRENT_PAGE = JSON.parse(document.getElementById('initial-page-data').textContent);
+  var DEFAULT_OA = (function () {
+    try {
+      var el = document.getElementById('initial-oa-data');
+      if (el && el.textContent && el.textContent.trim().charAt(0) === '{') {
+        return JSON.parse(el.textContent);
+      }
+    } catch (e) {}
+    return {
+      accountName: '星辰动效实验室',
+      keyword: 'Halo2026',
+      replyNote: '自动回复开源资料',
+      hideAvatar: true,
+      chatBg: '#1e1e1f',
+      img1W: 1064, img1H: 1536,
+      img2W: 1186, img2H: 1256,
+      img1: '',
+      img2: '',
+    };
+  })();
+  var CURRENT_OA = Object.assign({}, DEFAULT_OA);
+  var DEFAULT_IMAGE = (function () {
+    try {
+      var el = document.getElementById('initial-image-data');
+      if (el && el.textContent && el.textContent.trim().charAt(0) === '{') {
+        return JSON.parse(el.textContent);
+      }
+    } catch (e) {}
+    return {
+      id: 'demo-cover',
+      name: 'Halo WebStage 封面',
+      title: 'HALO WEBSTAGE · 任意网页链接 一键出大片',
+      subtitle: '1024×768 · 4:3 · IMAGE MOTION',
+      width: 1024,
+      height: 768,
+      accent: '#28d2a0',
+      isDark: true,
+      fitMode: 'smart',
+      src: (CURRENT_PAGE.images && CURRENT_PAGE.images.desktopHero) || '',
+    };
+  })();
+  var IMAGE_LIBRARY = [DEFAULT_IMAGE];
+  var CURRENT_IMAGE = DEFAULT_IMAGE;
   var AUTO_ROIS_MAP = {};
   AUTO_ROIS_MAP[CURRENT_PAGE.slug || 'default'] = JSON.parse(JSON.stringify(Engine.getFocusBoxes(CURRENT_PAGE)));
 
@@ -1324,23 +1737,37 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   restoreSavedRois(CURRENT_PAGE);
 
   var state = {
-    activeIdx: 20, // 默认打开 21 号 willphan-skills 线框玻璃显影动效
+    workspace: (location.hash === '#web' ? 'web' : (location.hash === '#image' ? 'image' : 'oa')), // 默认展示「公众号回复模板 (05式)」，一键切换图片动画 / 网页展示
+    activeIdx: 0,
+    webActiveIdx: 20, // 网页模式默认 21 号线框玻璃
+    imgActiveIdx: 14, // 图片模式默认 15 号经典 MG 色块推幕弹入
+    oaActiveIdx: 0,   // 公众号模式默认 01 号玻璃线框经典私信流程
     t: 0,
     playing: true,
     loop: true,
     speed: 1,
     stageMode: 'auto',
     groupFilter: 'all',
+    webGroupFilter: 'all',
+    imgGroupFilter: 'all',
+    oaGroupFilter: 'all',
     playAllCards: false,
     serverOnline: false,
     night: false,
     cmdIdx: 0,
   };
 
+  function isWebMode() { return state.workspace === 'web'; }
+  function isImgMode() { return state.workspace === 'image'; }
+  function isOAMode() { return state.workspace === 'oa'; }
+  function curEngine() { return isOAMode() ? OAEngine : (isImgMode() ? ImgEngine : Engine); }
+  function curEffects() { return isOAMode() ? OA_EFFECTS : (isImgMode() ? IMG_EFFECTS : WEB_EFFECTS); }
+  function curPayload() { return isOAMode() ? CURRENT_OA : (isImgMode() ? CURRENT_IMAGE : CURRENT_PAGE); }
+
   var heroMount = null;
   var cardMounts = [];
-  var cardHover = EFFECTS.map(function () { return false; });
-  var cardTimes = EFFECTS.map(function (e) { return e.rest; });
+  var cardHover = [];
+  var cardTimes = [];
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -1358,10 +1785,297 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
 
   /* ---------- 侧栏液态滑动高亮胶囊定位 ---------- */
   function moveNavPill(btn) {
-    var pill = $('nav-pill');
+    var pill = isOAMode() ? $('nav-pill-oa') : (isImgMode() ? $('nav-pill-img') : $('nav-pill-web'));
     if (!pill || !btn) return;
     pill.style.transform = 'translateY(' + btn.offsetTop + 'px)';
     pill.style.height = btn.offsetHeight + 'px';
+  }
+
+  /* ---------- 公众号留言回复双图元数据渲染与换图 ---------- */
+  function renderOAMeta() {
+    if (!CURRENT_OA) return;
+    var oa = CURRENT_OA;
+    if ($('oa-name-in')) $('oa-name-in').value = oa.accountName || '';
+    if ($('oa-kw-in')) $('oa-kw-in').value = oa.keyword || '';
+    if ($('oa-reply-in')) $('oa-reply-in').value = oa.replyNote || '';
+    if ($('oa-hideav-chk')) $('oa-hideav-chk').checked = oa.hideAvatar !== false;
+    if ($('oa-prev-1')) $('oa-prev-1').src = oa.img1 || '';
+    if ($('oa-prev-2')) $('oa-prev-2').src = oa.img2 || '';
+    if ($('oa-rail-img1')) $('oa-rail-img1').src = oa.img1 || '';
+    if ($('oa-rail-img2')) $('oa-rail-img2').src = oa.img2 || '';
+    var d1 = (oa.img1W || 532) + ' × ' + (oa.img1H || 768);
+    var d2 = (oa.img2W || 593) + ' × ' + (oa.img2H || 628);
+    if ($('oa-dim-1')) $('oa-dim-1').textContent = d1;
+    if ($('oa-dim-2')) $('oa-dim-2').textContent = d2;
+    if ($('oa-rail-dim1')) $('oa-rail-dim1').textContent = d1;
+    if ($('oa-rail-dim2')) $('oa-rail-dim2').textContent = d2;
+    if ($('oa-meta-title')) $('oa-meta-title').textContent = (oa.accountName || '公众号') + ' · 留言自动回复演示模板';
+    if ($('oa-meta-sub')) $('oa-meta-sub').textContent = '关键词：' + (oa.keyword || '未设置') + ' · 5 套创意风格 · ' + (oa.hideAvatar !== false ? '右侧头像已隐藏' : '右侧头像显示中');
+    if ($('oa-meta-av')) $('oa-meta-av').textContent = oa.hideAvatar !== false ? '右侧头像：已隐藏' : '右侧头像：显示';
+    if ($('ins-oa-av-btn')) $('ins-oa-av-btn').textContent = oa.hideAvatar !== false ? '🙈 头像已隐藏' : '👁 显示头像中';
+
+    if (isOAMode()) {
+      var railAv = $('rail-av');
+      if (railAv && oa.img1) railAv.innerHTML = '<img src="' + oa.img1 + '" alt="" style="width:100%;height:100%;object-fit:cover">';
+      if ($('rail-title')) $('rail-title').textContent = (oa.accountName || '公众号') + ' · 回复模板';
+      if ($('rail-sub')) $('rail-sub').textContent = '5 TEMPLATES · ' + (oa.keyword || 'KEYWORD').slice(0, 14);
+    }
+  }
+
+  function loadOAImageFile(slot, file) {
+    if (!file || !/^image\//i.test(file.type || 'image/png')) {
+      toast('请选择 PNG / JPG / WebP 图片文件');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = reader.result;
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || 560;
+        var h = img.naturalHeight || 720;
+        if (slot === 1) {
+          CURRENT_OA.img1 = dataUrl;
+          CURRENT_OA.img1W = w;
+          CURRENT_OA.img1H = h;
+        } else {
+          CURRENT_OA.img2 = dataUrl;
+          CURRENT_OA.img2W = w;
+          CURRENT_OA.img2H = h;
+          // 自动采样聊天区底色，替换不同深浅主题微信截图时自动精准贴合隐藏头像
+          try {
+            var cv = document.createElement('canvas');
+            cv.width = 64; cv.height = 64;
+            var cx = cv.getContext('2d');
+            cx.drawImage(img, 0, 0, 64, 64);
+            var px = cx.getImageData(Math.round(64 * 0.5), Math.round(64 * 0.46), 1, 1).data;
+            CURRENT_OA.chatBg = '#' + [px[0], px[1], px[2]].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+          } catch (e) {}
+        }
+        renderOAMeta();
+        if (isOAMode()) {
+          buildCards();
+          mountHero(state.oaActiveIdx, false);
+        }
+        toast('已替换图 ' + slot + '（' + w + '×' + h + '）并同步全部 5 套公众号模板！');
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- 图片元数据渲染与素材库 ---------- */
+  function renderImageMeta() {
+    if (!CURRENT_IMAGE) return;
+    var m = CURRENT_IMAGE;
+    if ($('img-bar-thumb')) $('img-bar-thumb').src = m.src;
+    if ($('img-title-in')) $('img-title-in').value = m.title || m.name || '';
+    if ($('img-fit-sel')) $('img-fit-sel').value = m.fitMode || 'smart';
+    if ($('img-sharp-sel')) $('img-sharp-sel').value = m.sharpness || 'hd';
+    if ($('img-meta-title')) $('img-meta-title').textContent = m.title || m.name || 'Image Asset';
+    var ratioTxt = m.width && m.height ? (m.width + '×' + m.height + ' · ' + (m.width / m.height).toFixed(2) + ':1') : 'HD IMAGE';
+    if ($('img-meta-sub')) $('img-meta-sub').textContent = ratioTxt + ' · ' + (m.id === 'demo-cover' ? '默认内置高清演示封面' : '本地导入高清图片');
+    if ($('img-meta-swatch')) $('img-meta-swatch').style.background = m.accent || '#28d2a0';
+    if ($('img-meta-accent')) $('img-meta-accent').textContent = (m.isDark !== false ? '深色调 · ' : '浅色调 · ') + (m.accent || '#28d2a0');
+    var hdTxt = (m._compiled && m._compiled.hdWidth && m._compiled.hdWidth > (m.width || 0))
+      ? ((m.width || 1024) + '×' + (m.height || 768) + ' → ' + m._compiled.hdWidth + '×' + m._compiled.hdHeight + ' HD')
+      : ((m.width || 1024) + ' × ' + (m.height || 768));
+    if ($('img-meta-dims')) $('img-meta-dims').textContent = hdTxt;
+    if ($('img-preview-src')) $('img-preview-src').src = m.src;
+
+    var layers = (m._compiled && m._compiled.layers) || [];
+    if ($('img-el-cnt-chip')) $('img-el-cnt-chip').textContent = '已拆解 ' + layers.length + ' 个独立元素';
+    var strip = $('img-layers-strip');
+    if (strip) {
+      strip.innerHTML = layers.map(function (el, idx) {
+        return '<div class="img-layer-chip" data-ei="' + idx + '" title="点击打开元素拆解编辑器调整此图层">'
+          + '<div class="img-layer-thumb"><img src="' + (el.spriteSrc || m.src) + '" alt=""></div>'
+          + '<div class="img-layer-nm">' + (el.label || ('元素 ' + (idx + 1))) + '</div>'
+          + '<div class="img-layer-rl mono">' + (el.role || 'element') + ' · Z' + (el.z || 50) + '</div>'
+          + '</div>';
+      }).join('');
+      Array.prototype.forEach.call(strip.querySelectorAll('.img-layer-chip'), function (chip) {
+        chip.addEventListener('click', function () {
+          openImgElemEditor(parseInt(chip.getAttribute('data-ei'), 10) || 0);
+        });
+      });
+    }
+
+    if (isImgMode()) {
+      var railAv = $('rail-av');
+      if (railAv) railAv.innerHTML = '<img src="' + m.src + '" alt="" style="width:100%;height:100%;object-fit:cover">';
+      if ($('rail-title')) $('rail-title').textContent = m.name || m.title || '封面素材';
+      if ($('rail-sub')) $('rail-sub').textContent = '拆解 ' + (layers.length || 8) + ' 元素 · 24 PRESETS';
+    }
+    renderImageList();
+  }
+
+  function renderImageList() {
+    var box = $('img-list');
+    if (!box) return;
+    var trashSvg = '<svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>';
+    box.innerHTML = IMAGE_LIBRARY.map(function (item) {
+      var on = item.id === CURRENT_IMAGE.id ? ' on' : '';
+      var delHtml = item.id !== 'demo-cover'
+        ? '<button type="button" class="site-del" data-idel="' + item.id + '" title="移除此图片素材">' + trashSvg + '</button>'
+        : '';
+      return '<div class="site-row' + on + '">'
+        + '<button type="button" class="site-btn" data-iid="' + item.id + '">'
+        + '<span class="s-ico"><img src="' + item.src + '" alt="" style="width:100%;height:100%;object-fit:cover"></span>'
+        + '<span class="s-tx"><span class="s-nm">' + (item.name || item.title || 'Image') + '</span>'
+        + '<span class="s-h mono">' + (item.width || 1024) + '×' + (item.height || 768) + '</span></span></button>'
+        + delHtml + '</div>';
+    }).join('');
+
+    Array.prototype.forEach.call(box.querySelectorAll('.site-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-iid');
+        var found = IMAGE_LIBRARY.find(function (x) { return x.id === id; });
+        if (!found || found.id === CURRENT_IMAGE.id) return;
+        CURRENT_IMAGE = found;
+        renderImageMeta();
+        if (isImgMode()) {
+          buildCards();
+          mountHero(state.imgActiveIdx, true);
+        }
+        toast('已切换图片素材：' + (found.name || found.title));
+      });
+    });
+
+    Array.prototype.forEach.call(box.querySelectorAll('.site-del'), function (delBtn) {
+      delBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var id = delBtn.getAttribute('data-idel');
+        IMAGE_LIBRARY = IMAGE_LIBRARY.filter(function (x) { return x.id !== id; });
+        if (CURRENT_IMAGE.id === id) CURRENT_IMAGE = IMAGE_LIBRARY[0] || DEFAULT_IMAGE;
+        if (state.serverOnline) {
+          fetch('/api/images/' + encodeURIComponent(id), { method: 'DELETE' }).catch(function () {});
+        }
+        renderImageMeta();
+        if (isImgMode()) {
+          buildCards();
+          mountHero(state.imgActiveIdx, true);
+        }
+        toast('已移除图片素材');
+      });
+    });
+  }
+
+  /* 解析本地上传/拖拽/粘贴的图片（读取真实宽高 + 自动提取主题光晕色与深浅明度） */
+  function loadLocalImageFile(file) {
+    if (!file || !/^image\//i.test(file.type || 'image/png')) {
+      toast('请选择 PNG / JPG / WebP 等图片文件');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = reader.result;
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || 1024;
+        var h = img.naturalHeight || 768;
+        var accent = '#28d2a0';
+        var isDark = true;
+        try {
+          var cv = document.createElement('canvas');
+          cv.width = 48; cv.height = 48;
+          var cx = cv.getContext('2d');
+          cx.drawImage(img, 0, 0, 48, 48);
+          var px = cx.getImageData(0, 0, 48, 48).data;
+          var lumSum = 0, bestSat = -1, br = 40, bg = 210, bb = 160;
+          for (var i = 0; i < px.length; i += 4) {
+            var r = px[i], g = px[i + 1], b = px[i + 2];
+            lumSum += (0.299 * r + 0.587 * g + 0.114 * b);
+            var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+            var sat = mx > 35 ? (mx - mn) / mx : 0;
+            if (sat > bestSat && mx > 90 && mx < 248) {
+              bestSat = sat; br = r; bg = g; bb = b;
+            }
+          }
+          isDark = (lumSum / (48 * 48)) < 138;
+          if (bestSat > 0.28) {
+            accent = '#' + [br, bg, bb].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+          }
+        } catch (e) {}
+
+        var cleanName = (file.name || '本地图片').replace(/\.[^.]+$/, '') || '本地图片';
+        var item = {
+          id: 'img-' + Date.now().toString(36),
+          name: cleanName,
+          title: cleanName,
+          subtitle: w + '×' + h + ' · IMAGE MOTION',
+          width: w,
+          height: h,
+          accent: accent,
+          isDark: isDark,
+          fitMode: ($('img-fit-sel') && $('img-fit-sel').value) || 'smart',
+          sharpness: ($('img-sharp-sel') && $('img-sharp-sel').value) || 'hd',
+          src: dataUrl,
+        };
+        IMAGE_LIBRARY.unshift(item);
+        CURRENT_IMAGE = item;
+        var finishImport = function () {
+          if (!isImgMode()) {
+            setWorkspace('image', false);
+          } else {
+            renderImageMeta();
+            buildCards();
+            mountHero(state.imgActiveIdx, true);
+          }
+          if (state.serverOnline) {
+            var toSave = Object.assign({}, item);
+            delete toSave._compiled;
+            fetch('/api/images', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(toSave),
+            }).catch(function () {});
+          }
+          var cnt = (item._compiled && item._compiled.layers && item._compiled.layers.length) || 0;
+          toast('已自动拆解「' + cleanName + '」为 ' + cnt + ' 个独立画面元素并同步 15 式动效！');
+        };
+        if (window.ImageElementParser) {
+          window.ImageElementParser.prepareMediaAsync(item).then(function (compiled) {
+            if (compiled) item._compiled = compiled;
+            finishImport();
+          });
+        } else {
+          finishImport();
+        }
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- 顶层工作台切换（网页展示 25 式 <-> 图片动画 24 式 <-> 公众号回复 05 式） ---------- */
+  function setWorkspace(ws, resetTime) {
+    state.workspace = (ws === 'web' || ws === 'image' || ws === 'oa') ? ws : 'oa';
+    document.body.classList.toggle('ws-web', isWebMode());
+    document.body.classList.toggle('ws-image', isImgMode());
+    document.body.classList.toggle('ws-oa', isOAMode());
+    Array.prototype.forEach.call($('ws-switch').querySelectorAll('.ws-btn'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-ws') === state.workspace);
+    });
+    if ($('brand-mark')) $('brand-mark').textContent = isOAMode() ? '05×' : (isImgMode() ? '24×' : '25×');
+    if ($('brand-sub')) $('brand-sub').textContent = isOAMode() ? 'WECHAT OA' : (isImgMode() ? 'IMAGE MOTION' : 'LIQUID GLASS');
+    if ($('gallery-title')) $('gallery-title').textContent = isOAMode() ? '5 套公众号留言回复模板' : (isImgMode() ? '24 式图片转动画预设' : '25 式网页展示动效');
+    if ($('stage-spec')) $('stage-spec').textContent = isOAMode() ? 'WECHAT OA TEMPLATE · 8.0s · 60fps · PRIVACY MASK' : (isImgMode() ? 'IMAGE MOTION · 60fps · ALPHA READY' : '2× PNG · 60fps · DOM DECONSTRUCT');
+    if ($('upload-trigger-btn')) $('upload-trigger-btn').textContent = isOAMode() ? '📁 替换图2回复' : '🖼 替换图片';
+
+    state.groupFilter = isOAMode() ? state.oaGroupFilter : (isImgMode() ? state.imgGroupFilter : state.webGroupFilter);
+    state.activeIdx = isOAMode() ? state.oaActiveIdx : (isImgMode() ? state.imgActiveIdx : state.webActiveIdx);
+
+    if (!RENDER_MODE) {
+      if (isOAMode()) renderOAMeta();
+      else if (isImgMode()) renderImageMeta();
+      else renderPageMeta();
+      buildCards();
+      mountHero(state.activeIdx, resetTime !== false);
+      var navSel = isOAMode() ? '#rail-nav-oa' : (isImgMode() ? '#rail-nav-img' : '#rail-nav-web');
+      var activeNav = document.querySelector(navSel + ' .nav-item.on');
+      if (activeNav) setTimeout(function () { moveNavPill(activeNav); }, 20);
+    }
   }
 
   /* ---------- 渲染采集页面信息与 5 视角无损资产 ---------- */
@@ -1519,18 +2233,25 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
 
   /* ---------- 挂载主舞台与深墨绿检视卡 ---------- */
   function mountHero(idx, resetTime) {
-    state.activeIdx = ((idx % EFFECTS.length) + EFFECTS.length) % EFFECTS.length;
-    var ef = EFFECTS[state.activeIdx];
+    var list = curEffects();
+    var norm = ((idx % list.length) + list.length) % list.length;
+    state.activeIdx = norm;
+    if (isOAMode()) state.oaActiveIdx = norm;
+    else if (isImgMode()) state.imgActiveIdx = norm;
+    else state.webActiveIdx = norm;
+
+    var ef = list[norm];
     if (heroMount) heroMount.destroy();
     if (resetTime !== false) state.t = 0;
 
-    heroMount = Engine.mountEffect($('hero-stage'), ef, CURRENT_PAGE, {
+    heroMount = curEngine().mountEffect($('hero-stage'), ef, curPayload(), {
       stageMode: state.stageMode,
       initialTime: state.t,
       transparent: !!state.transparent,
     });
+    if (RENDER_MODE) return;
 
-    $('hero-idx').textContent = ef.index;
+    $('hero-idx').textContent = (isOAMode() ? 'OA' : (isImgMode() ? 'P' : '')) + ef.index;
     $('hero-name').textContent = ef.name;
     $('hero-en').textContent = ef.en;
     $('ins-tag').textContent = ef.tag;
@@ -1545,7 +2266,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     $('scrubber').value = state.t;
     var displayBeats = ef.beats.map(function (b, i) {
       var lbl = b.label;
-      if (ef.id === 'cam-refocus-swing' && i >= 1 && i <= 3) {
+      if (!isImgMode() && ef.id === 'cam-refocus-swing' && i >= 1 && i <= 3) {
         var fbs = Engine.getFocusBoxes(CURRENT_PAGE);
         var fb = fbs[i - 1];
         if (fb && fb.label && fb.label.trim()) lbl = fb.label.trim();
@@ -1582,7 +2303,8 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   }
 
   function syncTimeUI() {
-    var ef = EFFECTS[state.activeIdx];
+    var list = curEffects();
+    var ef = list[state.activeIdx] || list[0];
     $('scrubber').value = state.t;
     $('time-read').textContent = fmt(state.t) + ' / ' + fmt(ef.dur);
     var btns = $('ins-beats').querySelectorAll('.beat-btn');
@@ -1599,14 +2321,30 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     $('play-btn').textContent = state.playing ? '⏸ 暂停' : '▶ 播放';
   }
 
-  /* ---------- 挂载 15 张液态玻璃卡片（含鼠标光斑跟随） ---------- */
+  /* ---------- 挂载液态玻璃卡片画廊（网页 25 式 / 图片 15 式） ---------- */
   function buildCards() {
+    if (RENDER_MODE) return;
     cardMounts.forEach(function (m) { if (m) m.destroy(); });
     cardMounts = [];
+    var list = curEffects();
+    var eng = curEngine();
+    var payload = curPayload();
+    cardHover = list.map(function () { return false; });
+    cardTimes = list.map(function (e) { return e.rest; });
+
     var grid = $('cards-grid');
-    grid.innerHTML = EFFECTS.map(function (ef, i) {
+    grid.innerHTML = list.map(function (ef, i) {
       var hidden = (state.groupFilter !== 'all' && ef.group !== state.groupFilter) ? ' hidden' : '';
-      var prefix = ef.group === 'wireframe' ? 'WIRE ' : (ef.group === 'creative' ? 'CREATIVE ' : (ef.group === 'story' ? 'DECON ' : (ef.group === 'camera' ? 'CAM ' : 'REVEAL ')));
+      var prefix = ef.group === 'oa-tpl' ? 'OA '
+        : (ef.group === 'im-mg' ? 'MG '
+        : (ef.group === 'im-wire' ? 'GLASS '
+        : (ef.group === 'im-choreo' ? 'STORY '
+        : (ef.group === 'im-decon' ? 'DECON '
+        : (ef.group === 'im-style' ? 'STYLE '
+        : (ef.group === 'wireframe' ? 'WIRE '
+        : (ef.group === 'creative' ? 'CREATIVE '
+        : (ef.group === 'story' ? 'DECON '
+        : (ef.group === 'camera' ? 'CAM ' : 'REVEAL ')))))))));
       return '<article class="ecard' + (i === state.activeIdx ? ' active' : '') + hidden + '" data-i="' + i + '" data-group="' + (ef.group || 'reveal') + '">'
         + '<div class="ecard-in">'
         + '  <div class="ecard-thumb">'
@@ -1623,9 +2361,9 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
         + '</article>';
     }).join('');
 
-    EFFECTS.forEach(function (ef, i) {
+    list.forEach(function (ef, i) {
       cardTimes[i] = ef.rest;
-      var m = Engine.mountEffect($('cstage-' + i), ef, CURRENT_PAGE, {
+      var m = eng.mountEffect($('cstage-' + i), ef, payload, {
         stageMode: state.stageMode,
         initialTime: ef.rest,
       });
@@ -1663,8 +2401,9 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   function frame(now) {
     var dt = Math.min(0.05, (now - lastNow) / 1000);
     lastNow = now;
-    if (state.playing && heroMount) {
-      var ef = EFFECTS[state.activeIdx];
+    var list = curEffects();
+    if (state.playing && heroMount && list[state.activeIdx]) {
+      var ef = list[state.activeIdx];
       state.t += dt * state.speed;
       if (state.t >= ef.dur) {
         if (state.loop) state.t = state.t % ef.dur;
@@ -1673,22 +2412,26 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       heroMount.seek(state.t);
       syncTimeUI();
     }
-    for (var i = 0; i < EFFECTS.length; i++) {
+    for (var i = 0; i < list.length; i++) {
       if ((state.playAllCards || cardHover[i]) && cardMounts[i]) {
-        cardTimes[i] = (cardTimes[i] + dt) % EFFECTS[i].dur;
+        cardTimes[i] = (cardTimes[i] + dt) % list[i].dur;
         cardMounts[i].seek(cardTimes[i]);
       }
     }
-    requestAnimationFrame(frame);
+    if (!RENDER_MODE) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if (!RENDER_MODE) requestAnimationFrame(frame);
 
   /* ---------- ⌘K 液态玻璃命令面板 ---------- */
   function renderCmdList(query) {
     var q = (query || '').trim().toLowerCase();
-    var hits = EFFECTS.map(function (ef, idx) { return { ef: ef, idx: idx }; }).filter(function (x) {
-      if (!q) return true;
-      return (x.ef.index + ' ' + x.ef.name + ' ' + x.ef.en + ' ' + x.ef.tag + ' ' + x.ef.summary).toLowerCase().indexOf(q) >= 0;
+    var allHits = [];
+    OA_EFFECTS.forEach(function (ef, idx) { allHits.push({ ws: 'oa', ef: ef, idx: idx, badge: '信 ' + ef.index }); });
+    IMG_EFFECTS.forEach(function (ef, idx) { allHits.push({ ws: 'image', ef: ef, idx: idx, badge: '图 ' + ef.index }); });
+    WEB_EFFECTS.forEach(function (ef, idx) { allHits.push({ ws: 'web', ef: ef, idx: idx, badge: '页 ' + ef.index }); });
+    var hits = allHits.filter(function (x) {
+      if (!q) return x.ws === state.workspace;
+      return (x.badge + ' ' + x.ef.index + ' ' + x.ef.name + ' ' + x.ef.en + ' ' + x.ef.tag + ' ' + x.ef.summary).toLowerCase().indexOf(q) >= 0;
     });
     if (state.cmdIdx >= hits.length) state.cmdIdx = 0;
     var box = $('cmdk-list');
@@ -1697,19 +2440,27 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       return;
     }
     box.innerHTML = hits.map(function (h, i) {
-      return '<div class="cmd-row' + (i === state.cmdIdx ? ' hot' : '') + '" data-idx="' + h.idx + '">'
-        + '<span class="cmd-ico">' + h.ef.index + '</span>'
+      return '<div class="cmd-row' + (i === state.cmdIdx ? ' hot' : '') + '" data-ws="' + h.ws + '" data-idx="' + h.idx + '">'
+        + '<span class="cmd-ico">' + h.badge + '</span>'
         + '<span class="cmd-tx">' + h.ef.name + '</span>'
         + '<span class="cmd-rt">' + h.ef.tag + ' · ' + h.ef.dur.toFixed(1) + 's</span>'
         + '</div>';
     }).join('');
     Array.prototype.forEach.call(box.querySelectorAll('.cmd-row'), function (row) {
       row.addEventListener('click', function () {
+        var ws = row.getAttribute('data-ws');
         var idx = Number(row.getAttribute('data-idx'));
         $('cmdk-mask').classList.remove('on');
         state.playing = true;
         syncPlayBtn();
-        mountHero(idx, true);
+        if (ws !== state.workspace) {
+          if (ws === 'oa') state.oaActiveIdx = idx;
+          else if (ws === 'image') state.imgActiveIdx = idx;
+          else state.webActiveIdx = idx;
+          setWorkspace(ws, true);
+        } else {
+          mountHero(idx, true);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
@@ -1732,22 +2483,31 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   });
   $('cmdk-mask').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
 
-  /* ---------- 导出单动效自包含 HTML ---------- */
+  /* ---------- 导出单动效自包含 HTML（支持网页 25 式 / 图片 24 式 / 公众号 05 式） ---------- */
   function exportStandaloneEffect() {
-    var ef = EFFECTS[state.activeIdx];
-    var engineScript = document.querySelectorAll('script')[0].textContent;
-    var pageJson = JSON.stringify(CURRENT_PAGE).replace(/<\/script>/gi, '<\\/script>');
+    var ef = curEffects()[state.activeIdx];
+    var oaMode = isOAMode();
+    var imgMode = isImgMode();
+    var parserScript = imgMode && $('img-parser-script') ? $('img-parser-script').textContent : '';
+    var engineScript = $(oaMode ? 'oa-engine-script' : (imgMode ? 'img-engine-script' : 'web-engine-script')).textContent;
+    var engName = oaMode ? 'OAMotionEngine' : (imgMode ? 'ImageMotionEngine' : 'WebRevealEngine');
+    var payload = imgMode ? Object.assign({}, curPayload()) : curPayload();
+    if (imgMode) delete payload._compiled;
+    var dataJson = JSON.stringify(payload).replace(/<\/script>/gi, '<\\/script>');
+    var titleText = oaMode ? ((payload.accountName || '公众号') + ' · ' + (payload.keyword || '')) : (imgMode ? (payload.title || payload.name || 'Image') : (payload.displayTitle || 'Webpage'));
+    var filePrefix = oaMode ? 'oa-reply' : (imgMode ? (payload.id || 'image') : (payload.slug || 'webpage'));
     var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
-      + '<title>' + ef.index + ' · ' + ef.name + ' — ' + (CURRENT_PAGE.displayTitle || 'Webpage') + '</title>'
-      + '<style>html,body{margin:0;width:100%;height:100%;background:#070a10;overflow:hidden;font-family:-apple-system,sans-serif}'
+      + '<title>' + ef.index + ' · ' + ef.name + ' — ' + titleText + '</title>'
+      + '<style>html,body{margin:0;width:100%;height:100%;background:#050b0e;overflow:hidden;font-family:-apple-system,sans-serif}'
       + '#stage{position:fixed;inset:0}#hud{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;gap:8px;opacity:.25;transition:opacity .2s}'
       + '#hud:hover{opacity:1}#hud button{border:1px solid rgba(255,255,255,.22);background:rgba(14,42,46,.86);color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:12px}</style>'
       + '</head><body><div id="stage"></div><div id="hud"><button id="p">暂停</button><button id="r">重播</button></div>'
+      + (parserScript ? ('<script>' + parserScript + '<\/script>') : '')
       + '<script>' + engineScript + '<\/script>'
-      + '<script>var PAGE=' + pageJson + ';'
-      + 'var ef=WebRevealEngine.getById(' + JSON.stringify(ef.id) + ');'
-      + 'var m=WebRevealEngine.mountEffect(document.getElementById("stage"),ef,PAGE,{stageMode:' + JSON.stringify(state.stageMode) + ',initialTime:0});'
+      + '<script>var DATA=' + dataJson + ';'
+      + 'var ef=' + engName + '.getById(' + JSON.stringify(ef.id) + ');'
+      + 'var m=' + engName + '.mountEffect(document.getElementById("stage"),ef,DATA,{stageMode:' + JSON.stringify(state.stageMode) + ',initialTime:0});'
       + 'var t=0,play=true,last=performance.now();'
       + 'function loop(n){var dt=Math.min(.05,(n-last)/1000);last=n;if(play){t=(t+dt)%ef.dur;m.seek(t);}requestAnimationFrame(loop);}requestAnimationFrame(loop);'
       + 'document.getElementById("p").onclick=function(){play=!play;this.textContent=play?"暂停":"播放";};'
@@ -1757,7 +2517,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = (CURRENT_PAGE.slug || 'webpage') + '-' + ef.index + '-' + ef.id + '.html';
+    a.download = filePrefix + '-' + ef.index + '-' + ef.id + '.html';
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     toast('已导出独立单动效 HTML：' + ef.name);
@@ -1772,7 +2532,24 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
         $('srv-pill').classList.add('online');
         $('srv-txt').textContent = '在线就绪';
         loadCaptureHistory();
+        loadImageLibrary();
       }
+    }).catch(function () {});
+  }
+
+  function loadImageLibrary() {
+    fetch('/api/images').then(function (r) { return r.json(); }).then(function (list) {
+      if (!Array.isArray(list)) return;
+      var seen = { 'demo-cover': true };
+      var merged = [DEFAULT_IMAGE];
+      list.forEach(function (it) {
+        if (it && it.id && !seen[it.id]) {
+          seen[it.id] = true;
+          merged.push(it);
+        }
+      });
+      IMAGE_LIBRARY = merged;
+      renderImageList();
     }).catch(function () {});
   }
 
@@ -1829,8 +2606,12 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       });
   });
 
-  /* ---------- 手动上传本地截图 ---------- */
-  $('upload-trigger-btn').addEventListener('click', function () { $('upload-file-input').click(); });
+  /* ---------- 手动上传本地图片（同时兼容网页截图替换 / 图片转动画导入 / 公众号图2替换） ---------- */
+  $('upload-trigger-btn').addEventListener('click', function () {
+    if (isOAMode()) $('oa-file2').click();
+    else if (isImgMode()) $('img-file-input').click();
+    else $('upload-file-input').click();
+  });
   $('upload-file-input').addEventListener('change', function () {
     var file = this.files && this.files[0];
     if (!file) return;
@@ -1845,25 +2626,183 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       renderPageMeta();
       buildCards();
       mountHero(state.activeIdx, true);
-      toast('已替换为本地图片并同步 15 式动效');
+      toast('已替换为本地图片并同步 25 式网页动效');
     };
     reader.readAsDataURL(file);
   });
 
-  /* ---------- 侧栏液态分组导航 ---------- */
-  var navBtns = [].slice.call($('rail-nav').querySelectorAll('.nav-item'));
-  navBtns.forEach(function (btn) {
+  /* 图片转动画模式：上传 / 拖拽 / 剪贴板 Ctrl+V 粘贴 / 标题与适配切换 */
+  function triggerImagePick() { $('img-file-input').click(); }
+  $('img-upload-btn').addEventListener('click', triggerImagePick);
+  $('img-replace-btn').addEventListener('click', triggerImagePick);
+  $('img-rail-add').addEventListener('click', triggerImagePick);
+  $('img-dropzone').addEventListener('click', triggerImagePick);
+  $('img-file-input').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (file) loadLocalImageFile(file);
+    this.value = '';
+  });
+  $('img-title-in').addEventListener('input', function () {
+    if (!CURRENT_IMAGE) return;
+    CURRENT_IMAGE.title = this.value;
+    if ($('img-meta-title')) $('img-meta-title').textContent = this.value || CURRENT_IMAGE.name;
+    if (isImgMode() && curEffects()[state.activeIdx] && curEffects()[state.activeIdx].id === 'img-editorial-poster') {
+      mountHero(state.activeIdx, false);
+    }
+  });
+  $('img-fit-sel').addEventListener('change', function () {
+    if (!CURRENT_IMAGE) return;
+    CURRENT_IMAGE.fitMode = this.value;
+    if (isImgMode()) {
+      buildCards();
+      mountHero(state.activeIdx, false);
+      toast(this.value === 'cover' ? '已切换：16:10 满幅铺满模式' : '已切换：原图自然比例适配');
+    }
+  });
+  if ($('img-sharp-sel')) {
+    $('img-sharp-sel').addEventListener('change', function () {
+      if (!CURRENT_IMAGE) return;
+      var val = this.value;
+      CURRENT_IMAGE.sharpness = val;
+      delete CURRENT_IMAGE._compiled;
+      var finishSharp = function () {
+        renderImageMeta();
+        if (isImgMode()) {
+          buildCards();
+          mountHero(state.imgActiveIdx, false);
+        }
+        toast(val === 'ultra' ? '已启用：2× 极致锐利超清模式' : (val === 'hd' ? '已启用：2× 超清锐化模式（推荐）' : '已切换：原图直出模式'));
+      };
+      if (window.ImageElementParser) {
+        window.ImageElementParser.prepareMediaAsync(CURRENT_IMAGE).then(function (compiled) {
+          if (compiled) CURRENT_IMAGE._compiled = compiled;
+          finishSharp();
+        });
+      } else {
+        finishSharp();
+      }
+    });
+  }
+  $('img-preview-card').addEventListener('click', function () {
+    if (!CURRENT_IMAGE) return;
+    $('lb-img').src = CURRENT_IMAGE.src;
+    $('lb-cap').textContent = (CURRENT_IMAGE.title || CURRENT_IMAGE.name) + ' · ' + CURRENT_IMAGE.width + '×' + CURRENT_IMAGE.height;
+    $('lb-mask').classList.add('on');
+  });
+
+  function bindImageDrop(el) {
+    if (!el) return;
+    el.addEventListener('dragover', function (e) { e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave', function () { el.classList.remove('dragover'); });
+    el.addEventListener('drop', function (e) {
+      e.preventDefault();
+      el.classList.remove('dragover');
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) loadLocalImageFile(file);
+    });
+  }
+  bindImageDrop($('img-bar'));
+  bindImageDrop($('img-dropzone'));
+
+  window.addEventListener('paste', function (e) {
+    if (!isImgMode()) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    var items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image/') === 0) {
+        var f = items[i].getAsFile();
+        if (f) { loadLocalImageFile(f); break; }
+      }
+    }
+  });
+
+  /* ---------- 公众号留言回复模板交互（换图 / 文案编辑 / 头像隐藏切换 / 重置） ---------- */
+  function refreshOAStage() {
+    renderOAMeta();
+    if (isOAMode()) {
+      buildCards();
+      mountHero(state.oaActiveIdx, false);
+    }
+  }
+  function bindOADrop(el, slot) {
+    if (!el) return;
+    el.addEventListener('click', function () { $(slot === 1 ? 'oa-file1' : 'oa-file2').click(); });
+    el.addEventListener('dragover', function (e) { e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave', function () { el.classList.remove('dragover'); });
+    el.addEventListener('drop', function (e) {
+      e.preventDefault();
+      el.classList.remove('dragover');
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) loadOAImageFile(slot, f);
+    });
+  }
+  bindOADrop($('oa-drop-1'), 1);
+  bindOADrop($('oa-drop-2'), 2);
+  if ($('oa-up1-btn')) $('oa-up1-btn').addEventListener('click', function () { $('oa-file1').click(); });
+  if ($('oa-up2-btn')) $('oa-up2-btn').addEventListener('click', function () { $('oa-file2').click(); });
+  if ($('oa-stage-up1')) $('oa-stage-up1').addEventListener('click', function () { $('oa-file1').click(); });
+  if ($('oa-stage-up2')) $('oa-stage-up2').addEventListener('click', function () { $('oa-file2').click(); });
+  if ($('oa-rail-slot1')) $('oa-rail-slot1').addEventListener('click', function () { $('oa-file1').click(); });
+  if ($('oa-rail-slot2')) $('oa-rail-slot2').addEventListener('click', function () { $('oa-file2').click(); });
+  if ($('oa-file1')) $('oa-file1').addEventListener('change', function () { var f = this.files && this.files[0]; if (f) loadOAImageFile(1, f); this.value = ''; });
+  if ($('oa-file2')) $('oa-file2').addEventListener('change', function () { var f = this.files && this.files[0]; if (f) loadOAImageFile(2, f); this.value = ''; });
+  if ($('oa-name-in')) $('oa-name-in').addEventListener('input', function () { CURRENT_OA.accountName = this.value; refreshOAStage(); });
+  if ($('oa-kw-in')) $('oa-kw-in').addEventListener('input', function () { CURRENT_OA.keyword = this.value; refreshOAStage(); });
+  if ($('oa-reply-in')) $('oa-reply-in').addEventListener('input', function () { CURRENT_OA.replyNote = this.value; refreshOAStage(); });
+  if ($('oa-hideav-chk')) $('oa-hideav-chk').addEventListener('change', function () {
+    CURRENT_OA.hideAvatar = this.checked;
+    refreshOAStage();
+    toast(this.checked ? '已隐藏右侧个人头像（同步 5 套模板）' : '已取消隐藏右侧头像');
+  });
+  if ($('ins-oa-av-btn')) $('ins-oa-av-btn').addEventListener('click', function () {
+    CURRENT_OA.hideAvatar = !(CURRENT_OA.hideAvatar !== false);
+    refreshOAStage();
+    toast(CURRENT_OA.hideAvatar ? '已隐藏右侧个人头像' : '已取消隐藏右侧头像');
+  });
+  if ($('oa-reset-btn')) $('oa-reset-btn').addEventListener('click', function () {
+    CURRENT_OA = Object.assign({}, DEFAULT_OA);
+    refreshOAStage();
+    toast('已恢复默认演示素材（星辰动效实验室 · Halo2026）');
+  });
+
+  /* ---------- 顶层界面分类切换（网页展示 25 / 图片动画 24 / 公众号回复 05） ---------- */
+  Array.prototype.forEach.call($('ws-switch').querySelectorAll('.ws-btn'), function (btn) {
     btn.addEventListener('click', function () {
-      state.groupFilter = btn.getAttribute('data-g');
-      navBtns.forEach(function (b) { b.classList.toggle('on', b === btn); });
-      moveNavPill(btn);
-      Array.prototype.forEach.call($('cards-grid').querySelectorAll('.ecard'), function (c) {
-        var g = c.getAttribute('data-group');
-        c.classList.toggle('hidden', state.groupFilter !== 'all' && g !== state.groupFilter);
-      });
-      cardMounts.forEach(function (m) { if (m) m.fit(); });
+      var ws = btn.getAttribute('data-ws');
+      if (ws === state.workspace) return;
+      state.playing = true;
+      syncPlayBtn();
+      setWorkspace(ws, true);
+      toast(ws === 'oa' ? '已进入：公众号留言回复模板（5 套风格）' : (ws === 'image' ? '已进入：图片转动画工作台（24 式预设）' : '已进入：网页展示动画工作台（25 式预设）'));
     });
   });
+
+  /* ---------- 侧栏液态分组导航（同时绑定网页、图片与公众号三套分组） ---------- */
+  function bindRailNav(navId) {
+    var nav = $(navId);
+    if (!nav) return;
+    var btns = [].slice.call(nav.querySelectorAll('.nav-item'));
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var g = btn.getAttribute('data-g');
+        state.groupFilter = g;
+        if (isOAMode()) state.oaGroupFilter = g;
+        else if (isImgMode()) state.imgGroupFilter = g;
+        else state.webGroupFilter = g;
+        btns.forEach(function (b) { b.classList.toggle('on', b === btn); });
+        moveNavPill(btn);
+        Array.prototype.forEach.call($('cards-grid').querySelectorAll('.ecard'), function (c) {
+          var cg = c.getAttribute('data-group');
+          c.classList.toggle('hidden', state.groupFilter !== 'all' && cg !== state.groupFilter);
+        });
+        cardMounts.forEach(function (m) { if (m) m.fit(); });
+      });
+    });
+  }
+  bindRailNav('rail-nav-web');
+  bindRailNav('rail-nav-img');
+  bindRailNav('rail-nav-oa');
 
   /* ---------- 其它控件绑定 ---------- */
   function syncNightIcon() {
@@ -1893,7 +2832,8 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
 
   $('play-btn').addEventListener('click', function () {
     state.playing = !state.playing;
-    if (state.playing && state.t >= EFFECTS[state.activeIdx].dur - 0.02) state.t = 0;
+    var curEf = curEffects()[state.activeIdx];
+    if (state.playing && curEf && state.t >= curEf.dur - 0.02) state.t = 0;
     syncPlayBtn();
   });
   $('replay-btn').addEventListener('click', function () {
@@ -1905,7 +2845,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   $('loop-chk').addEventListener('change', function () { state.loop = this.checked; });
   $('play-all-chk').addEventListener('change', function () {
     state.playAllCards = this.checked;
-    if (!this.checked) EFFECTS.forEach(function (ef, i) { cardTimes[i] = ef.rest; cardMounts[i].seek(ef.rest); });
+    if (!this.checked) curEffects().forEach(function (ef, i) { cardTimes[i] = ef.rest; if (cardMounts[i]) cardMounts[i].seek(ef.rest); });
   });
   $('prev-btn').addEventListener('click', function () { state.playing = true; syncPlayBtn(); mountHero(state.activeIdx - 1, true); });
   $('next-btn').addEventListener('click', function () { state.playing = true; syncPlayBtn(); mountHero(state.activeIdx + 1, true); });
@@ -2251,7 +3191,7 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     $('roi-snap-toggle').textContent = '🧲 DOM 吸附：关';
     renderRoiSnapLayer();
 
-    var targetTab = defaultTab || (EFFECTS[state.activeIdx].id === 'cam-refocus-swing' ? 'rois' : 'highlight');
+    var targetTab = defaultTab || ((!isImgMode() && WEB_EFFECTS[state.webActiveIdx] && WEB_EFFECTS[state.webActiveIdx].id === 'cam-refocus-swing') ? 'rois' : 'highlight');
     $('roi-mask').classList.add('on');
     switchDirTab(targetTab);
     if (targetTab === 'highlight') {
@@ -2366,6 +3306,199 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
     applyCustomRois(roiEd.draft);
   });
 
+  /* ---------- 图片元素拆解可视化编辑器 (#iel-mask) ---------- */
+  var IEL_COLORS = ['#18947D', '#2F7CF6', '#D98A52', '#A855F7', '#EC4899', '#10B981', '#06B6D4', '#F59E0B'];
+  var IEL_ROLES = [
+    { v: 'brand', l: '品牌标志 (Brand)' },
+    { v: 'headline', l: '主标题 (Headline)' },
+    { v: 'subhead', l: '副标题 (Subhead)' },
+    { v: 'cta', l: '按钮/输入栏 (CTA)' },
+    { v: 'badge', l: '数据/角标 (Badge)' },
+    { v: 'meta', l: '辅助信息 (Meta)' },
+    { v: 'hero', l: '核心主视觉 (Hero)' },
+    { v: 'phone', l: '前景主体 (Foreground)' },
+  ];
+  var ielEd = { draft: [], active: 0, drag: null };
+
+  function renderIelEditor() {
+    var boxesEl = $('iel-boxes-layer');
+    var slotsEl = $('iel-slots');
+    boxesEl.innerHTML = ielEd.draft.map(function (b, i) {
+      var col = IEL_COLORS[i % IEL_COLORS.length];
+      var act = i === ielEd.active ? ' active' : '';
+      var lbl = (b.label || ('元素 ' + (i + 1))).replace(/</g, '&lt;');
+      var inside = b.y < 0.065 ? ' inside' : '';
+      return '<div class="roi-box' + act + '" data-ii="' + i + '" style="--rc:' + col
+        + ';left:' + (b.x * 100).toFixed(2) + '%;top:' + (b.y * 100).toFixed(2)
+        + '%;width:' + (b.w * 100).toFixed(2) + '%;height:' + (b.h * 100).toFixed(2) + '%">'
+        + '<span class="roi-box-tag' + inside + '">' + lbl + '</span>'
+        + '<i class="roi-hdl" data-dir="nw"></i><i class="roi-hdl" data-dir="ne"></i>'
+        + '<i class="roi-hdl" data-dir="sw"></i><i class="roi-hdl" data-dir="se"></i>'
+        + '</div>';
+    }).join('');
+
+    slotsEl.innerHTML = ielEd.draft.map(function (b, i) {
+      var col = IEL_COLORS[i % IEL_COLORS.length];
+      var act = i === ielEd.active ? ' active' : '';
+      var safeLbl = String(b.label || '').replace(/"/g, '&quot;');
+      var roleOpts = IEL_ROLES.map(function (r) {
+        return '<option value="' + r.v + '"' + (b.role === r.v ? ' selected' : '') + '>' + r.l + '</option>';
+      }).join('');
+      return '<div class="roi-slot' + act + '" data-si="' + i + '" style="--rc:' + col + '">'
+        + '<div class="roi-slot-top">'
+        + '  <span class="roi-slot-title"><i></i><span>元素 0' + (i + 1) + '</span></span>'
+        + '  <select class="pill-sel iel-role-sel" data-si="' + i + '" style="height:24px;font-size:10.5px;padding:0 6px">' + roleOpts + '</select>'
+        + '</div>'
+        + '<input class="roi-lbl-in iel-lbl-in" type="text" data-si="' + i + '" value="' + safeLbl + '" placeholder="元素名称">'
+        + '<div class="roi-coords"><span>X ' + (b.x * 100).toFixed(1) + '% · Y ' + (b.y * 100).toFixed(1) + '%</span>'
+        + '<span>W ' + (b.w * 100).toFixed(1) + '% · H ' + (b.h * 100).toFixed(1) + '%</span></div>'
+        + '</div>';
+    }).join('');
+
+    var cur = ielEd.draft[ielEd.active];
+    if (cur) $('iel-active-read').textContent = '选中：' + (cur.label || ('元素 ' + (ielEd.active + 1))) + ' (' + cur.role + ')';
+
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-slot'), function (sl) {
+      sl.addEventListener('click', function () {
+        var idx = parseInt(sl.getAttribute('data-si'), 10);
+        if (ielEd.active !== idx) { ielEd.active = idx; renderIelEditor(); }
+      });
+    });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.iel-lbl-in'), function (inp) {
+      inp.addEventListener('input', function () {
+        var idx = parseInt(inp.getAttribute('data-si'), 10);
+        ielEd.draft[idx].label = inp.value;
+        var tg = boxesEl.querySelector('.roi-box[data-ii="' + idx + '"] .roi-box-tag');
+        if (tg) tg.textContent = inp.value || ('元素 ' + (idx + 1));
+      });
+    });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.iel-role-sel'), function (sel) {
+      sel.addEventListener('click', function (e) { e.stopPropagation(); });
+      sel.addEventListener('change', function () {
+        var idx = parseInt(sel.getAttribute('data-si'), 10);
+        ielEd.draft[idx].role = sel.value;
+        ielEd.draft[idx].cutMode = sel.value === 'phone' ? 'rounded' : 'key';
+      });
+    });
+  }
+
+  function openImgElemEditor(focusIdx) {
+    if (!CURRENT_IMAGE) return;
+    var base = (CURRENT_IMAGE.elements && CURRENT_IMAGE.elements.length)
+      ? CURRENT_IMAGE.elements
+      : ((CURRENT_IMAGE._compiled && CURRENT_IMAGE._compiled.elements) || (window.ImageElementParser ? window.ImageElementParser.getDemoCoverElements() : []));
+    ielEd.draft = JSON.parse(JSON.stringify(base));
+    ielEd.active = Math.min(Math.max(0, focusIdx || 0), Math.max(0, ielEd.draft.length - 1));
+    $('iel-img').src = CURRENT_IMAGE.src;
+    $('iel-canvas').style.aspectRatio = (CURRENT_IMAGE.width || 1024) + '/' + (CURRENT_IMAGE.height || 768);
+    $('iel-mask').classList.add('on');
+    renderIelEditor();
+  }
+
+  $('iel-canvas').addEventListener('pointerdown', function (e) {
+    var rect = $('iel-canvas').getBoundingClientRect();
+    var nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    var ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    var hdl = e.target.closest('.roi-hdl');
+    var boxEl = e.target.closest('.roi-box');
+    if (hdl && boxEl) {
+      var idx = parseInt(boxEl.getAttribute('data-ii'), 10);
+      ielEd.active = idx;
+      ielEd.drag = { mode: 'resize', dir: hdl.getAttribute('data-dir'), idx: idx, sx: nx, sy: ny, orig: Object.assign({}, ielEd.draft[idx]), rect: rect };
+    } else if (boxEl) {
+      var idx2 = parseInt(boxEl.getAttribute('data-ii'), 10);
+      ielEd.active = idx2;
+      ielEd.drag = { mode: 'move', idx: idx2, sx: nx, sy: ny, orig: Object.assign({}, ielEd.draft[idx2]), rect: rect };
+      renderIelEditor();
+    } else if (ielEd.draft[ielEd.active]) {
+      ielEd.drag = { mode: 'draw', idx: ielEd.active, sx: nx, sy: ny, rect: rect };
+    }
+    $('iel-canvas').setPointerCapture && $('iel-canvas').setPointerCapture(e.pointerId);
+  });
+  $('iel-canvas').addEventListener('pointermove', function (e) {
+    if (!ielEd.drag) return;
+    var d = ielEd.drag;
+    var nx = Math.max(0, Math.min(1, (e.clientX - d.rect.left) / d.rect.width));
+    var ny = Math.max(0, Math.min(1, (e.clientY - d.rect.top) / d.rect.height));
+    var b = ielEd.draft[d.idx];
+    if (d.mode === 'move') {
+      b.x = +Math.max(0, Math.min(1 - d.orig.w, d.orig.x + (nx - d.sx))).toFixed(4);
+      b.y = +Math.max(0, Math.min(1 - d.orig.h, d.orig.y + (ny - d.sy))).toFixed(4);
+    } else if (d.mode === 'draw') {
+      var x1 = Math.min(d.sx, nx), y1 = Math.min(d.sy, ny);
+      var x2 = Math.max(d.sx, nx), y2 = Math.max(d.sy, ny);
+      b.x = +x1.toFixed(4); b.y = +y1.toFixed(4);
+      b.w = +Math.max(0.04, x2 - x1).toFixed(4);
+      b.h = +Math.max(0.04, y2 - y1).toFixed(4);
+    } else if (d.mode === 'resize') {
+      var ox1 = d.orig.x, oy1 = d.orig.y, ox2 = d.orig.x + d.orig.w, oy2 = d.orig.y + d.orig.h;
+      var x1r = ox1, y1r = oy1, x2r = ox2, y2r = oy2;
+      if (d.dir.indexOf('w') >= 0) x1r = Math.min(ox2 - 0.04, nx);
+      if (d.dir.indexOf('e') >= 0) x2r = Math.max(ox1 + 0.04, nx);
+      if (d.dir.indexOf('n') >= 0) y1r = Math.min(oy2 - 0.04, ny);
+      if (d.dir.indexOf('s') >= 0) y2r = Math.max(oy1 + 0.04, ny);
+      b.x = +Math.max(0, x1r).toFixed(4); b.y = +Math.max(0, y1r).toFixed(4);
+      b.w = +Math.min(1 - b.x, x2r - x1r).toFixed(4);
+      b.h = +Math.min(1 - b.y, y2r - y1r).toFixed(4);
+    }
+    var bx = $('iel-boxes-layer').querySelector('.roi-box[data-ii="' + d.idx + '"]');
+    if (bx) {
+      bx.style.left = (b.x * 100).toFixed(2) + '%'; bx.style.top = (b.y * 100).toFixed(2) + '%';
+      bx.style.width = (b.w * 100).toFixed(2) + '%'; bx.style.height = (b.h * 100).toFixed(2) + '%';
+    }
+  });
+  $('iel-canvas').addEventListener('pointerup', function () {
+    if (!ielEd.drag) return;
+    ielEd.drag = null;
+    renderIelEditor();
+  });
+
+  $('iel-edit-btn').addEventListener('click', function () { openImgElemEditor(0); });
+  $('ins-iel-btn').addEventListener('click', function () { openImgElemEditor(0); });
+  $('iel-close-x').addEventListener('click', function () { $('iel-mask').classList.remove('on'); });
+  $('iel-cancel-btn').addEventListener('click', function () { $('iel-mask').classList.remove('on'); });
+  $('iel-mask').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+  $('iel-add-btn').addEventListener('click', function () {
+    ielEd.draft.push({ id: 'el-' + Date.now().toString(36), role: 'badge', label: '自定义元素 ' + (ielEd.draft.length + 1), x: 0.35, y: 0.35, w: 0.25, h: 0.2, z: 70, cutMode: 'key', keyTol: 42 });
+    ielEd.active = ielEd.draft.length - 1;
+    renderIelEditor();
+  });
+  $('iel-del-btn').addEventListener('click', function () {
+    if (ielEd.draft.length <= 1) { toast('至少保留 1 个画面元素'); return; }
+    ielEd.draft.splice(ielEd.active, 1);
+    ielEd.active = Math.max(0, ielEd.active - 1);
+    renderIelEditor();
+  });
+  $('iel-auto-btn').addEventListener('click', function () {
+    if (!window.ImageElementParser || !CURRENT_IMAGE) return;
+    var im = new Image();
+    im.onload = function () {
+      var parsed = CURRENT_IMAGE.id === 'demo-cover'
+        ? { elements: window.ImageElementParser.getDemoCoverElements() }
+        : window.ImageElementParser.autoParseImage(im);
+      ielEd.draft = JSON.parse(JSON.stringify(parsed.elements));
+      ielEd.active = 0;
+      renderIelEditor();
+      toast('已重新自动解析 ' + ielEd.draft.length + ' 个画面元素');
+    };
+    im.src = CURRENT_IMAGE.src;
+  });
+  $('iel-apply-btn').addEventListener('click', function () {
+    $('iel-mask').classList.remove('on');
+    CURRENT_IMAGE.elements = JSON.parse(JSON.stringify(ielEd.draft));
+    delete CURRENT_IMAGE._compiled;
+    if (window.ImageElementParser) {
+      window.ImageElementParser.clearCache();
+      window.ImageElementParser.prepareMediaAsync(CURRENT_IMAGE).then(function (compiled) {
+        if (compiled) CURRENT_IMAGE._compiled = compiled;
+        renderImageMeta();
+        buildCards();
+        mountHero(state.imgActiveIdx, true);
+        toast('已按 ' + CURRENT_IMAGE.elements.length + ' 个元素重做抠像与干净底图，并同步 24 式动效！');
+      });
+    }
+  });
+
   $('cinema-btn').addEventListener('click', function () { document.body.classList.add('cinema'); setTimeout(function () { heroMount && heroMount.fit(); }, 30); });
   $('cinema-exit').addEventListener('click', function () { document.body.classList.remove('cinema'); setTimeout(function () { heroMount && heroMount.fit(); }, 30); });
   $('export-one-btn').addEventListener('click', exportStandaloneEffect);
@@ -2391,11 +3524,12 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   $('exp-alpha-prev').addEventListener('change', function () { setTransparentPreview(this.checked, false); });
 
   function updateExportCli() {
-    var ef = EFFECTS[state.activeIdx];
+    var ef = curEffects()[state.activeIdx];
     var cmd = 'node export-video.mjs --effect=' + ef.id + ' --res=' + expCfg.res + ' --format=' + expCfg.format + ' --fps=' + expCfg.fps;
     if (state.stageMode !== 'auto') cmd += ' --stage-mode=' + state.stageMode;
     $('exp-cli-txt').textContent = cmd;
-    $('exp-sub').textContent = '当前动效：' + ef.index + ' · ' + ef.name + '（' + ef.dur.toFixed(1) + 's · 支持 4K/1080P · MP4 & 带 Alpha 透明底 MOV）';
+    var wsLabel = isOAMode() ? '公众号模板 ' : (isImgMode() ? '图片 ' : '网页 ');
+    $('exp-sub').textContent = '当前动效：' + wsLabel + ef.index + ' · ' + ef.name + '（' + ef.dur.toFixed(1) + 's · 支持 4K/1080P · MP4 & 带 Alpha 透明底 MOV）';
     $('exp-mode-hint').textContent = state.serverOnline
       ? '本地渲染服务已就绪，点击「立即开始渲染」即可后台直出并下载'
       : '当前为离线单文件模式，可复制上方命令在终端一键渲染导出';
@@ -2505,25 +3639,36 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       toast('离线模式已复制终端渲染命令，在项目目录运行即可导出！');
       return;
     }
-    var ef = EFFECTS[state.activeIdx];
+    var ef = curEffects()[state.activeIdx];
     $('exp-start-btn').disabled = true;
     $('exp-prog').classList.add('on');
     $('exp-prog-txt').textContent = '正在提交渲染任务...';
     $('exp-prog-pct').textContent = '1%';
     $('exp-bar-fill').style.width = '2%';
+    var payloadBody = {
+      workspace: state.workspace,
+      slug: CURRENT_PAGE.slug || '',
+      effect: ef.id,
+      res: expCfg.res,
+      format: expCfg.format,
+      fps: expCfg.fps,
+      stageMode: state.stageMode,
+      highlight: CURRENT_PAGE.highlight,
+      rois: CURRENT_PAGE.rois,
+    };
+    if (isImgMode() && CURRENT_IMAGE) {
+      var cleanImgMedia = Object.assign({}, CURRENT_IMAGE);
+      delete cleanImgMedia._compiled;
+      payloadBody.imageId = CURRENT_IMAGE.id;
+      payloadBody.imageMedia = cleanImgMedia;
+    }
+    if (isOAMode() && CURRENT_OA) {
+      payloadBody.oaMedia = CURRENT_OA;
+    }
     fetch('/api/export', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        slug: CURRENT_PAGE.slug || '',
-        effect: ef.id,
-        res: expCfg.res,
-        format: expCfg.format,
-        fps: expCfg.fps,
-        stageMode: state.stageMode,
-        highlight: CURRENT_PAGE.highlight,
-        rois: CURRENT_PAGE.rois,
-      }),
+      body: JSON.stringify(payloadBody),
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
       .then(function (res) {
         if (!res.ok) throw new Error(res.data.error || '提交失败');
@@ -2556,20 +3701,73 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       $('modal-mask').classList.remove('on');
       $('lb-mask').classList.remove('on');
       $('roi-mask').classList.remove('on');
+      $('iel-mask').classList.remove('on');
       $('export-mask').classList.remove('on');
     }
   });
 
   /* 供外部视频导出与自动化检测调用的钩子 */
   window.__STUDIO_API = {
+    setWorkspace: function (ws) {
+      setWorkspace(ws, true);
+    },
+    getWorkspace: function () { return state.workspace; },
+    setImageMedia: function (media) {
+      if (!media || !media.src) return;
+      CURRENT_IMAGE = Object.assign({}, DEFAULT_IMAGE, media);
+      delete CURRENT_IMAGE._compiled;
+      if (!RENDER_MODE && isImgMode()) {
+        renderImageMeta();
+        buildCards();
+        mountHero(state.imgActiveIdx, false);
+      }
+    },
+    setOAMedia: function (oa) {
+      if (!oa) return;
+      CURRENT_OA = Object.assign({}, DEFAULT_OA, oa);
+      if (!RENDER_MODE && isOAMode()) {
+        renderOAMeta();
+        buildCards();
+        mountHero(state.oaActiveIdx, false);
+      }
+    },
+    prepareImageLayers: function () {
+      if (!window.ImageElementParser || !CURRENT_IMAGE) return Promise.resolve(null);
+      if (CURRENT_IMAGE._compiled) return Promise.resolve(CURRENT_IMAGE._compiled);
+      return window.ImageElementParser.prepareMediaAsync(CURRENT_IMAGE).then(function (c) {
+        if (c) CURRENT_IMAGE._compiled = c;
+        return c;
+      });
+    },
     selectEffect: function (idxOrId) {
-      var idx = typeof idxOrId === 'number' ? idxOrId : EFFECTS.findIndex(function (e) { return e.id === idxOrId; });
+      var targetWs = state.workspace;
+      var idx = -1;
+      if (typeof idxOrId === 'string') {
+        var oHit = OA_EFFECTS.findIndex(function (e) { return e.id === idxOrId || ('oa-' + e.index) === idxOrId; });
+        var iHit = IMG_EFFECTS.findIndex(function (e) { return e.id === idxOrId || ('img-' + e.index) === idxOrId; });
+        var wHit = WEB_EFFECTS.findIndex(function (e) { return e.id === idxOrId; });
+        if (oHit >= 0) { targetWs = 'oa'; idx = oHit; }
+        else if (iHit >= 0) { targetWs = 'image'; idx = iHit; }
+        else if (wHit >= 0) { targetWs = 'web'; idx = wHit; }
+      } else if (typeof idxOrId === 'number') {
+        idx = idxOrId;
+      }
       if (idx < 0) idx = 0;
+      if (targetWs !== state.workspace) {
+        if (targetWs === 'oa') state.oaActiveIdx = idx;
+        else if (targetWs === 'image') state.imgActiveIdx = idx;
+        else state.webActiveIdx = idx;
+        setWorkspace(targetWs, true);
+      }
       state.playing = false;
       syncPlayBtn();
       mountHero(idx, true);
     },
     seek: function (sec) {
+      if (RENDER_MODE) {
+        if (heroMount) heroMount.seek(sec);
+        return;
+      }
       state.playing = false;
       syncPlayBtn();
       state.t = sec;
@@ -2591,7 +3789,14 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
       buildCards();
     },
     getEffects: function () {
-      return EFFECTS.map(function (e) { return { id: e.id, index: e.index, name: e.name, dur: e.dur, rest: e.rest }; });
+      return curEffects().map(function (e) { return { id: e.id, index: e.index, name: e.name, dur: e.dur, rest: e.rest, workspace: state.workspace }; });
+    },
+    getAllEffects: function () {
+      return {
+        oa: OA_EFFECTS.map(function (e) { return { id: e.id, index: e.index, name: e.name, dur: e.dur, rest: e.rest }; }),
+        image: IMG_EFFECTS.map(function (e) { return { id: e.id, index: e.index, name: e.name, dur: e.dur, rest: e.rest }; }),
+        web: WEB_EFFECTS.map(function (e) { return { id: e.id, index: e.index, name: e.name, dur: e.dur, rest: e.rest }; }),
+      };
     },
     openRoiEditor: openRoiEditor,
     openHighlightEditor: function () { openRoiEditor('highlight'); },
@@ -2604,12 +3809,23 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
   };
 
   /* 初始化 */
-  renderPageMeta();
-  syncHighlightBtnBadge();
-  buildCards();
-  mountHero(state.activeIdx, true);
-  moveNavPill(navBtns[0]);
-  checkServer();
+  if (RENDER_MODE) {
+    state.playing = false;
+    document.body.classList.add('cinema', 'render-mode');
+  } else {
+    renderPageMeta();
+    syncHighlightBtnBadge();
+    if (window.ImageElementParser && CURRENT_IMAGE) {
+      window.ImageElementParser.prepareMediaAsync(CURRENT_IMAGE).then(function (compiled) {
+        if (compiled) CURRENT_IMAGE._compiled = compiled;
+        setWorkspace(state.workspace, true);
+        checkServer();
+      });
+    } else {
+      setWorkspace(state.workspace, true);
+      checkServer();
+    }
+  }
 })();
 </script>
 </body>

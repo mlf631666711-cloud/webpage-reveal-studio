@@ -10,6 +10,12 @@ output/
 *.webm
 *.mov
 
+# Local private/real-case demos (NEVER commit)
+assets/p4xtiny/
+build-p4xtiny.mjs
+p4xtiny-carplay-demo.html
+Halo-WebStage-cover-1200x900.png
+
 # Dependencies & OS clutter
 node_modules/
 .DS_Store

@@ -1,86 +1,88 @@
-# Halo Stage · 网页展示动画工作台 (`webpage-reveal-studio`)
+# Halo Stage · 液态玻璃网页 / 图片 / 公众号动效工作台 (`webpage-reveal-studio`)
 
-> **零外部依赖** · 输入任意网页链接，自动无损采集 2× Retina 实屏、无字组件骨架与真实 DOM 坐标，一键生成 **25 式 60fps 确定性网页展示动效**，支持全页可视化自定义高光展示区、多点聚焦框拖拽改字、单动效独立 HTML 导出与 **4K / 1080P MP4 / 带 Alpha 透明底 MOV** 逐帧渲染。
+> **零外部依赖** · 一站式 **54 式 60fps 确定性展示动效工作台**：支持 **🌐 25 式网页采集动效**、**🖼 24 式图片自动拆解 2× 超清动画（含 MG / 玻璃线框）**、**💬 5 式公众号留言自动回复模板**，内置 **8 路并发极速视频导出引擎**（10 秒 1080P60 视频 12–18 秒直出，支持 4K / 1080P MP4 与带 Alpha 透明底 MOV）。
 
-[![✨ 在线动效预览界面 · 立即体验 25 式动效](https://img.shields.io/badge/%E2%9C%A8_%E5%9C%A8%E7%BA%BF%E5%8A%A8%E6%95%88%E9%A2%84%E8%A7%88%E7%95%8C%E9%9D%A2-Live_Demo-0ea5a4?style=for-the-badge)](https://mlf631666711-cloud.github.io/webpage-reveal-studio/)
+[![✨ 在线动效预览界面 · 立即体验 54 式动效](https://img.shields.io/badge/%E2%9C%A8_%E5%9C%A8%E7%BA%BF%E5%8A%A8%E6%95%88%E9%A2%84%E8%A7%88%E7%95%8C%E9%9D%A2-Live_Demo-0ea5a4?style=for-the-badge)](https://mlf631666711-cloud.github.io/webpage-reveal-studio/)
 
-[![点击打开在线 25 式网页展示动效预览界面](docs/demo-wireframe-reveal.webp)](https://mlf631666711-cloud.github.io/webpage-reveal-studio/)
+[![点击打开在线 54 式展示动效预览界面](docs/demo-wireframe-reveal.webp)](https://mlf631666711-cloud.github.io/webpage-reveal-studio/)
 
 ## 🌐 在线动效预览界面
 
-无需安装任何环境，直接点击进入 GitHub Pages 在线工作台体验全部 **25 式 60fps 网页展示动效**：
+无需安装任何环境，直接点击进入 GitHub Pages 在线工作台体验全部 **54 式 60fps 动效**（或在克隆仓库后直接双击 `index.html` 离线使用）：
 
 👉 **[https://mlf631666711-cloud.github.io/webpage-reveal-studio/](https://mlf631666711-cloud.github.io/webpage-reveal-studio/)**
 
-- 支持 5 大分类丝滑切换、悬停实时预览、全屏演示与时间轴逐帧拖拽；
-- 支持浅色 / 深色液态玻璃主题切换、自定义全页高光展示区、拖拽调整多点聚焦框文字与透明底棋盘格预览；
-- 本地运行 `node server.mjs` 即可输入任意网址实时采集并导出 4K / 1080P MP4 或带 Alpha 透明底 MOV 视频。
+- 左上角顶层切换三大界面分类：**🌐 网页 25** · **🖼 图片 24** · **💬 公众号回复模板 05**；
+- 离线模式即可直接上传本地图片自动拆解元素、替换公众号双图与关键词、一键导出单动效 HTML；
+- 本地运行 `node server.mjs`（或双击 `启动工作台.bat`）可进一步解锁 **任意网页在线实时采集** 与 **8 路并发 4K / 1080P MP4 & Alpha 透明底 MOV 视频渲染**。
 
-## ✨ 核心特性
+## ✨ 三大核心动效引擎（共 54 式）
 
-- **零依赖纯原生架构**：仅需 Node.js（22+ 内置 `WebSocket` 与 `fetch`）与本机 Chrome/Edge，无需 `npm install` 即可运行；编译生成的 `index.html` 可离线双击即播。
-- **25 式 5 大分类动效矩阵（每帧 `tick(root, t)` 纯函数驱动）**：
-  - **线框美学（21–25）**：致敬并拓展 `willdphan/willphan-skills` 建筑俯仰发光线框体系，覆盖 3D 厚壁玻璃落板、蓝图激光扫描、CAD 爆炸分层、X-Ray 射线局部实化与双面水晶翻转，全系支持丝滑显影过渡与尾段回正全幅。
-  - **创意展示（16–20）**：三折立体折纸、空间光窗双翼视差、暗房快门显影、旗舰硬件双端倒影、液态折射晶幕高光。
-  - **拆解拼装（11–15）**：采集真实无字骨架层（`desktop-skeleton.png`）与 DOM 组件/逐行文字坐标，实现整页打字机、骨架先拼+文字 3D 飞入、积木磁吸、图层逐亮、全息光束建构。
-  - **电影运镜（06–10）**：3D 推轨多点换焦、微距移轴景深巡航、弧轨环绕物理扫光、2.1× 原生无虚放大镜、希区柯克变焦与变速冲击。
-  - **展开入场（01–05）**：链接入框聚光展屏、3D 倾角折翼展平、七叶百叶折幕、等距分层破面展阅、杂志标题让位胶片推入。
-- **液态玻璃双主题工作台（Light Halo / Night Deep-Teal）**：
-  - 三层通透度液态玻璃质感、弹簧滑动分组胶囊、深墨绿反色节拍检视卡、`⌘K` 快速跳转面板、已采网页在线切换与安全二次确认删除。
-- **全页高光展示导演台（告别随机滚动）**：
-  - 采集任意网页后自动弹出整页长卷可视化框选器，自由拖拽框选你想重点展示的高光区并填写标题/解说词，右侧实时预览 2× 细节卡片，一键同步驱动全部 25 式动效。
-- **多点聚焦框精准定位与自定义文字**：
-  - 支持直接拖拽/缩放首屏 3 个聚焦框、一键开启 `DOM 组件吸附` 1:1 贴合真实区块、自由修改框内标签文字（留空则隐藏标签）。
-- **超清无损画质与物理光学扫光**：
-  - 全链路 2× Retina 无损 PNG（`2880×1800`）+ 大屏原生 `CSS zoom` 物理像素重光栅化，彻底消灭缩放发虚；内置 4 层物理棚拍玻璃扫光（柔光漫反射 + 菲涅尔主副锐芯 + 镀膜色散 + 金属边框追光）。
+### 1. 🖼 图片转动画 · 24 式元素拆解与 2× 超清锐化引擎
+- **纯 Canvas 零依赖元素解析**：上传/拖拽/粘贴任意海报、封面或产品图，自动识别标志、主副标题、按钮与核心主视觉，完成 **边框漫水去底抠像** + **局部边缘渐变无损 PNG 干净底图重建**，告别平庸的整图旋转。
+- **2× 超清超分 + 亮度通道防振铃 USM 锐化**：内置「✨ 2×超清 / 💎 极致锐利 / 原图直出」实时档位，搭配原生 `CSS zoom` 像素重光栅化，镜头微距推近依然文字锐利无虚边。
+- **五大风格矩阵**：**MG 动画（5 式）**、**玻璃线框（5 式）**、**镜头叙事（5 式）**、**空间解构（5 式）**、**视觉风格（4 式）**，支持「🧩 调整元素拆解」可视化拖拽微调每个元素框与语义角色。
+
+![24 式图片转动画与 2× 超清玻璃线框工作台](docs/preview-image-motion.png)
+
+### 2. 💬 公众号留言回复模板 · 5 套高转化片尾风格（内置模拟 Demo）
+- 专为知识科普、开源项目与短视频片尾「搜公众号 → 点私信 → 回复关键词领资料」场景打造，内置完全虚构的模拟演示素材（`星辰动效实验室` / `Halo2026`），点击即可替换为自己的主页截图与聊天回复截图。
+- **自动隐私遮罩**：默认无缝隐藏图 2 右侧个人头像，替换不同深浅主题微信截图时自动采样聊天底色贴合；支持实时修改公众号名称、逐字键入关键词与回复提示标签。
+- **5 套不同风格（8.0s · 60fps）**：
+  1. **01 玻璃线框 · 经典私信全流程**：前 5 秒 3D 厚壁玻璃线框自绘显影 → 推镜点击私信 → 5 秒切入图 2 键入关键词并拉出全画面。
+  2. **02 清爽 MG · 三步引导卡片**：顶部三步胶囊进度条 + MG 色块推幕 + 悬浮关键词胶囊 + 结尾认证印章。
+  3. **03 双屏同框 · 联动同步演示**：左屏主页点击私信发射青光弧线唤醒右屏打字，结尾双屏同框一眼看全。
+  4. **04 电影微距 · 景深呼吸运镜**：2.39:1 电影上下遮幅 + 浅景深抽焦 + 变形宽银幕光眩转场。
+  5. **05 悬浮气泡 · 关键词高光直出**：液态玻璃名片浮卡 + 空中悬浮关键词气泡注入输入框 + 片尾转化浮卡。
+
+![5 套公众号留言自动回复模板（模拟演示）](docs/preview-oa-templates.png)
+
+### 3. 🌐 网页展示动画 · 25 式 2× Retina 实时采集引擎
+- 输入任意网页链接，自动抓取 `2880×1800` 无损首屏、无字骨架层与真实 DOM 坐标，生成 **线框美学 / 创意展示 / 拆解拼装 / 电影运镜 / 展开入场** 25 式动效。
+- 支持 **✨ 全页高光展示区** 框选、**🎯 多点聚焦框（含 DOM 吸附）**、液态玻璃冷雾青 / 深青夜场双主题切换与 `⌘K` 跨全库 54 式速搜。
 
 ![液态玻璃画廊与高光导演台](docs/preview-gallery.png)
 
 ## 🚀 快速开始
 
-### 方式一：启动本地液态玻璃工作台（推荐）
+### 方式一：双击离线体验（零安装，推荐首次体验）
+克隆或下载仓库后，**直接双击打开根目录的 `index.html`** 即可立即体验图片转动画（24 式）、公众号回复模板（5 式）及示例网页动效（25 式），支持直接替换本地图片并导出独立 HTML。
+
+### 方式二：启动本地工作台（解锁网址实时采集 + 4K/1080P 视频渲染）
+需本机安装 **Node.js 22+**（含内置 `WebSocket` 与 `fetch`）及 Chrome/Edge；视频导出另需安装 `ffmpeg`。
 
 ```bash
-node server.mjs
-```
-（Windows 用户也可直接双击 `启动工作台.bat`）
-
-随后在浏览器打开 `http://127.0.0.1:4188`：
-1. 在顶栏粘贴任意网页链接，点击 **「获取网页并生成」**；
-2. 采集完成后在弹出的 **「✨ 全页高光展示区」** 框选你想重点展示的区域与标题；
-3. 浏览/预览全部 25 式动效，支持一键导出单动效自包含 HTML，或在左侧列表自由切换/删除已采网页。
-
-### 方式二：命令行一键采集并构建离线单文件
-
-```bash
-# 采集任意网页并自动生成离线可双击打开的 index.html
-node capture.mjs https://github.com/Wireless-TAG-Maker/ESP-CarPlay --build
-
-# 指定深色或浅色采集模式
-node capture.mjs https://example.com --theme=dark --build
-
-# 使用已有采集记录重新构建 index.html
-node build.mjs [slug]
+# Windows 用户可直接双击「启动工作台.bat」，或在终端运行：
+node server.mjs --open
 ```
 
-### 方式三：渲染导出 4K / 1080P MP4 或带 Alpha 透明底 MOV 视频（需本机安装 `ffmpeg`）
+端口就绪后会自动在浏览器打开 `http://127.0.0.1:4188`（请保持黑色终端窗口不要关闭）。
 
-既可直接在工作台右侧检视卡点击 **「🎬 渲染视频」** 可视化选择格式、分辨率、帧率并在舞台实时预览透明底棋盘格，也可在命令行一键渲染：
+> **排查提示：如果打开 `127.0.0.1:4188` 提示「拒绝连接 / ERR_CONNECTION_REFUSED」**
+> 1. 请确认已通过 `启动工作台.bat` 或 `node server.mjs` 启动本地服务，且**不要关闭终端窗口**；
+> 2. 请确认本机已安装 Node.js（终端运行 `node -v` 应返回 `v22.x`），未安装时新版 `启动工作台.bat` 会给出提示并自动回退打开离线版 `index.html`；
+> 3. 若开启了系统代理/科学上网工具，请确认代理规则已放行 `127.0.0.1` / `localhost`（或直接用 `index.html` 离线使用）。
+
+### 方式三：命令行极速渲染 4K / 1080P MP4 或 Alpha 透明底 MOV
+采用 **?render=1 极简舞台 + 多 Chrome 进程并发集群（默认 8 路并发）+ 有序零落盘管道直喂 ffmpeg**，1080P 60fps 8–10 秒成片仅需约 **12–20 秒**：
 
 ```bash
-# 导出 1080P 60fps 高清通用 MP4
-node export-video.mjs --effect=willphan-wireframe-reveal --res=1080p --format=mp4 --fps=60
+# 导出公众号双屏联动模板 1080P 60fps 超清 MP4 (CRF 13 · BT.709)
+node export-video.mjs --effect=oa-dual-split --res=1080p --format=mp4 --fps=60
 
-# 导出 4K UHD (3840×2160) Apple ProRes 4444 MOV（带 Alpha 透明底，剪映/PR/AE/FCP 拖入即抠底）
+# 导出图片转动画 MG 动效 1080P 60fps 超清 MP4
+node export-video.mjs --effect=img-mg-block-pop --res=1080p --format=mp4 --fps=60
+
+# 导出 4K UHD (3840×2160) Apple ProRes 4444 MOV（带 16-bit Alpha 透明底，剪映/PR/AE 拖入即抠底）
 node export-video.mjs --effect=willphan-wireframe-reveal --res=4k --format=mov-alpha --fps=60
 
-# 导出 1080P QuickTime Animation MOV（无损 ARGB Alpha 透明底）
-node export-video.mjs --effect=21 --res=1080p --format=mov-qtrle --fps=60
+# 采集任意新网页并重建 index.html
+node capture.mjs https://example.com --build
 ```
 
 | 导出格式参数 | 容器 / 编码 | 透明通道 | 适用场景 |
 | :--- | :--- | :---: | :--- |
-| `--format=mp4` | MP4 / H.264 (`yuv420p`) | 否 | B 站 / 小红书 / 网页 / PPT 直接播放 |
+| `--format=mp4` | MP4 / H.264 (`yuv420p` · CRF 13 · BT.709) | 否 | B 站 / 小红书 / 抖音 / PPT 直接播放 |
 | `--format=mov-alpha` | MOV / ProRes 4444 (`yuva444p10le`) | **16-bit Alpha** | Premiere / AE / Final Cut / 剪映专业叠加抠底 |
 | `--format=mov-qtrle` | MOV / Animation (`argb`) | **无损 Alpha** | 轻快无损 UI 动效透明素材叠加 |
 | `--format=mov` | MOV / ProRes 422 HQ (`yuv422p10le`) | 否 | 10-bit 广播级高码率后期母版 |
@@ -92,22 +94,26 @@ node export-video.mjs --effect=21 --res=1080p --format=mov-qtrle --fps=60
 ```text
 webpage-reveal-studio/
 ├── capture.mjs          # 零依赖 Chrome CDP 采集与 DOM 深度拆解引擎
-├── build.mjs            # 单文件展示页编译器（打包为离线 index.html）
-├── server.mjs           # 本地液态玻璃工作台服务（含在线采集/高光/聚焦/删除/渲染 API）
-├── export-video.mjs     # 确定性 4K/1080P MP4 与带 Alpha 透明底 MOV 渲染器
+├── build.mjs            # 单文件工作台编译器（打包为离线 index.html）
+├── server.mjs           # 本地液态玻璃工作台服务（含在线采集/换图/高光/渲染 API）
+├── export-video.mjs     # 8 路并发 4K/1080P MP4 与带 Alpha 透明底 MOV 极速渲染器
 ├── src/
-│   ├── animations.js    # 25 式纯函数动效引擎 + 光学扫光 + 全页高光裁切内核
-│   └── studio-template.html # 液态玻璃工作台模板（含高光导演台 & 聚焦框编辑器）
-├── promo-film.html      # Halo WebStage 32s 宣传短片源码
-├── sfx/                 # 宣传短片音效素材
+│   ├── animations.js        # 25 式网页展示动效引擎
+│   ├── image-parser.js      # 2× 超清超分 USM 锐化 + 漫水抠像 + 干净底图解析器
+│   ├── image-animations.js  # 24 式图片转动画引擎（MG / 玻璃线框 / 镜头 / 解构 / 风格）
+│   ├── oa-templates.js      # 5 式公众号私信与关键词自动回复模板引擎
+│   └── studio-template.html # 液态玻璃三分类工作台主模板
+├── assets/
+│   ├── demo-cover.jpg       # 图片转动画默认演示封面
+│   └── oa-demo/             # 公众号模板模拟演示双图（零真实隐私数据）
 ├── docs/                # README 动效预览动图与界面截图
-├── index.html           # 在线 GitHub Pages & 离线双击演示页
-└── 启动工作台.bat        # Windows 一键启动脚本
+├── index.html           # GitHub Pages 在线预览 & 离线双击工作台
+└── 启动工作台.bat        # Windows 一键启动脚本（自动检测 Node.js 与端口就绪后打开浏览器）
 ```
 
 ## 🙏 致谢与灵感
 
-- 线框美学动效系列（21–25）致敬开源项目 [willdphan/willphan-skills](https://github.com/willdphan/willphan-skills)（`ui-wireframe-reveal`）。
+- 线框美学动效系列致敬开源项目 [willdphan/willphan-skills](https://github.com/willdphan/willphan-skills)（`ui-wireframe-reveal`）。
 
 ## 📄 License
 

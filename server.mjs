@@ -9,6 +9,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { captureWebpage, loadCapturePayload } from './capture.mjs';
 import { buildShowcase, findLatestCaptureDir } from './build.mjs';
@@ -16,8 +17,35 @@ import { renderEffectVideo } from './export-video.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PORT = Number(process.env.PORT || 4188);
+const BASE_PORT = Number(process.env.PORT || 4188);
+const SHOULD_OPEN = process.argv.includes('--open') || process.env.OPEN_BROWSER === '1';
+let PORT = BASE_PORT;
+
+function openBrowser(url) {
+  try {
+    if (process.platform === 'win32') {
+      spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
+    } else if (process.platform === 'darwin') {
+      spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
+    } else {
+      spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
+    }
+  } catch {}
+}
 const VIDEOS_DIR = path.join(__dirname, 'output', 'videos');
+const IMAGES_DIR = path.join(__dirname, 'captures', '_images');
+
+function listSavedImages() {
+  if (!fs.existsSync(IMAGES_DIR)) return [];
+  return fs.readdirSync(IMAGES_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => {
+      try { return JSON.parse(fs.readFileSync(path.join(IMAGES_DIR, f), 'utf8')); }
+      catch { return null; }
+    })
+    .filter(Boolean)
+    .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+}
 
 let exportJob = { status: 'idle', phase: 'idle', percent: 0, frame: 0, totalFrames: 0, etaSec: 0, message: '', result: null, error: null };
 let exportAbort = null;
@@ -39,7 +67,7 @@ function readJsonBody(req) {
     let raw = '';
     req.on('data', (chunk) => {
       raw += chunk;
-      if (raw.length > 1024 * 1024) reject(new Error('Request body too large'));
+      if (raw.length > 30 * 1024 * 1024) reject(new Error('Request body too large'));
     });
     req.on('end', () => {
       try { resolve(raw ? JSON.parse(raw) : {}); }
@@ -92,6 +120,40 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'GET' && pathname === '/api/captures') {
       return sendJson(res, 200, listCaptures());
+    }
+
+    if (req.method === 'GET' && pathname === '/api/images') {
+      return sendJson(res, 200, listSavedImages());
+    }
+
+    if (req.method === 'POST' && pathname === '/api/images') {
+      const body = await readJsonBody(req);
+      if (!body || !body.src) return sendJson(res, 400, { error: '缺少图片数据' });
+      const id = String(body.id || ('img-' + Date.now().toString(36))).replace(/[^a-zA-Z0-9_-]/g, '');
+      fs.mkdirSync(IMAGES_DIR, { recursive: true });
+      const rec = {
+        id,
+        name: String(body.name || '本地图片').slice(0, 60),
+        title: String(body.title || body.name || '本地图片').slice(0, 80),
+        subtitle: String(body.subtitle || '').slice(0, 80),
+        width: Number(body.width) || 1024,
+        height: Number(body.height) || 768,
+        accent: String(body.accent || '#28d2a0').slice(0, 20),
+        isDark: body.isDark !== false,
+        fitMode: body.fitMode === 'cover' ? 'cover' : 'smart',
+        sharpness: ['off', 'hd', 'ultra'].includes(body.sharpness) ? body.sharpness : 'hd',
+        src: String(body.src),
+        savedAt: Date.now(),
+      };
+      fs.writeFileSync(path.join(IMAGES_DIR, `${id}.json`), JSON.stringify(rec), 'utf8');
+      return sendJson(res, 200, { ok: true, id });
+    }
+
+    if (req.method === 'DELETE' && pathname.startsWith('/api/images/')) {
+      const id = decodeURIComponent(pathname.slice('/api/images/'.length)).replace(/[^a-zA-Z0-9_-]/g, '');
+      const fp = path.join(IMAGES_DIR, `${id}.json`);
+      if (fs.existsSync(fp)) fs.unlinkSync(fp);
+      return sendJson(res, 200, { ok: true, deleted: id });
     }
 
     if (req.method === 'POST' && pathname.startsWith('/api/captures/') && pathname.endsWith('/highlight')) {
@@ -258,8 +320,11 @@ const server = http.createServer(async (req, res) => {
         error: null,
       };
 
-      console.log(`\n[export] 开始后台渲染: effect=${effect} res=${resPreset} format=${format} fps=${fps}`);
+      console.log(`\n[export] 开始后台渲染: workspace=${body.workspace || 'auto'} effect=${effect} res=${resPreset} format=${format} fps=${fps}`);
       renderEffectVideo({
+        workspace: body.workspace,
+        imageMedia: body.imageMedia,
+        oaMedia: body.oaMedia,
         effect,
         res: resPreset,
         format,
@@ -354,7 +419,39 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`\n✦ Halo Stage 网页展示动画工作台已启动: http://127.0.0.1:${PORT}`);
-  console.log(`  支持 25 式高清动效 · 全页高光自定义 · 4K/1080P MP4 & 带 Alpha 透明底 MOV 视频渲染导出！\n`);
-});
+function startServer(tryPort, attempt = 0) {
+  PORT = tryPort;
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE' && attempt < 5) {
+      // 检查是否已有 Halo Stage 实例正在该端口运行
+      http.get(`http://127.0.0.1:${tryPort}/api/health`, (r) => {
+        if (r.statusCode === 200) {
+          const url = `http://127.0.0.1:${tryPort}`;
+          console.log(`\n✓ 检测到 Halo Stage 工作台已在 ${url} 运行，无需重复启动！`);
+          if (SHOULD_OPEN) openBrowser(url);
+          process.exit(0);
+        } else {
+          startServer(tryPort + 1, attempt + 1);
+        }
+      }).on('error', () => startServer(tryPort + 1, attempt + 1));
+      return;
+    }
+    console.error('[server] 启动失败:', err.message);
+    process.exit(1);
+  });
+
+  server.listen(tryPort, '127.0.0.1', () => {
+    const url = `http://127.0.0.1:${tryPort}`;
+    const nodeMajor = parseInt(String(process.versions.node || '0').split('.')[0], 10);
+    console.log(`\n✦ Halo Stage 动效工作台已启动: ${url}`);
+    console.log(`  内置三大分类：🌐 25 式网页展示 · 🖼 24 式 2×超清图片动画 · 💬 5 式公众号回复模板`);
+    console.log(`  支持 8 路并发 4K / 1080P MP4 & 带 Alpha 透明底 MOV 视频渲染导出！`);
+    if (nodeMajor < 22) {
+      console.log(`  ⚠️ 当前 Node.js 版本为 v${process.versions.node}，网页实时采集与视频渲染建议升级至 Node.js 22+`);
+    }
+    console.log(`  ⚠️ 请保持此终端窗口不要关闭（关闭窗口会停止本地服务，按 Ctrl+C 可退出）\n`);
+    if (SHOULD_OPEN) openBrowser(url);
+  });
+}
+
+startServer(BASE_PORT);

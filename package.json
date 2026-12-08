@@ -1,10 +1,10 @@
 {
   "name": "webpage-reveal-studio",
-  "version": "1.0.0",
-  "description": "Zero-dependency URL-to-Webpage Motion Showcase Studio: 25 deterministic 60fps animations (Wireframe / Liquid Glass / Deconstruct / Cinema Camera / Reveal) with Visual Highlight Director.",
+  "version": "2.0.0",
+  "description": "Zero-dependency Motion Showcase Studio: 25 Webpage Reveal + 24 2x HD Image-to-Animation (MG & Wireframe Glass) + 5 WeChat OA Auto-Reply Templates with 8-worker 4K/1080P MP4 & Alpha MOV export.",
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node server.mjs --open",
     "build": "node build.mjs",
     "capture": "node capture.mjs",
     "export": "node export-video.mjs"

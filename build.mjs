@@ -14,17 +14,71 @@ import { loadCapturePayload } from './capture.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+function loadDefaultImageData() {
+  const coverPath = path.join(__dirname, 'assets', 'demo-cover.jpg');
+  if (!fs.existsSync(coverPath)) return null;
+  const b64 = fs.readFileSync(coverPath).toString('base64');
+  return {
+    id: 'demo-cover',
+    name: 'Halo WebStage 封面',
+    title: 'HALO WEBSTAGE · 任意网页链接 一键出大片',
+    subtitle: '1024×768 · 4:3 · IMAGE MOTION',
+    width: 1024,
+    height: 768,
+    accent: '#28d2a0',
+    isDark: true,
+    fitMode: 'smart',
+    sharpness: 'hd',
+    src: 'data:image/jpeg;base64,' + b64,
+  };
+}
+
+function loadDefaultOAData() {
+  const p1 = path.join(__dirname, 'assets', 'oa-demo', 'demo-profile.png');
+  const p2 = path.join(__dirname, 'assets', 'oa-demo', 'demo-chat.png');
+  const img1 = fs.existsSync(p1) ? ('data:image/png;base64,' + fs.readFileSync(p1).toString('base64')) : '';
+  const img2 = fs.existsSync(p2) ? ('data:image/png;base64,' + fs.readFileSync(p2).toString('base64')) : '';
+  return {
+    accountName: '星辰动效实验室',
+    keyword: 'Halo2026',
+    replyNote: '自动回复开源资料',
+    hideAvatar: true,
+    chatBg: '#1e1e1f',
+    img1W: 1064,
+    img1H: 1536,
+    img2W: 1186,
+    img2H: 1256,
+    img1,
+    img2,
+  };
+}
+
 export function buildShowcase(payload, options = {}) {
   const tplPath = path.join(__dirname, 'src', 'studio-template.html');
   const enginePath = path.join(__dirname, 'src', 'animations.js');
+  const imgParserPath = path.join(__dirname, 'src', 'image-parser.js');
+  const imgEnginePath = path.join(__dirname, 'src', 'image-animations.js');
+  const oaEnginePath = path.join(__dirname, 'src', 'oa-templates.js');
 
   const tpl = fs.readFileSync(tplPath, 'utf8');
   const engineJs = fs.readFileSync(enginePath, 'utf8');
+  const imgParserJs = fs.existsSync(imgParserPath) ? fs.readFileSync(imgParserPath, 'utf8') : '';
+  const imgEngineJs = fs.existsSync(imgEnginePath) ? fs.readFileSync(imgEnginePath, 'utf8') : '';
+  const oaEngineJs = fs.existsSync(oaEnginePath) ? fs.readFileSync(oaEnginePath, 'utf8') : '';
+  const defaultImg = options.defaultImage || loadDefaultImageData();
+  const defaultOA = options.defaultOA || loadDefaultOAData();
   const safePageJson = JSON.stringify(payload).replace(/<\/script>/gi, '<\\/script>');
+  const safeImgJson = JSON.stringify(defaultImg || {}).replace(/<\/script>/gi, '<\\/script>');
+  const safeOAJson = JSON.stringify(defaultOA || {}).replace(/<\/script>/gi, '<\\/script>');
 
   let html = tpl
     .replace('/*__ANIMATIONS_JS__*/', () => engineJs)
-    .replace('/*__PAGE_DATA__*/', () => safePageJson);
+    .replace('/*__IMAGE_PARSER_JS__*/', () => imgParserJs)
+    .replace('/*__IMAGE_ANIMATIONS_JS__*/', () => imgEngineJs)
+    .replace('/*__OA_TEMPLATES_JS__*/', () => oaEngineJs)
+    .replace('/*__PAGE_DATA__*/', () => safePageJson)
+    .replace('/*__DEFAULT_IMAGE_DATA__*/', () => safeImgJson)
+    .replace('/*__DEFAULT_OA_DATA__*/', () => safeOAJson);
 
   const mainOut = options.outPath || path.join(__dirname, 'index.html');
   fs.writeFileSync(mainOut, html, 'utf8');
