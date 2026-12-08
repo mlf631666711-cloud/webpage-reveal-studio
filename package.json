@@ -1,7 +1,7 @@
 {
   "name": "webpage-reveal-studio",
   "version": "2.0.0",
-  "description": "Zero-dependency Motion Showcase Studio: 25 Webpage Reveal + 24 2x HD Image-to-Animation (MG & Wireframe Glass) + 5 WeChat OA Auto-Reply Templates with 8-worker 4K/1080P MP4 & Alpha MOV export.",
+  "description": "Zero-dependency Motion Showcase Studio: 25 Webpage Reveal + 24 2x HD Image-to-Animation (MG & Wireframe Glass) + 10 WeChat OA Auto-Reply Templates (6 MG + 4 Classic) with 8-worker 4K/1080P MP4 & Alpha MOV export.",
   "type": "module",
   "scripts": {
     "start": "node server.mjs --open",

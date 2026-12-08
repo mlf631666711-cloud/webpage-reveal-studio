@@ -15,12 +15,19 @@
      - avatarBox            : 图 2 右侧个人头像遮罩坐标 { x, y, w, h }
      - sentBox / replyBox / inputPos / sendBtnBox : 图 2 气泡与输入区坐标
 
-   5 式不同风格模板（均为 8.0s · 60fps 纯函数 tick(root, t, ctx)）：
-     01 · 玻璃线框 · 经典私信全流程   (oa-wireframe-dm)
-     02 · 清爽 MG  · 三步引导卡片     (oa-mg-guide)
-     03 · 双屏同框 · 联动同步演示     (oa-dual-split)
-     04 · 电影微距 · 景深呼吸运镜     (oa-cinema-dolly)
-     05 · 悬浮气泡 · 关键词高光直出   (oa-pill-spotlight)
+   10 式不同风格模板（均为 8.0s · 60fps 纯函数 tick(root, t, ctx)）：
+     经典 / 电影 (oa-tpl)：
+       01 · 玻璃线框 · 经典私信全流程   (oa-wireframe-dm)
+       03 · 双屏同框 · 联动同步演示     (oa-dual-split)
+       04 · 电影微距 · 景深呼吸运镜     (oa-cinema-dolly)
+       05 · 悬浮气泡 · 关键词高光直出   (oa-pill-spotlight)
+     MG 展示模板 (oa-mg)：
+       02 · 清爽 MG  · 三步引导卡片     (oa-mg-guide)
+       06 · MG 圆形虹膜 · 波普几何切镜  (oa-mg-circle-wipe)
+       07 · MG 杂志拼贴 · 左文右图教学  (oa-mg-editorial-split)
+       08 · MG 动态条幅 · 弹幕波普转场  (oa-mg-kinetic-tape)
+       09 · MG 扁平手机 · 弹性气泡导览  (oa-mg-phone-frame)
+       10 · MG 阶梯波浪 · 四色色块节奏  (oa-mg-grid-pop)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -451,7 +458,7 @@
   var oa02 = {
     id: 'oa-mg-guide',
     index: '02',
-    group: 'oa-tpl',
+    group: 'oa-mg',
     name: '清爽 MG · 三步引导卡片',
     en: 'MG 3-Step Kinetic Guide',
     tag: 'MG 三步引导',
@@ -1062,7 +1069,851 @@
     },
   };
 
-  var OA_EFFECTS = [oa01, oa02, oa03, oa04, oa05];
+  /* 清晰 2D MG 摄影机变换辅助（静止态回退 none，保持像素级锐利） */
+  function setMgCam(el, tx, ty, sc) {
+    if (Math.abs(tx) < 0.1 && Math.abs(ty) < 0.1 && Math.abs(sc - 1) < 0.0005) {
+      el.style.transform = 'none';
+    } else {
+      el.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+    }
+  }
+
+  /* =========================================================================
+     06 · MG 圆形虹膜 · 波普几何切镜（8.0s · MG 展示模板）
+     ========================================================================= */
+  var oa06 = {
+    id: 'oa-mg-circle-wipe',
+    index: '06',
+    group: 'oa-mg',
+    name: 'MG 圆形虹膜 · 波普几何切镜',
+    en: 'Pop Circle Iris MG Wipe',
+    tag: 'MG 圆形虹膜',
+    dur: 8.0,
+    rest: 4.82,
+    summary: '明快波普几何 MG 风格：中心圆环虹膜炸开弹出图 1，动态波普箭头指引点击「私信」，点击瞬间双层青蓝圆环虹膜径向切镜进入图 2 键入关键词，尾段回正并弹出圆标角框。',
+    refs: ['圆形虹膜开合', '波普指向箭头', '双环径向切镜', 'MG 角框定格'],
+    beats: [
+      { t: 0.0, label: '圆形虹膜炸开弹出主页' },
+      { t: 2.3, label: '波普箭头指引点击私信' },
+      { t: 4.7, label: '双环虹膜径向切入图2' },
+      { t: 6.4, label: '拉出全图与波普角框' },
+    ],
+    html: function (oa, pal) {
+      var cfg = normCfg(oa);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, 344, 462);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 446, 464);
+      var l1 = Math.round((W - f1.w) / 2), t1 = Math.round((H - f1.h) / 2) + 8;
+      var l2 = Math.round((W - f2.w) / 2), t2 = Math.round((H - f2.h) / 2) + 8;
+      var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
+      var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
+
+      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.52"></div>'
+        /* 背景波普同心虚线圆环 */
+        + '<svg viewBox="0 0 960 600" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">'
+        + '  <circle class="oa06-ring1" cx="480" cy="300" r="210" fill="none" stroke="rgba(40,210,160,.16)" stroke-width="2" stroke-dasharray="10 10"/>'
+        + '  <circle class="oa06-ring2" cx="480" cy="300" r="278" fill="none" stroke="rgba(56,189,248,.13)" stroke-width="1.5" stroke-dasharray="4 14"/>'
+        + '  <circle cx="118" cy="112" r="24" fill="rgba(40,210,160,.14)"/>'
+        + '  <circle cx="852" cy="482" r="34" fill="rgba(251,191,36,.12)"/>'
+        + '</svg></div>'
+        + '<div class="oa-scene">'
+        /* 顶部左角 MG 步骤胶囊 */
+        + '  <div class="oa06-step oa-mono" style="position:absolute;left:34px;top:24px;padding:7px 14px;border-radius:999px;background:#10b981;color:#042019;font-size:12px;font-weight:800;letter-spacing:.06em;z-index:34;box-shadow:0 8px 22px rgba(16,185,129,.38)">STEP 01 · ' + esc(cfg.accountName) + '</div>'
+        /* 图 1 虹膜剪裁容器 */
+        + '  <div class="oa-cam oa06-cam1">'
+        + '    <div class="oa-card oa06-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 56px rgba(0,0,0,.55),0 0 0 2px rgba(45,212,191,.32)">'
+        + '        <img src="' + cfg.img1 + '" alt="">'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
+        + '        ' + cursorSvg('oa06-cur')
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        /* 波普箭头指引气泡（推近私信时弹出） */
+        + '  <div class="oa06-callout" style="position:absolute;left:565px;top:242px;padding:8px 15px;border-radius:999px;background:#fbbf24;color:#1c1404;font-size:13px;font-weight:800;box-shadow:0 10px 26px rgba(251,191,36,.42);z-index:34;opacity:0;pointer-events:none;white-space:nowrap">👈 点击「私信」</div>'
+        /* 图 2 虹膜展开容器 */
+        + '  <div class="oa-cam oa06-cam2" style="display:none">'
+        + '    <div class="oa-card oa06-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 56px rgba(0,0,0,.55),0 0 0 2px rgba(45,212,191,.36)">'
+        + '        <img src="' + cfg.img2 + '" alt="">'
+        + chatOverlaysHtml(cfg, f2.w)
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        /* 双环径向虹膜转场圆盘 */
+        + '  <div class="oa06-iris-o" style="position:absolute;left:50%;top:50%;width:1280px;height:1280px;margin:-640px 0 0 -640px;border-radius:50%;background:radial-gradient(circle,#38bdf8 0%,#10b981 55%,#047857 100%);z-index:40;pointer-events:none;transform:scale(0);opacity:0"></div>'
+        + '  <div class="oa06-iris-i" style="position:absolute;left:50%;top:50%;width:1280px;height:1280px;margin:-640px 0 0 -640px;border-radius:50%;border:26px solid #fbbf24;z-index:41;pointer-events:none;transform:scale(0);opacity:0"></div>'
+        /* 尾段 MG 四角括号 + 关键词贴纸 */
+        + '  <div class="oa06-brk" style="position:absolute;left:' + (l2 - 14) + 'px;top:' + (t2 - 14) + 'px;width:' + (f2.w + 28) + 'px;height:' + (f2.h + 28) + 'px;pointer-events:none;z-index:32;opacity:0">'
+        + '    <i style="position:absolute;left:0;top:0;width:24px;height:24px;border-left:4px solid #34d399;border-top:4px solid #34d399;border-radius:6px 0 0 0"></i>'
+        + '    <i style="position:absolute;right:0;top:0;width:24px;height:24px;border-right:4px solid #38bdf8;border-top:4px solid #38bdf8;border-radius:0 6px 0 0"></i>'
+        + '    <i style="position:absolute;left:0;bottom:0;width:24px;height:24px;border-left:4px solid #fbbf24;border-bottom:4px solid #fbbf24;border-radius:0 0 0 6px"></i>'
+        + '    <i style="position:absolute;right:0;bottom:0;width:24px;height:24px;border-right:4px solid #34d399;border-bottom:4px solid #34d399;border-radius:0 0 6px 0"></i>'
+        + '  </div>'
+        + '  <div class="oa06-done" style="position:absolute;right:34px;bottom:34px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 12px 30px rgba(16,185,129,.45);z-index:35;opacity:0;pointer-events:none">✓ 发「' + esc(cfg.keyword) + '」' + esc(cfg.replyNote) + '</div>'
+        + '</div>';
+    },
+    setup: function (r, ctx) {
+      var cfg = normCfg(ctx.oa);
+      r._cfg = cfg;
+      r._cam1 = r.querySelector('.oa06-cam1');
+      r._cam2 = r.querySelector('.oa06-cam2');
+      r._c1 = r.querySelector('.oa06-c1');
+      r._c2 = r.querySelector('.oa06-c2');
+      r._dmHot = r.querySelector('.oa-dm-hot');
+      r._rip1 = r.querySelector('.oa-rip1');
+      r._cur = r.querySelector('.oa06-cur');
+      r._step = r.querySelector('.oa06-step');
+      r._call = r.querySelector('.oa06-callout');
+      r._irisO = r.querySelector('.oa06-iris-o');
+      r._irisI = r.querySelector('.oa06-iris-i');
+      r._brk = r.querySelector('.oa06-brk');
+      r._done = r.querySelector('.oa06-done');
+      r._ring1 = r.querySelector('.oa06-ring1');
+      r._ring2 = r.querySelector('.oa06-ring2');
+      cacheChat(r);
+
+      r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
+      r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
+      r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
+      r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+    },
+    tick: function (r, t) {
+      r._ring1.setAttribute('transform', 'rotate(' + (t * 14).toFixed(1) + ' 480 300)');
+      r._ring2.setAttribute('transform', 'rotate(' + (-t * 9).toFixed(1) + ' 480 300)');
+
+      if (t < 4.75) {
+        r._step.textContent = t < 2.2 ? ('STEP 01 · 搜「' + r._cfg.accountName + '」') : 'STEP 02 · 点击「私信」';
+        r._step.style.background = t < 2.2 ? '#10b981' : '#fbbf24';
+      } else {
+        r._step.textContent = 'STEP 03 · 回复「' + r._cfg.keyword + '」';
+        r._step.style.background = '#38bdf8';
+      }
+      var stIn = seg(t, 0.08, 0.52, E.outBack);
+      r._step.style.transform = 'scale(' + clamp(stIn, 0.01, 1.06).toFixed(3) + ')';
+
+      // 双环圆形虹膜转场（4.52s – 5.18s）
+      var irIn = seg(t, 4.50, 4.82, E.inOutQuart);
+      var irOut = seg(t, 4.84, 5.20, E.outQuart);
+      if (t >= 4.48 && t <= 5.24) {
+        r._irisO.style.opacity = (1 - irOut).toFixed(3);
+        r._irisO.style.transform = 'scale(' + lerp(0.01, 1.15, irIn).toFixed(4) + ')';
+        r._irisI.style.opacity = (Math.sin(inv(t, 4.52, 5.18) * Math.PI) * 0.95).toFixed(3);
+        r._irisI.style.transform = 'scale(' + lerp(0.02, 1.22, inv(t, 4.52, 5.18)).toFixed(4) + ')';
+      } else {
+        r._irisO.style.opacity = '0';
+        r._irisI.style.opacity = '0';
+      }
+
+      var show1 = t < 4.84;
+      r._cam1.style.display = show1 ? 'block' : 'none';
+      if (show1) {
+        var openR = seg(t, 0.0, 0.92, E.outQuint) * 92;
+        r._cam1.style.clipPath = openR < 88 ? ('circle(' + openR.toFixed(1) + '% at 50% 50%)') : 'none';
+        var pop1 = seg(t, 0.06, 0.86, E.outBack);
+        r._c1.style.transform = 'scale(' + lerp(0.76, 1.0, clamp(pop1, 0, 1.06)).toFixed(4) + ')';
+
+        var dolly = seg(t, 2.25, 3.45, E.inOutQuart);
+        var z1 = lerp(1.0, 2.65, dolly);
+        setMgCam(r._cam1, (W * 0.5 - r._dmX) * (z1 - 1) * dolly, (H * 0.5 - r._dmY) * (z1 - 1) * dolly, z1);
+
+        var dip = Math.sin(inv(t, 4.10, 4.42) * Math.PI);
+        r._dmHot.style.opacity = seg(t, 2.9, 3.4, E.outCubic).toFixed(3);
+        r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
+        var cm = seg(t, 3.4, 4.05, E.outQuart);
+        r._cur.style.opacity = seg(t, 3.3, 3.6, E.outCubic).toFixed(3);
+        r._cur.style.transform = 'translate3d(' + lerp(76, 0, cm).toFixed(1) + 'px,' + lerp(58, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
+        var rp = inv(t, 4.18, 4.78);
+        r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
+        r._rip1.style.transform = 'scale(' + lerp(0.08, 1.15, E.outQuart(rp)).toFixed(3) + ')';
+
+        var cPop = seg(t, 3.15, 3.62, E.outBack);
+        var cOut = seg(t, 4.35, 4.65, E.inCubic);
+        r._call.style.opacity = (seg(t, 3.1, 3.35, E.outCubic) * (1 - cOut)).toFixed(3);
+        r._call.style.transform = 'translateX(' + (Math.sin(t * 9) * 5).toFixed(1) + 'px) scale(' + clamp(cPop, 0.01, 1.06).toFixed(3) + ')';
+      } else {
+        r._call.style.opacity = '0';
+      }
+
+      var show2 = t >= 4.82;
+      r._cam2.style.display = show2 ? 'block' : 'none';
+      if (show2) {
+        var pull = seg(t, 6.28, 7.38, E.inOutQuart);
+        var z2 = lerp(2.14, 1.0, pull);
+        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull), z2);
+        tickChatSequence(r, r._cfg, t, 5.10, 6.02, 6.22);
+
+        var brkP = seg(t, 6.95, 7.55, E.outBack);
+        r._brk.style.opacity = seg(t, 6.95, 7.25, E.outCubic).toFixed(3);
+        r._brk.style.transform = 'scale(' + lerp(1.09, 1.0, clamp(brkP, 0, 1.05)).toFixed(4) + ')';
+        var dnP = seg(t, 6.85, 7.45, E.outBack);
+        r._done.style.opacity = seg(t, 6.85, 7.15, E.outCubic).toFixed(3);
+        r._done.style.transform = 'translateY(' + lerp(28, 0, clamp(dnP, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.84, 1.0, clamp(dnP, 0, 1.06)).toFixed(3) + ')';
+      } else {
+        r._brk.style.opacity = '0';
+        r._done.style.opacity = '0';
+      }
+    },
+  };
+
+  /* =========================================================================
+     07 · MG 杂志拼贴 · 左文右图教学卡（8.0s · MG 展示模板）
+     ========================================================================= */
+  var oa07 = {
+    id: 'oa-mg-editorial-split',
+    index: '07',
+    group: 'oa-mg',
+    name: 'MG 杂志拼贴 · 左文右图教学卡',
+    en: 'MG Editorial Split Guide',
+    tag: 'MG 左文右图',
+    dur: 8.0,
+    rest: 6.95,
+    summary: '知识科普/B 站高留存 MG 排版：左侧大字标题 + 三步实时打钩清单（搜索公众号 → 点击私信 → 发送关键词），右侧高清窗口同步演练点击与打字，信息传递零障碍！',
+    refs: ['左文右图 MG 排版', '三步实时打钩清单', '视窗滑切转场', '关键词大字强调'],
+    beats: [
+      { t: 0.0, label: '左侧大字与清单弹入' },
+      { t: 2.2, label: '右侧聚焦点击「私信」' },
+      { t: 4.8, label: '右侧滑切图2并高亮词' },
+      { t: 6.4, label: '三步全部打钩全景定格' },
+    ],
+    html: function (oa, pal) {
+      var cfg = normCfg(oa);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, 340, 488);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 434, 488);
+      var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
+      var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
+
+      // 右侧视窗尺寸 468 × 512，居右放置 (left: 454, top: 44)
+      var vw = 468, vh = 512;
+      var l1 = Math.round((vw - f1.w) / 2), t1 = Math.round((vh - f1.h) / 2);
+      var l2 = Math.round((vw - f2.w) / 2), t2 = Math.round((vh - f2.h) / 2);
+
+      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.48"></div>'
+        + '<div style="position:absolute;left:-80px;top:-60px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.18),transparent 70%)"></div></div>'
+        + '<div class="oa-scene">'
+        /* 左侧 MG 教学排版列 (left: 38, width: 386) */
+        + '  <div class="oa07-left" style="position:absolute;left:38px;top:52px;width:386px;z-index:20">'
+        + '    <div class="oa07-kicker oa-mono" style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.4);color:#5eead4;font-size:11px;font-weight:700;letter-spacing:.1em;opacity:0">HOW TO GET · 3 STEPS</div>'
+        + '    <div class="oa07-title" style="margin-top:14px;font-size:32px;font-weight:850;line-height:1.22;color:#f8fafc;letter-spacing:-.5px;opacity:0">三步领取资料<br><span style="color:#34d399">' + esc(cfg.accountName) + '</span></div>'
+        + '    <div style="margin-top:26px;display:flex;flex-direction:column;gap:12px">'
+        + '      <div class="oa07-row" data-si="0" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);opacity:0">'
+        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.10);color:#94a3b8;flex:none">1</span>'
+        + '        <div><div style="font-size:14px;font-weight:700;color:#f1f5f9">搜索关注公众号</div><div style="font-size:11.5px;color:#94a3b8;margin-top:1px">' + esc(cfg.accountName) + '</div></div>'
+        + '      </div>'
+        + '      <div class="oa07-row" data-si="1" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);opacity:0">'
+        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.10);color:#94a3b8;flex:none">2</span>'
+        + '        <div><div style="font-size:14px;font-weight:700;color:#f1f5f9">点击主页「私信」按键</div><div style="font-size:11.5px;color:#94a3b8;margin-top:1px">进入公众号对话窗口</div></div>'
+        + '      </div>'
+        + '      <div class="oa07-row" data-si="2" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);opacity:0">'
+        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.10);color:#94a3b8;flex:none">3</span>'
+        + '        <div><div style="font-size:14px;font-weight:700;color:#f1f5f9">回复关键词：' + esc(cfg.keyword) + '</div><div style="font-size:11.5px;color:#94a3b8;margin-top:1px">' + esc(cfg.replyNote) + '</div></div>'
+        + '      </div>'
+        + '    </div>'
+        + '    <div class="oa07-kwbox" style="margin-top:18px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 30px rgba(16,185,129,.35);opacity:0">'
+        + '      <div><div style="font-size:10.5px;opacity:.85;letter-spacing:.08em">回复口令</div><div style="font-size:18px;font-weight:850;letter-spacing:.3px">' + esc(cfg.keyword) + '</div></div>'
+        + '      <span style="padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11.5px;font-weight:700">✓ 秒回</span>'
+        + '    </div>'
+        + '  </div>'
+        /* 右侧高清 MG 视窗容器 */
+        + '  <div class="oa07-vp" style="position:absolute;left:454px;top:44px;width:' + vw + 'px;height:' + vh + 'px;border-radius:22px;overflow:hidden;background:rgba(12,24,28,.72);border:1.5px solid rgba(94,234,212,.28);box-shadow:0 26px 68px rgba(0,0,0,.55)">'
+        + '    <div class="oa-cam oa07-cam1" style="width:' + vw + 'px;height:' + vh + 'px">'
+        + '      <div class="oa-card oa07-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
+        + '        <div class="oa-face">'
+        + '          <img src="' + cfg.img1 + '" alt="">'
+        + '          <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '          <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
+        + '          ' + cursorSvg('oa07-cur')
+        + '        </div>'
+        + '      </div>'
+        + '    </div>'
+        + '    <div class="oa-cam oa07-cam2" style="width:' + vw + 'px;height:' + vh + 'px;display:none">'
+        + '      <div class="oa-card oa07-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
+        + '        <div class="oa-face">'
+        + '          <img src="' + cfg.img2 + '" alt="">'
+        + chatOverlaysHtml(cfg, f2.w)
+        + '        </div>'
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
+    },
+    setup: function (r, ctx) {
+      var cfg = normCfg(ctx.oa);
+      r._cfg = cfg;
+      r._vw = 468; r._vh = 512;
+      r._kicker = r.querySelector('.oa07-kicker');
+      r._title = r.querySelector('.oa07-title');
+      r._rows = r.querySelectorAll('.oa07-row');
+      r._chks = r.querySelectorAll('.oa07-chk');
+      r._kwbox = r.querySelector('.oa07-kwbox');
+      r._vp = r.querySelector('.oa07-vp');
+      r._cam1 = r.querySelector('.oa07-cam1');
+      r._cam2 = r.querySelector('.oa07-cam2');
+      r._c1 = r.querySelector('.oa07-c1');
+      r._c2 = r.querySelector('.oa07-c2');
+      r._dmHot = r.querySelector('.oa-dm-hot');
+      r._rip1 = r.querySelector('.oa-rip1');
+      r._cur = r.querySelector('.oa07-cur');
+      cacheChat(r);
+
+      r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
+      r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
+      r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
+      r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+    },
+    tick: function (r, t) {
+      // 左侧大字 + 3 步清单交错弹入
+      var kIn = seg(t, 0.0, 0.48, E.outQuart);
+      r._kicker.style.opacity = kIn.toFixed(3);
+      r._kicker.style.transform = 'translateY(' + lerp(16, 0, kIn).toFixed(1) + 'px)';
+      var tIn = seg(t, 0.12, 0.65, E.outQuint);
+      r._title.style.opacity = tIn.toFixed(3);
+      r._title.style.transform = 'translateY(' + lerp(24, 0, tIn).toFixed(1) + 'px)';
+
+      var vpIn = seg(t, 0.15, 0.85, E.outBack);
+      r._vp.style.opacity = seg(t, 0.12, 0.45, E.outCubic).toFixed(3);
+      r._vp.style.transform = 'translateY(' + lerp(40, 0, clamp(vpIn, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.92, 1.0, clamp(vpIn, 0, 1.04)).toFixed(4) + ')';
+
+      // 三步状态机（实时打钩）
+      var activeStep = t < 2.15 ? 0 : (t < 4.75 ? 1 : (t < 6.5 ? 2 : 3));
+      for (var i = 0; i < r._rows.length; i++) {
+        var rp = seg(t, 0.30 + i * 0.16, 0.78 + i * 0.16, E.outBack);
+        r._rows[i].style.opacity = seg(t, 0.28 + i * 0.16, 0.55 + i * 0.16, E.outCubic).toFixed(3);
+        var done = i < activeStep;
+        var cur = i === activeStep;
+        r._rows[i].style.transform = 'translateX(' + (lerp(-28, 0, clamp(rp, 0, 1.05)) + (cur ? 6 : 0)).toFixed(1) + 'px)';
+        r._rows[i].style.borderColor = cur ? '#34d399' : (done ? 'rgba(52,211,153,.45)' : 'rgba(255,255,255,.10)');
+        r._rows[i].style.background = cur ? 'rgba(16,185,129,.18)' : (done ? 'rgba(16,185,129,.08)' : 'rgba(255,255,255,.04)');
+        r._chks[i].textContent = done ? '✓' : String(i + 1);
+        r._chks[i].style.background = (done || cur) ? '#10b981' : 'rgba(255,255,255,.10)';
+        r._chks[i].style.color = (done || cur) ? '#042019' : '#94a3b8';
+      }
+
+      // 关键词高光底卡（4.8s 随图 2 弹入）
+      var kwIn = seg(t, 4.78, 5.38, E.outBack);
+      r._kwbox.style.opacity = seg(t, 4.75, 5.05, E.outCubic).toFixed(3);
+      r._kwbox.style.transform = 'translateY(' + lerp(24, 0, clamp(kwIn, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.88, 1.0, clamp(kwIn, 0, 1.06)).toFixed(3) + ')';
+
+      // 右侧视窗：图 1 推近点击 → 上滑切入图 2 打字 → 回正全景
+      var swap = seg(t, 4.58, 5.04, E.inOutQuart);
+      r._cam1.style.display = t <= 5.06 ? 'block' : 'none';
+      if (t <= 5.06) {
+        var dolly = seg(t, 2.15, 3.35, E.inOutQuart);
+        var z1 = lerp(1.0, 2.25, dolly);
+        var tx1 = (r._vw * 0.5 - r._dmX) * (z1 - 1) * dolly;
+        var ty1 = (r._vh * 0.5 - r._dmY) * (z1 - 1) * dolly - swap * r._vh;
+        setMgCam(r._cam1, tx1, ty1, z1);
+
+        var dip = Math.sin(inv(t, 4.02, 4.35) * Math.PI);
+        r._dmHot.style.opacity = (seg(t, 2.75, 3.25, E.outCubic) * (1 - swap)).toFixed(3);
+        r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
+        var cm = seg(t, 3.30, 3.96, E.outQuart);
+        r._cur.style.opacity = (seg(t, 3.20, 3.50, E.outCubic) * (1 - swap)).toFixed(3);
+        r._cur.style.transform = 'translate3d(' + lerp(68, 0, cm).toFixed(1) + 'px,' + lerp(52, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.22).toFixed(3) + ')';
+        var rp1 = inv(t, 4.10, 4.66);
+        r._rip1.style.opacity = (Math.sin(rp1 * Math.PI) * 0.95).toFixed(3);
+        r._rip1.style.transform = 'scale(' + lerp(0.08, 1.05, E.outQuart(rp1)).toFixed(3) + ')';
+      }
+
+      r._cam2.style.display = t >= 4.56 ? 'block' : 'none';
+      if (t >= 4.56) {
+        var pull = seg(t, 6.26, 7.35, E.inOutQuart);
+        var z2 = lerp(1.92, 1.0, pull);
+        var tx2 = (r._vw * 0.5 - r._inX) * (z2 - 1) * (1 - pull);
+        var ty2 = (r._vh * 0.5 - r._inY) * (z2 - 1) * (1 - pull) + (1 - swap) * r._vh;
+        setMgCam(r._cam2, tx2, ty2, z2);
+        tickChatSequence(r, r._cfg, t, 5.10, 6.00, 6.20);
+      }
+    },
+  };
+
+  /* =========================================================================
+     08 · MG 动态条幅 · 弹幕波普转场（8.0s · MG 展示模板）
+     ========================================================================= */
+  var oa08 = {
+    id: 'oa-mg-kinetic-tape',
+    index: '08',
+    group: 'oa-mg',
+    name: 'MG 动态条幅 · 弹幕波普转场',
+    en: 'Kinetic Marquee & Tape Wipe',
+    tag: 'MG 动态条幅',
+    dur: 8.0,
+    rest: 4.86,
+    summary: '潮流短视频爆款 MG：背景斜向滚动关键词动态条幅，卡片配扁平撞色实心投影弹性落位，点击「私信」后三道撞色斜条幅高速横切转场进入图 2 键入关键词！',
+    refs: ['斜向动态文字条幅', '新粗野撞色投影', '三色斜条幅切镜', '潮流贴纸定格'],
+    beats: [
+      { t: 0.0, label: '条幅滚动与图1弹跳落位' },
+      { t: 2.3, label: '锁焦私信与波普准星' },
+      { t: 4.6, label: '三色斜条幅高速横切' },
+      { t: 6.4, label: '全画面拉出与关键词贴纸' },
+    ],
+    html: function (oa, pal) {
+      var cfg = normCfg(oa);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, 344, 466);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 444, 466);
+      var l1 = Math.round((W - f1.w) / 2), t1 = Math.round((H - f1.h) / 2);
+      var l2 = Math.round((W - f2.w) / 2), t2 = Math.round((H - f2.h) / 2);
+      var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
+      var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
+      var lineTxt = (esc(cfg.accountName) + '  ✦  私信回复  ✦  ' + esc(cfg.keyword) + '  ✦  ').repeat(5);
+
+      return '<div class="oa-bg" style="background:radial-gradient(ellipse 90% 80% at 50% 45%,#0f272c 0%,#071115 74%,#04090c 100%)">'
+        /* 两条背景斜向动态文字条幅 */
+        + '<div style="position:absolute;left:-140px;top:96px;width:1360px;transform:rotate(-8deg);padding:9px 0;background:rgba(16,185,129,.12);border-top:1px solid rgba(52,211,153,.22);border-bottom:1px solid rgba(52,211,153,.22);overflow:hidden">'
+        + '  <div class="oa08-mq1 oa-mono" style="white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.12em;color:rgba(94,234,212,.38)">' + lineTxt + '</div>'
+        + '</div>'
+        + '<div style="position:absolute;left:-140px;bottom:86px;width:1360px;transform:rotate(-8deg);padding:9px 0;background:rgba(251,191,36,.10);border-top:1px solid rgba(251,191,36,.22);border-bottom:1px solid rgba(251,191,36,.22);overflow:hidden">'
+        + '  <div class="oa08-mq2 oa-mono" style="white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.12em;color:rgba(251,191,36,.36)">' + lineTxt + '</div>'
+        + '</div></div>'
+        + '<div class="oa-scene">'
+        /* 图 1（带撞色硬阴影底板） */
+        + '  <div class="oa-cam oa08-cam1">'
+        + '    <div class="oa08-sh1" style="position:absolute;left:' + (l1 + 12) + 'px;top:' + (t1 + 12) + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px;border-radius:14px;background:#10b981"></div>'
+        + '    <div class="oa-card oa08-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
+        + '      <div class="oa-face" style="border:2px solid #f8fafc;box-shadow:none">'
+        + '        <img src="' + cfg.img1 + '" alt="">'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
+        + '        ' + cursorSvg('oa08-cur')
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        /* 图 2（带撞色硬阴影底板） */
+        + '  <div class="oa-cam oa08-cam2" style="display:none">'
+        + '    <div class="oa08-sh2" style="position:absolute;left:' + (l2 + 12) + 'px;top:' + (t2 + 12) + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px;border-radius:14px;background:#fbbf24"></div>'
+        + '    <div class="oa-card oa08-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
+        + '      <div class="oa-face" style="border:2px solid #f8fafc;box-shadow:none">'
+        + '        <img src="' + cfg.img2 + '" alt="">'
+        + chatOverlaysHtml(cfg, f2.w)
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        /* 三道高速撞色斜条幅转场 */
+        + '  <div class="oa08-tp0" style="position:absolute;left:-280px;top:-140px;width:1520px;height:310px;background:#10b981;transform:rotate(-12deg) translateX(-1600px);z-index:42;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#052e23;letter-spacing:.12em">' + esc(cfg.keyword) + '</div>'
+        + '  <div class="oa08-tp1" style="position:absolute;left:-280px;top:155px;width:1520px;height:310px;background:#38bdf8;transform:rotate(-12deg) translateX(1600px);z-index:43;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#082f49;letter-spacing:.12em">MESSAGE NOW ✦</div>'
+        + '  <div class="oa08-tp2" style="position:absolute;left:-280px;top:445px;width:1520px;height:310px;background:#fbbf24;transform:rotate(-12deg) translateX(-1600px);z-index:44;pointer-events:none"></div>'
+        /* 潮流贴纸角标 */
+        + '  <div class="oa08-stk" style="position:absolute;left:56px;top:48px;padding:10px 18px;border-radius:12px;background:#fbbf24;color:#111827;border:2.5px solid #fff;box-shadow:6px 6px 0 #10b981;font-size:15px;font-weight:900;transform:rotate(-5deg);z-index:35;opacity:0;pointer-events:none">⚡ 回复：' + esc(cfg.keyword) + '</div>'
+        + '</div>';
+    },
+    setup: function (r, ctx) {
+      var cfg = normCfg(ctx.oa);
+      r._cfg = cfg;
+      r._mq1 = r.querySelector('.oa08-mq1');
+      r._mq2 = r.querySelector('.oa08-mq2');
+      r._cam1 = r.querySelector('.oa08-cam1');
+      r._cam2 = r.querySelector('.oa08-cam2');
+      r._c1 = r.querySelector('.oa08-c1');
+      r._sh1 = r.querySelector('.oa08-sh1');
+      r._c2 = r.querySelector('.oa08-c2');
+      r._dmHot = r.querySelector('.oa-dm-hot');
+      r._rip1 = r.querySelector('.oa-rip1');
+      r._cur = r.querySelector('.oa08-cur');
+      r._tps = [r.querySelector('.oa08-tp0'), r.querySelector('.oa08-tp1'), r.querySelector('.oa08-tp2')];
+      r._stk = r.querySelector('.oa08-stk');
+      cacheChat(r);
+
+      r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
+      r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
+      r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
+      r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+    },
+    tick: function (r, t) {
+      r._mq1.style.transform = 'translateX(' + (-(t * 58) % 360).toFixed(1) + 'px)';
+      r._mq2.style.transform = 'translateX(' + (((t * 48) % 360) - 360).toFixed(1) + 'px)';
+
+      // 三道斜条幅高速横切（4.52s – 5.20s）
+      for (var k = 0; k < 3; k++) {
+        var dir = k === 1 ? -1 : 1;
+        var st = 4.50 + k * 0.05;
+        var p = inv(t, st, st + 0.58);
+        var xOff = p <= 0 ? -1600 * dir : (p >= 1 ? 1600 * dir : lerp(-1600 * dir, 1600 * dir, E.inOutCubic(p)));
+        r._tps[k].style.transform = 'rotate(-12deg) translateX(' + xOff.toFixed(1) + 'px)';
+      }
+
+      var show1 = t < 4.86;
+      r._cam1.style.display = show1 ? 'block' : 'none';
+      if (show1) {
+        var pop = seg(t, 0.0, 0.78, E.outBack);
+        var sq = Math.sin(inv(t, 0.0, 0.65) * Math.PI) * 0.08;
+        var tr = 'translateY(' + lerp(80, 0, clamp(pop, 0, 1.06)).toFixed(1) + 'px) scaleX(' + (lerp(0.84, 1.0, clamp(pop, 0, 1.05)) + sq).toFixed(4) + ') scaleY(' + (lerp(0.84, 1.0, clamp(pop, 0, 1.05)) - sq).toFixed(4) + ')';
+        r._c1.style.transform = tr;
+        r._sh1.style.transform = tr;
+
+        var dolly = seg(t, 2.25, 3.45, E.inOutQuart);
+        var z1 = lerp(1.0, 2.62, dolly);
+        setMgCam(r._cam1, (W * 0.5 - r._dmX) * (z1 - 1) * dolly, (H * 0.5 - r._dmY) * (z1 - 1) * dolly, z1);
+
+        var dip = Math.sin(inv(t, 4.05, 4.38) * Math.PI);
+        r._dmHot.style.opacity = seg(t, 2.85, 3.35, E.outCubic).toFixed(3);
+        r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
+        var cm = seg(t, 3.35, 3.98, E.outQuart);
+        r._cur.style.opacity = seg(t, 3.25, 3.55, E.outCubic).toFixed(3);
+        r._cur.style.transform = 'translate3d(' + lerp(76, 0, cm).toFixed(1) + 'px,' + lerp(58, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
+        var rp = inv(t, 4.14, 4.72);
+        r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
+        r._rip1.style.transform = 'scale(' + lerp(0.08, 1.12, E.outQuart(rp)).toFixed(3) + ')';
+      }
+
+      var show2 = t >= 4.84;
+      r._cam2.style.display = show2 ? 'block' : 'none';
+      if (show2) {
+        var pull = seg(t, 6.28, 7.36, E.inOutQuart);
+        var z2 = lerp(2.14, 1.0, pull);
+        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull), z2);
+        tickChatSequence(r, r._cfg, t, 5.12, 6.02, 6.22);
+
+        var stkP = seg(t, 6.75, 7.35, E.outBack);
+        r._stk.style.opacity = seg(t, 6.72, 7.02, E.outCubic).toFixed(3);
+        r._stk.style.transform = 'rotate(' + lerp(-16, -5, clamp(stkP, 0, 1.06)).toFixed(1) + 'deg) scale(' + lerp(0.45, 1.0, clamp(stkP, 0, 1.08)).toFixed(3) + ')';
+      } else {
+        r._stk.style.opacity = '0';
+      }
+    },
+  };
+
+  /* =========================================================================
+     09 · MG 扁平手机 · 弹性气泡导览（8.0s · MG 展示模板）
+     ========================================================================= */
+  var oa09 = {
+    id: 'oa-mg-phone-frame',
+    index: '09',
+    group: 'oa-mg',
+    name: 'MG 扁平手机 · 弹性气泡导览',
+    en: 'Flat MG Phone & Bubble Guide',
+    tag: 'MG 扁平手机',
+    dur: 8.0,
+    rest: 6.95,
+    summary: '极简矢量扁平手机 MG 演示：顶部灵动岛实时切换状态，点击「私信」后机内画面以微信原生推屏动效左滑切入图 2，左右两侧同步弹入高对比导览对话气泡！',
+    refs: ['矢量扁平手机框', '灵动岛状态胶囊', '原生 App 推屏转场', '左右导览气泡'],
+    beats: [
+      { t: 0.0, label: '扁平手机弹性升起' },
+      { t: 2.2, label: '左侧气泡指引点私信' },
+      { t: 4.6, label: '机内左右原生推屏切图2' },
+      { t: 6.4, label: '双侧气泡汇总与回复完成' },
+    ],
+    html: function (oa, pal) {
+      var cfg = normCfg(oa);
+      // 扁平手机内屏尺寸：328 × 486（居中展示，完美容纳竖屏主页与回复页）
+      var sw = 328, sh = 486;
+      var px = Math.round((W - (sw + 20)) / 2), py = Math.round((H - (sh + 24)) / 2) + 4;
+      var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
+      var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, sw, sh);
+      var f2Top = Math.round((sh - f2.h) / 2);
+
+      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.45"></div>'
+        + '<div style="position:absolute;left:280px;right:280px;bottom:22px;height:28px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 74%);filter:blur(8px)"></div></div>'
+        + '<div class="oa-scene">'
+        /* 左侧 MG 引导气泡 */
+        + '  <div class="oa09-bl" style="position:absolute;left:42px;top:174px;width:222px;padding:13px 16px;border-radius:18px 18px 4px 18px;background:#10b981;color:#042019;box-shadow:0 16px 36px rgba(16,185,129,.35);z-index:26;opacity:0">'
+        + '    <div style="font-size:10.5px;font-weight:800;opacity:.78;letter-spacing:.08em">STEP 01 · 进入私信</div>'
+        + '    <div style="font-size:15px;font-weight:850;margin-top:3px">点击「私信」按键 👉</div>'
+        + '  </div>'
+        /* 右侧 MG 引导气泡 */
+        + '  <div class="oa09-br" style="position:absolute;right:42px;top:314px;width:226px;padding:13px 16px;border-radius:18px 18px 18px 4px;background:#f8fafc;color:#0f172a;box-shadow:0 16px 38px rgba(0,0,0,.42);z-index:26;opacity:0">'
+        + '    <div style="font-size:10.5px;font-weight:800;color:#0b6a5b;letter-spacing:.08em">STEP 02 · 回复关键词</div>'
+        + '    <div style="font-size:15.5px;font-weight:850;margin-top:3px">发送「' + esc(cfg.keyword) + '」</div>'
+        + '    <div style="font-size:11.5px;color:#475569;margin-top:3px">✓ ' + esc(cfg.replyNote) + '</div>'
+        + '  </div>'
+        /* 矢量扁平手机机身 */
+        + '  <div class="oa-cam oa09-cam">'
+        + '    <div class="oa09-phone" style="position:absolute;left:' + px + 'px;top:' + py + 'px;width:' + (sw + 20) + 'px;height:' + (sh + 24) + 'px;border-radius:36px;padding:12px 10px;background:linear-gradient(160deg,#2a343b,#12181d);border:2.5px solid rgba(148,242,222,.34);box-shadow:0 28px 72px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.28)">'
+        /* 灵动岛状态胶囊 */
+        + '      <div class="oa09-island" style="position:absolute;left:50%;top:19px;transform:translateX(-50%);height:22px;padding:0 12px;border-radius:999px;background:#05080a;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#5eead4;z-index:30;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:#10b981;display:block"></i><span class="oa09-itxt">' + esc(cfg.accountName) + '</span></div>'
+        /* 手机内屏剪裁框 */
+        + '      <div class="oa09-scr" style="position:relative;width:' + sw + 'px;height:' + sh + 'px;border-radius:26px;overflow:hidden;background:#1e1e1f">'
+        + '        <div class="oa09-p1" style="position:absolute;inset:0">'
+        + '          <img src="' + cfg.img1 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
+        + '          <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '          <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
+        + '          ' + cursorSvg('oa09-cur')
+        + '        </div>'
+        + '        <div class="oa09-p2" style="position:absolute;left:0;top:0;width:' + sw + 'px;height:' + sh + 'px;background:' + cfg.chatBg + ';transform:translateX(' + sw + 'px)">'
+        + '          <div style="position:absolute;left:0;top:' + f2Top + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
+        + '            <img src="' + cfg.img2 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
+        + chatOverlaysHtml(cfg, f2.w)
+        + '          </div>'
+        + '        </div>'
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>';
+    },
+    setup: function (r, ctx) {
+      var cfg = normCfg(ctx.oa);
+      r._cfg = cfg;
+      r._sw = 328; r._sh = 486;
+      r._cam = r.querySelector('.oa09-cam');
+      r._phone = r.querySelector('.oa09-phone');
+      r._p1 = r.querySelector('.oa09-p1');
+      r._p2 = r.querySelector('.oa09-p2');
+      r._itxt = r.querySelector('.oa09-itxt');
+      r._bl = r.querySelector('.oa09-bl');
+      r._br = r.querySelector('.oa09-br');
+      r._dmHot = r.querySelector('.oa-dm-hot');
+      r._rip1 = r.querySelector('.oa-rip1');
+      r._cur = r.querySelector('.oa09-cur');
+      cacheChat(r);
+
+      var pl = parseFloat(r._phone.style.left) + 10;
+      var pt = parseFloat(r._phone.style.top) + 12;
+      var f2 = fitBox(cfg.img2W, cfg.img2H, r._sw, r._sh);
+      var f2Top = Math.round((r._sh - f2.h) / 2);
+
+      r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
+      r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
+      r._dmX = pl + r._sw * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
+      r._dmY = pt + r._sh * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
+      r._inX = pl + f2.w * 0.48;
+      r._inY = pt + f2Top + f2.h * 0.895;
+    },
+    tick: function (r, t) {
+      // 手机弹性升起
+      var rise = seg(t, 0.0, 0.92, E.outBack);
+      r._phone.style.transform = 'translateY(' + lerp(110, 0, clamp(rise, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.86, 1.0, clamp(rise, 0, 1.04)).toFixed(4) + ')';
+      r._phone.style.opacity = seg(t, 0.0, 0.35, E.outCubic).toFixed(3);
+
+      // 灵动岛文案随流程动态切换
+      if (t < 4.7) r._itxt.textContent = r._cfg.accountName;
+      else if (t < 6.45) r._itxt.textContent = '正在输入：' + r._cfg.keyword;
+      else r._itxt.textContent = '✓ 已自动回复';
+
+      // 机内原生 App 左右推屏切换（4.55s – 5.05s）
+      var pushP = seg(t, 4.55, 5.05, E.inOutQuart);
+      r._p1.style.transform = 'translateX(' + (-pushP * r._sw * 0.38).toFixed(1) + 'px)';
+      r._p1.style.opacity = (1 - pushP * 0.6).toFixed(3);
+      r._p2.style.transform = 'translateX(' + ((1 - pushP) * r._sw).toFixed(1) + 'px)';
+
+      // 摄影机三段平滑运镜：推近私信 → 移至底部输入框 → 拉远居中
+      var zDm = seg(t, 2.25, 3.40, E.inOutQuart);
+      var toIn = seg(t, 4.60, 5.20, E.inOutQuart);
+      var toWide = seg(t, 6.28, 7.36, E.inOutQuart);
+      var z = lerp(1.0, 2.15, zDm);
+      z = lerp(z, 2.12, toIn);
+      z = lerp(z, 1.0, toWide);
+      var fx = lerp(W * 0.5, r._dmX, zDm);
+      fx = lerp(fx, r._inX, toIn);
+      fx = lerp(fx, W * 0.5, toWide);
+      var fy = lerp(H * 0.5, r._dmY, zDm);
+      fy = lerp(fy, r._inY, toIn);
+      fy = lerp(fy, H * 0.5, toWide);
+      setMgCam(r._cam, (W * 0.5 - fx) * (z - 1) * (1 - toWide), (H * 0.5 - fy) * (z - 1) * (1 - toWide), z);
+
+      // 点击私信
+      var dip = Math.sin(inv(t, 4.00, 4.34) * Math.PI);
+      r._dmHot.style.opacity = (seg(t, 2.85, 3.35, E.outCubic) * (1 - pushP)).toFixed(3);
+      r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
+      var cm = seg(t, 3.30, 3.94, E.outQuart);
+      r._cur.style.opacity = (seg(t, 3.20, 3.50, E.outCubic) * (1 - pushP)).toFixed(3);
+      r._cur.style.transform = 'translate3d(' + lerp(64, 0, cm).toFixed(1) + 'px,' + lerp(48, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.22).toFixed(3) + ')';
+      var rp = inv(t, 4.08, 4.64);
+      r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
+      r._rip1.style.transform = 'scale(' + lerp(0.08, 1.0, E.outQuart(rp)).toFixed(3) + ')';
+
+      // 打字与回复
+      tickChatSequence(r, r._cfg, t, 5.10, 6.02, 6.22);
+
+      // 左右两侧 MG 导览气泡（在全景段弹出，推近时优雅让位避免遮挡）
+      var blIn = seg(t, 0.85, 1.45, E.outBack);
+      var blHide = seg(t, 2.30, 2.80, E.inCubic) * (1 - seg(t, 6.75, 7.25, E.outCubic));
+      r._bl.style.opacity = (seg(t, 0.80, 1.15, E.outCubic) * (1 - blHide)).toFixed(3);
+      r._bl.style.transform = 'translateX(' + lerp(-36, 0, clamp(blIn, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.84, 1.0, clamp(blIn, 0, 1.06)).toFixed(3) + ')';
+
+      var brIn = seg(t, 6.65, 7.30, E.outBack);
+      r._br.style.opacity = seg(t, 6.62, 6.95, E.outCubic).toFixed(3);
+      r._br.style.transform = 'translateX(' + lerp(36, 0, clamp(brIn, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.84, 1.0, clamp(brIn, 0, 1.06)).toFixed(3) + ')';
+    },
+  };
+
+  /* =========================================================================
+     10 · MG 阶梯波浪 · 四色色块节奏（8.0s · MG 展示模板）
+     ========================================================================= */
+  var oa10 = {
+    id: 'oa-mg-grid-pop',
+    index: '10',
+    group: 'oa-mg',
+    name: 'MG 阶梯波浪 · 四色色块节奏',
+    en: 'Staggered 4-Bar Wave MG',
+    tag: 'MG 阶梯波浪',
+    dur: 8.0,
+    rest: 4.86,
+    summary: '强节奏感扁平 MG：四柱撞色色块如音阶般阶梯波浪开合转场，底部配备三阶段实时填满进度条，点击「私信」触发波浪清屏进入图 2 打字，尾段礼花刻度绽放定格！',
+    refs: ['四柱阶梯波浪转场', '底部实时进度条', 'MG 旋转十字装饰', '礼花刻度定格'],
+    beats: [
+      { t: 0.0, label: '四色阶梯波浪揭幕主页' },
+      { t: 2.3, label: '聚焦私信按键弹性点击' },
+      { t: 4.6, label: '四柱色块波浪切入图2' },
+      { t: 6.4, label: '拉出全图与礼花刻度绽放' },
+    ],
+    html: function (oa, pal) {
+      var cfg = normCfg(oa);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, 336, 446);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 434, 446);
+      var l1 = Math.round((W - f1.w) / 2), t1 = 44;
+      var l2 = Math.round((W - f2.w) / 2), t2 = 44;
+      var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
+      var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
+
+      var barCols = ['#0f766e', '#10b981', '#38bdf8', '#f59e0b'];
+      var barsHtml = barCols.map(function (c, i) {
+        return '<div class="oa10-bar" data-bi="' + i + '" style="position:absolute;left:' + (i * 240) + 'px;top:0;width:242px;height:600px;background:' + c + ';z-index:' + (42 + i) + ';pointer-events:none;transform:translateY(0px)"></div>';
+      }).join('');
+
+      // 8 根尾段礼花放射刻度
+      var sparksHtml = '';
+      for (var s = 0; s < 8; s++) {
+        var ang = s * 45;
+        sparksHtml += '<i class="oa10-spk" style="position:absolute;left:50%;top:50%;width:5px;height:20px;margin:-10px 0 0 -2.5px;border-radius:99px;background:' + barCols[s % 4] + ';transform:rotate(' + ang + 'deg) translateY(-250px);opacity:0"></i>';
+      }
+
+      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.48"></div></div>'
+        + '<div class="oa-scene">'
+        /* 四角旋转 MG 十字装饰 */
+        + '  <div class="oa10-x1" style="position:absolute;left:76px;top:72px;font-size:26px;font-weight:900;color:#34d399;opacity:.65;pointer-events:none">+</div>'
+        + '  <div class="oa10-x2" style="position:absolute;right:76px;top:72px;font-size:26px;font-weight:900;color:#38bdf8;opacity:.65;pointer-events:none">+</div>'
+        + '  <div class="oa10-x3" style="position:absolute;left:76px;bottom:104px;font-size:26px;font-weight:900;color:#f59e0b;opacity:.65;pointer-events:none">+</div>'
+        + '  <div class="oa10-x4" style="position:absolute;right:76px;bottom:104px;font-size:26px;font-weight:900;color:#34d399;opacity:.65;pointer-events:none">+</div>'
+        /* 尾段礼花放射刻度层 */
+        + '  <div style="position:absolute;inset:0;pointer-events:none;z-index:26">' + sparksHtml + '</div>'
+        /* 图 1 */
+        + '  <div class="oa-cam oa10-cam1">'
+        + '    <div class="oa-card oa10-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1.5px rgba(52,211,153,.35)">'
+        + '        <img src="' + cfg.img1 + '" alt="">'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
+        + '        ' + cursorSvg('oa10-cur')
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        /* 图 2 */
+        + '  <div class="oa-cam oa10-cam2" style="display:none">'
+        + '    <div class="oa-card oa10-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1.5px rgba(56,189,248,.38)">'
+        + '        <img src="' + cfg.img2 + '" alt="">'
+        + chatOverlaysHtml(cfg, f2.w)
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        /* 底部三阶段实时 MG 进度条 */
+        + '  <div class="oa10-progwrap" style="position:absolute;left:130px;right:130px;bottom:26px;padding:10px 18px;border-radius:16px;background:rgba(10,24,28,.86);border:1px solid rgba(94,234,212,.28);box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:34">'
+        + '    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:7px;color:#cbd5e1">'
+        + '      <span class="oa10-pl">01 关注「' + esc(cfg.accountName) + '」</span>'
+        + '      <span class="oa10-pm">02 点击「私信」</span>'
+        + '      <span class="oa10-pr">03 回复「' + esc(cfg.keyword) + '」</span>'
+        + '    </div>'
+        + '    <div style="height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">'
+        + '      <div class="oa10-pfill" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b)"></div>'
+        + '    </div>'
+        + '  </div>'
+        /* 四柱阶梯波浪色块幕布 */
+        + barsHtml
+        + '</div>';
+    },
+    setup: function (r, ctx) {
+      var cfg = normCfg(ctx.oa);
+      r._cfg = cfg;
+      r._cam1 = r.querySelector('.oa10-cam1');
+      r._cam2 = r.querySelector('.oa10-cam2');
+      r._c1 = r.querySelector('.oa10-c1');
+      r._c2 = r.querySelector('.oa10-c2');
+      r._dmHot = r.querySelector('.oa-dm-hot');
+      r._rip1 = r.querySelector('.oa-rip1');
+      r._cur = r.querySelector('.oa10-cur');
+      r._bars = r.querySelectorAll('.oa10-bar');
+      r._xs = [r.querySelector('.oa10-x1'), r.querySelector('.oa10-x2'), r.querySelector('.oa10-x3'), r.querySelector('.oa10-x4')];
+      r._spks = r.querySelectorAll('.oa10-spk');
+      r._pfill = r.querySelector('.oa10-pfill');
+      r._pl = r.querySelector('.oa10-pl');
+      r._pm = r.querySelector('.oa10-pm');
+      r._pr = r.querySelector('.oa10-pr');
+      cacheChat(r);
+
+      r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
+      r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
+      r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
+      r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+    },
+    tick: function (r, t) {
+      // 四角十字持续缓慢旋转
+      for (var xi = 0; xi < 4; xi++) {
+        r._xs[xi].style.transform = 'rotate(' + ((xi % 2 === 0 ? 1 : -1) * t * 48).toFixed(1) + 'deg)';
+      }
+
+      // 底部三阶段进度条平滑填充
+      var progPct = clamp(t / 7.2, 0, 1) * 100;
+      r._pfill.style.width = progPct.toFixed(1) + '%';
+      r._pl.style.color = '#34d399';
+      r._pm.style.color = t >= 2.25 ? '#38bdf8' : '#64748b';
+      r._pr.style.color = t >= 4.85 ? '#fbbf24' : '#64748b';
+
+      // 四柱色块波浪：0.0–0.85s 揭幕向上退场；4.48–5.22s 波浪落下再向上切入图 2
+      for (var i = 0; i < 4; i++) {
+        var barY = -640;
+        if (t < 1.15) {
+          var introP = seg(t, 0.05 + i * 0.08, 0.62 + i * 0.08, E.inOutQuart);
+          barY = lerp(0, -640, introP);
+        } else if (t >= 4.44 && t <= 5.36) {
+          var dropP = seg(t, 4.46 + i * 0.05, 4.78 + i * 0.05, E.inOutQuart);
+          var liftP = seg(t, 4.86 + i * 0.05, 5.18 + i * 0.05, E.inOutQuart);
+          barY = t < 4.84 + i * 0.05 ? lerp(640, 0, dropP) : lerp(0, -640, liftP);
+        }
+        r._bars[i].style.transform = 'translateY(' + barY.toFixed(1) + 'px)';
+      }
+
+      var show1 = t < 4.86;
+      r._cam1.style.display = show1 ? 'block' : 'none';
+      if (show1) {
+        var pop1 = seg(t, 0.28, 0.96, E.outBack);
+        r._c1.style.transform = 'scale(' + lerp(0.84, 1.0, clamp(pop1, 0, 1.05)).toFixed(4) + ')';
+        var dolly = seg(t, 2.25, 3.45, E.inOutQuart);
+        var z1 = lerp(1.0, 2.58, dolly);
+        setMgCam(r._cam1, (W * 0.5 - r._dmX) * (z1 - 1) * dolly, (H * 0.5 - r._dmY) * (z1 - 1) * dolly, z1);
+
+        var dip = Math.sin(inv(t, 4.02, 4.35) * Math.PI);
+        r._dmHot.style.opacity = seg(t, 2.85, 3.35, E.outCubic).toFixed(3);
+        r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
+        var cm = seg(t, 3.30, 3.96, E.outQuart);
+        r._cur.style.opacity = seg(t, 3.20, 3.52, E.outCubic).toFixed(3);
+        r._cur.style.transform = 'translate3d(' + lerp(72, 0, cm).toFixed(1) + 'px,' + lerp(56, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
+        var rp = inv(t, 4.10, 4.66);
+        r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
+        r._rip1.style.transform = 'scale(' + lerp(0.08, 1.08, E.outQuart(rp)).toFixed(3) + ')';
+      }
+
+      var show2 = t >= 4.84;
+      r._cam2.style.display = show2 ? 'block' : 'none';
+      if (show2) {
+        var pull = seg(t, 6.26, 7.34, E.inOutQuart);
+        var z2 = lerp(2.10, 1.0, pull);
+        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull), z2);
+        tickChatSequence(r, r._cfg, t, 5.12, 6.00, 6.20);
+
+        // 尾段 MG 礼花放射刻度（6.95s – 7.85s）
+        var sp = inv(t, 6.95, 7.75);
+        var spOp = Math.sin(sp * Math.PI);
+        for (var s = 0; s < r._spks.length; s++) {
+          var ang = s * 45;
+          var dist = lerp(215, 290, E.outQuart(sp));
+          r._spks[s].style.opacity = (spOp * 0.92).toFixed(3);
+          r._spks[s].style.transform = 'rotate(' + ang + 'deg) translateY(' + (-dist).toFixed(1) + 'px) scaleY(' + lerp(1.3, 0.45, sp).toFixed(2) + ')';
+        }
+      } else {
+        for (var s2 = 0; s2 < r._spks.length; s2++) r._spks[s2].style.opacity = '0';
+      }
+    },
+  };
+
+  var OA_EFFECTS = [oa01, oa02, oa03, oa04, oa05, oa06, oa07, oa08, oa09, oa10];
 
   function mountEffect(container, effect, oaData, options) {
     options = options || {};
