@@ -169,7 +169,31 @@
     }
   }
 
-  /* 共用图 2 内部交互层（隐藏头像 + 发送前遮罩 + 实时打字 + 微信绿发送键） */
+  /* 计算输入区聚焦框与摄像机中心（动态适配用户自定义 inputBox / sendBtnBox） */
+  function inputFocusBox(cfg) {
+    var ib = cfg.inputBox, sb = cfg.sendBtnBox;
+    var x1 = Math.max(0.005, Math.min(ib.x, sb.x) - 0.015);
+    var y1 = Math.max(0.005, Math.min(ib.y, sb.y) - 0.014);
+    var x2 = Math.min(0.995, Math.max(ib.x + ib.w, sb.x + sb.w) + 0.015);
+    var y2 = Math.min(0.995, Math.max(ib.y + ib.h, sb.y + sb.h) + 0.014);
+    return { x: x1, y: y1, w: Math.max(0.1, x2 - x1), h: Math.max(0.05, y2 - y1) };
+  }
+  function inputFocusPt(cfg) {
+    var fb = inputFocusBox(cfg);
+    return {
+      nx: clamp(fb.x + fb.w * 0.5, 0.12, 0.88),
+      ny: clamp(fb.y + fb.h * 0.5, 0.12, 0.92),
+    };
+  }
+  function isLightHex(hex) {
+    var h = String(hex || '#1e1e1f').replace('#', '').trim();
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (h.length !== 6) return false;
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 148;
+  }
+
+  /* 共用图 2 内部交互层（隐藏头像 + 发送前遮罩 + 实时打字 + 微信绿发送键，全部动态读取自定义框坐标） */
   function chatOverlaysHtml(cfg, cardW) {
     var fontSize = Math.max(10, Math.round(cardW * 0.0275));
     var btnFont = Math.max(8.5, Math.round(cardW * 0.0205));
@@ -179,13 +203,18 @@
       : '';
     var sendCx = (cfg.sendBtnBox.x + cfg.sendBtnBox.w * 0.5) * 100;
     var sendCy = (cfg.sendBtnBox.y + cfg.sendBtnBox.h * 0.5) * 100;
+    var inFocus = inputFocusBox(cfg);
+    var typeCol = isLightHex(cfg.chatBg) ? '#111827' : '#f3f4f6';
+    var glowBox = (cfg.replyBox.x < 0.025 && cfg.replyBox.w > 0.65)
+      ? { x: cfg.replyBox.x + 0.092, y: cfg.replyBox.y + 0.008, w: Math.max(0.08, cfg.replyBox.w - 0.125), h: Math.max(0.04, cfg.replyBox.h - 0.016) }
+      : { x: cfg.replyBox.x + 0.004, y: cfg.replyBox.y + 0.004, w: Math.max(0.06, cfg.replyBox.w - 0.008), h: Math.max(0.04, cfg.replyBox.h - 0.008) };
     return ''
       + avHtml
       + '<div class="oa-mask-sent" style="' + boxStyle(cfg.sentBox) + ';background:' + cfg.chatBg + '"></div>'
       + '<div class="oa-mask-reply" style="' + boxStyle(cfg.replyBox) + ';background:' + cfg.chatBg + '"></div>'
-      + '<div class="oa-reply-glow" style="left:' + ((cfg.replyBox.x + 0.092) * 100).toFixed(2) + '%;top:' + ((cfg.replyBox.y + 0.01) * 100).toFixed(2) + '%;width:' + ((cfg.replyBox.w - 0.13) * 100).toFixed(2) + '%;height:' + ((cfg.replyBox.h - 0.018) * 100).toFixed(2) + '%"></div>'
-      + '<div class="oa-in-focus"></div>'
-      + '<div class="oa-typing" style="' + boxStyle(cfg.inputBox) + ';font-size:' + fontSize + 'px"><span class="oa-typed"></span><i class="oa-caret" style="height:' + caretH + 'px"></i></div>'
+      + '<div class="oa-reply-glow" style="' + boxStyle(glowBox) + '"></div>'
+      + '<div class="oa-in-focus" style="' + boxStyle(inFocus) + '"></div>'
+      + '<div class="oa-typing" style="' + boxStyle(cfg.inputBox) + ';font-size:' + fontSize + 'px;color:' + typeCol + '"><span class="oa-typed"></span><i class="oa-caret" style="height:' + caretH + 'px"></i></div>'
       + '<div class="oa-send-rip" style="left:' + sendCx.toFixed(2) + '%;top:' + sendCy.toFixed(2) + '%"></div>'
       + '<div class="oa-send-btn" style="' + boxStyle(cfg.sendBtnBox) + ';font-size:' + btnFont + 'px">发送</div>';
   }
@@ -260,7 +289,7 @@
     '.oa-hide-av{position:absolute;z-index:18;pointer-events:none}',
     '.oa-mask-sent,.oa-mask-reply{position:absolute;z-index:12;pointer-events:none}',
     '.oa-reply-glow{position:absolute;border-radius:8px;border:1.5px solid rgba(56,226,184,.76);box-shadow:0 0 22px rgba(56,226,184,.38);pointer-events:none;z-index:14;opacity:0}',
-    '.oa-in-focus{position:absolute;left:.5%;top:80.9%;width:98.8%;height:18.3%;border-radius:8px;border:1.5px solid rgba(45,212,191,.58);box-shadow:0 0 20px rgba(45,212,191,.2),inset 0 0 12px rgba(45,212,191,.08);pointer-events:none;z-index:15;opacity:0}',
+    '.oa-in-focus{position:absolute;border-radius:8px;border:1.5px solid rgba(45,212,191,.58);box-shadow:0 0 20px rgba(45,212,191,.2),inset 0 0 12px rgba(45,212,191,.08);pointer-events:none;z-index:15;opacity:0}',
     '.oa-typing{position:absolute;display:flex;align-items:flex-start;padding-top:2px;font-weight:500;line-height:1.35;color:#f3f4f6;z-index:16;pointer-events:none;white-space:nowrap}',
     '.oa-caret{display:inline-block;width:1.6px;margin-left:1.5px;margin-top:1px;background:#2dd4bf;border-radius:1px;opacity:0}',
     '.oa-send-btn{position:absolute;border-radius:4px;background:#07c160;color:#fff;display:grid;place-items:center;font-weight:600;box-shadow:0 3px 12px rgba(7,193,96,.42);z-index:17;pointer-events:none;opacity:0}',
@@ -371,8 +400,9 @@
       r._f2 = { l: parseFloat(r._c2.style.left), t: parseFloat(r._c2.style.top), w: parseFloat(r._c2.style.width), h: parseFloat(r._c2.style.height) };
       r._dmX = r._f1.l + r._f1.w * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = r._f1.t + r._f1.h * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = r._f2.l + r._f2.w * 0.48;
-      r._inY = r._f2.t + r._f2.h * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = r._f2.l + r._f2.w * ipt.nx;
+      r._inY = r._f2.t + r._f2.h * ipt.ny;
 
       r._wfO = r._wf.querySelector('.wf-o');
       r._wfE = Array.prototype.slice.call(r._wf.querySelectorAll('.wf-e'));
@@ -544,8 +574,9 @@
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       // 顶部 3 步胶囊高亮切换
@@ -713,8 +744,9 @@
 
       r._dmX = l1 + w1 * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = t1 + h1 * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = l2 + w2 * 0.48;
-      r._inY = t2 + h2 * 0.88;
+      var ipt = inputFocusPt(cfg);
+      r._inX = l2 + w2 * ipt.nx;
+      r._inY = t2 + h2 * ipt.ny;
     },
     tick: function (r, t) {
       tickDusts(r, t, 0.55);
@@ -854,8 +886,9 @@
       r._headX = l1 + w1 * 0.34; r._headY = t1 + h1 * 0.10;
       r._dmX = l1 + w1 * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = t1 + h1 * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       var barOpen = seg(t, 6.45, 7.55, E.outCubic);
@@ -1002,8 +1035,9 @@
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       tickDusts(r, t, 0.62);
@@ -1177,8 +1211,9 @@
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       r._ring1.setAttribute('transform', 'rotate(' + (t * 14).toFixed(1) + ' 480 300)');
@@ -1362,8 +1397,9 @@
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       // 左侧大字 + 3 步清单交错弹入
@@ -1519,8 +1555,9 @@
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       // 阶段 1 (0.0–1.5s)：五张卡牌从四周飞散聚拢 → 扇形微展开呼吸
@@ -1648,8 +1685,10 @@
       var px = Math.round((W - (sw + 20)) / 2), py = Math.round((H - (sh + 24)) / 2) + 4;
       var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
       var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, sw, sh);
+      var f1Left = Math.round((sw - f1.w) / 2), f1Top = Math.round((sh - f1.h) / 2);
       var f2 = fitBox(cfg.img2W, cfg.img2H, sw, sh);
-      var f2Top = Math.round((sh - f2.h) / 2);
+      var f2Left = Math.round((sw - f2.w) / 2), f2Top = Math.round((sh - f2.h) / 2);
 
       return '<div class="oa-bg"><div class="oa-grid" style="opacity:.45"></div>'
         + '<div style="position:absolute;left:280px;right:280px;bottom:22px;height:28px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 74%);filter:blur(8px)"></div></div>'
@@ -1672,14 +1711,16 @@
         + '      <div class="oa09-island" style="position:absolute;left:50%;top:19px;transform:translateX(-50%);height:22px;padding:0 12px;border-radius:999px;background:#05080a;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#5eead4;z-index:30;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:#10b981;display:block"></i><span class="oa09-itxt">' + esc(cfg.accountName) + '</span></div>'
         /* 手机内屏剪裁框 */
         + '      <div class="oa09-scr" style="position:relative;width:' + sw + 'px;height:' + sh + 'px;border-radius:26px;overflow:hidden;background:#1e1e1f">'
-        + '        <div class="oa09-p1" style="position:absolute;inset:0">'
-        + '          <img src="' + cfg.img1 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
-        + '          <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
-        + '          <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
-        + '          ' + cursorSvg('oa09-cur')
+        + '        <div class="oa09-p1" style="position:absolute;inset:0;background:' + cfg.chatBg + '">'
+        + '          <div style="position:absolute;left:' + f1Left + 'px;top:' + f1Top + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
+        + '            <img src="' + cfg.img1 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
+        + '            <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '            <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
+        + '            ' + cursorSvg('oa09-cur')
+        + '          </div>'
         + '        </div>'
         + '        <div class="oa09-p2" style="position:absolute;left:0;top:0;width:' + sw + 'px;height:' + sh + 'px;background:' + cfg.chatBg + ';transform:translateX(' + sw + 'px)">'
-        + '          <div style="position:absolute;left:0;top:' + f2Top + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
+        + '          <div style="position:absolute;left:' + f2Left + 'px;top:' + f2Top + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
         + '            <img src="' + cfg.img2 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
         + chatOverlaysHtml(cfg, f2.w)
         + '          </div>'
@@ -1707,15 +1748,18 @@
 
       var pl = parseFloat(r._phone.style.left) + 10;
       var pt = parseFloat(r._phone.style.top) + 12;
+      var f1 = fitBox(cfg.img1W, cfg.img1H, r._sw, r._sh);
+      var f1Left = Math.round((r._sw - f1.w) / 2), f1Top = Math.round((r._sh - f1.h) / 2);
       var f2 = fitBox(cfg.img2W, cfg.img2H, r._sw, r._sh);
-      var f2Top = Math.round((r._sh - f2.h) / 2);
+      var f2Left = Math.round((r._sw - f2.w) / 2), f2Top = Math.round((r._sh - f2.h) / 2);
+      var ipt = inputFocusPt(cfg);
 
       r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
-      r._dmX = pl + r._sw * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
-      r._dmY = pt + r._sh * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = pl + f2.w * 0.48;
-      r._inY = pt + f2Top + f2.h * 0.895;
+      r._dmX = pl + f1Left + f1.w * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
+      r._dmY = pt + f1Top + f1.h * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
+      r._inX = pl + f2Left + f2.w * ipt.nx;
+      r._inY = pt + f2Top + f2.h * ipt.ny;
     },
     tick: function (r, t) {
       // 手机弹性升起
@@ -1880,8 +1924,9 @@
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       for (var xi = 0; xi < 4; xi++) {

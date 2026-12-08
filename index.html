@@ -227,6 +227,33 @@ body.night .oa-field-in{background:rgba(255,255,255,.08);color:var(--ink)}
   padding:10px 13px;border-radius:14px;background:rgba(11,106,91,.06);border:1px solid var(--line-soft);
 }
 body.night .oa-extra-row{background:rgba(79,191,166,.08)}
+.oa-cal-frame{
+  display:flex;justify-content:center;align-items:center;min-height:360px;max-height:60vh;overflow:auto;
+  border-radius:16px;background:#080f14;border:1px solid var(--g-bd-strong);padding:12px;
+  box-shadow:0 16px 40px rgba(8,26,30,.24);
+}
+.oa-cal-canvas{
+  position:relative;flex:none;overflow:hidden;border-radius:10px;background:#111;
+  cursor:crosshair;user-select:none;touch-action:none;box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
+.oa-cal-canvas > img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.oa-cal-crop{
+  position:absolute;z-index:6;border:2px dashed #10b981;border-radius:8px;box-sizing:border-box;cursor:move;
+  background:transparent;transition:box-shadow .15s;
+}
+.oa-cal-crop.cropped{box-shadow:0 0 0 9999px rgba(4,12,16,.58), inset 0 0 0 1px rgba(255,255,255,.35)}
+.oa-cal-crop.active{z-index:13;border-style:solid;border-width:2.5px}
+.oa-cal-crop.active .roi-hdl{display:block}
+.oa-cal-crop .roi-hdl[data-dir="nw"]{left:2px;top:2px}
+.oa-cal-crop .roi-hdl[data-dir="ne"]{right:2px;top:2px}
+.oa-cal-crop .roi-hdl[data-dir="sw"]{left:2px;bottom:2px}
+.oa-cal-crop .roi-hdl[data-dir="se"]{right:2px;bottom:2px}
+.oa-cal-bgrow{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:12px;
+  background:rgba(11,106,91,.07);border:1px solid var(--line-soft);font-size:11.5px;font-weight:650;color:var(--ink2);
+}
+body.night .oa-cal-bgrow{background:rgba(79,191,166,.09)}
+.oa-cal-bgrow input[type="color"]{width:28px;height:24px;border:1px solid var(--line-soft);border-radius:6px;padding:0;background:transparent;cursor:pointer}
 @media(max-width:760px){.oa-assets-grid{grid-template-columns:1fr}}
 
 /* 图片转动画顶栏控制胶囊 */
@@ -823,6 +850,8 @@ body.night .roi-panel{
   white-space:nowrap;pointer-events:none;box-shadow:0 6px 14px rgba(0,0,0,.3);
 }
 .roi-box-tag.inside{top:7px}
+.roi-box-tag.align-r{left:auto;right:4px}
+#oa-roi-mask .roi-foot button{white-space:nowrap;flex:none;padding:0 11px}
 .roi-hdl{
   position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;
   border:2.5px solid var(--rc,#2F7CF6);box-shadow:0 2px 6px rgba(0,0,0,.35);display:none;z-index:14;
@@ -1141,8 +1170,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       <div class="rail-guide-hd"><span>使用说明</span><span>3 步出片</span></div>
       <ol class="rail-guide-list">
         <li><i>1</i><span>点上方「图1 / 图2」换你的截图</span></li>
-        <li><i>2</i><span>顶栏改公众号名与回复关键词</span></li>
-        <li><i>3</i><span>选套模板，点右侧「渲染视频」</span></li>
+        <li><i>2</i><span>点「校准显示与高光」框选区域</span></li>
+        <li><i>3</i><span>改关键词后，点右侧「渲染视频」</span></li>
       </ol>
     </div>
     <div class="rail-guide ws-img-only">
@@ -1233,6 +1262,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
             <button class="d-btn roi-hot ws-web-only" id="roi-edit-btn" type="button" title="自定义全页高光展示部分与聚焦框文字（同步全部 25 式动效）">✨ 自定义高光展示</button>
             <button class="d-btn roi-hot ws-img-only" id="iel-edit-btn" type="button" title="可视化调整图片内拆解出的文字与画面元素框，实时重编全部 24 式动效">🧩 调整元素拆解</button>
             <button class="d-btn ws-img-only" id="img-replace-btn" type="button" title="上传或拖拽任意本地图片自动解析元素并生成 24 式动效">📁 换图</button>
+            <button class="d-btn roi-hot ws-oa-only" id="oa-cal-btn" type="button" title="自定义图 1 / 图 2 的画面显示区域（裁切）及私信、头像、回复、输入框高光位置">🎯 校准显示与高光</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up1" type="button" title="替换图 1（公众号主页截图）">📁 换图1</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up2" type="button" title="替换图 2（私信自动回复截图）">📁 换图2</button>
             <button class="d-btn icon-only" id="prev-btn" type="button" title="上一式 (←)">
@@ -1306,6 +1336,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
           <button class="ins-btn accent" id="open-export-btn" type="button">🎬 渲染视频</button>
           <button class="ins-btn ws-web-only" id="ins-roi-btn" type="button">✨ 高光展示区</button>
           <button class="ins-btn ws-img-only" id="ins-iel-btn" type="button">🧩 元素拆解</button>
+          <button class="ins-btn ws-oa-only" id="ins-oa-cal-btn" type="button">🎯 显示与高光</button>
           <button class="ins-btn ws-oa-only" id="ins-oa-av-btn" type="button">🙈 头像已隐藏</button>
           <button class="ins-btn" id="export-one-btn" type="button">⬇ 导出 HTML</button>
           <button class="ins-btn" id="upload-trigger-btn" type="button">🖼 替换图片</button>
@@ -1419,7 +1450,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </div>
       <div class="oa-extra-row">
         <span style="font-size:12px;font-weight:700;color:var(--ink2)">回复提示标签：</span>
-        <input class="oa-field-in" id="oa-reply-in" type="text" value="自动回复开源资料" placeholder="例如：自动回复开源资料 / 领取模板包" style="flex:1 1 200px">
+        <input class="oa-field-in" id="oa-reply-in" type="text" value="自动回复开源资料" placeholder="例如：自动回复开源资料 / 领取模板包" style="flex:1 1 180px">
+        <button class="d-btn roi-hot" id="oa-assets-cal-btn" type="button" style="height:32px;padding:0 12px;font-size:11.5px">🎯 校准显示区域与高光</button>
         <button class="d-btn" id="oa-reset-btn" type="button" style="height:32px;padding:0 12px;font-size:11.5px">↺ 恢复默认演示素材</button>
       </div>
     </section>
@@ -1676,7 +1708,65 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
           <button class="d-btn" id="iel-del-btn" type="button" style="color:#dc2626">🗑 删除选中</button>
           <div style="display:flex;gap:7px">
             <button class="d-btn" id="iel-cancel-btn" type="button">取消</button>
-            <button class="btn-teal" id="iel-apply-btn" type="button">✓ 应用并重编 15 式动效</button>
+            <button class="btn-teal" id="iel-apply-btn" type="button">✓ 应用并重编 24 式动效</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 公众号双图：显示区域（裁切）与高光点击/打字区域可视化校准编辑器 -->
+<div class="modal-mask" id="oa-roi-mask" style="align-items:center;padding:18px">
+  <div class="roi-panel">
+    <div class="roi-head">
+      <div>
+        <h3>🎯 公众号双图 · 显示区域与高光校准</h3>
+        <p>任意尺寸截图（手机竖屏/PC 宽屏/局部图）都适用：拖拽绿框设定「画面显示区域」，再把各高光/打字框对齐到你的按钮和气泡，一键同步全部 10 套模板</p>
+      </div>
+      <div class="roi-head-r">
+        <div class="dir-tabs" id="oa-cal-tabs">
+          <button type="button" data-tab="img1" class="on">📱 图 1 · 主页与私信</button>
+          <button type="button" data-tab="img2">💬 图 2 · 回复与输入区</button>
+        </div>
+        <button class="d-btn icon-only" id="oa-cal-close-x" type="button" title="关闭 (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div class="roi-body">
+      <div class="roi-stage-col">
+        <div class="oa-cal-frame" id="oa-cal-frame">
+          <div class="oa-cal-canvas" id="oa-cal-canvas">
+            <img id="oa-cal-img" src="" alt="">
+            <div id="oa-cal-boxes"></div>
+          </div>
+        </div>
+        <div class="roi-tip">
+          <span>操作提示：点右侧选中任一区域 → 画布上拖拽移动 / 拖四角缩放 / 空白处直接重框；绿框控制实际裁剪显示范围</span>
+          <span class="mono" id="oa-cal-read">显示区域 · 100%</span>
+        </div>
+      </div>
+
+      <div class="roi-side">
+        <div id="oa-cal-slots" style="max-height:385px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px"></div>
+
+        <div class="oa-cal-bgrow" id="oa-cal-bgrow" style="display:none">
+          <span>聊天底色（隐藏头像用）</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <input type="color" id="oa-cal-bgcol" value="#1e1e1f">
+            <button type="button" class="d-btn" id="oa-cal-pickbg" style="height:26px;padding:0 9px;font-size:11px">🪄 自动吸色</button>
+          </div>
+        </div>
+
+        <div class="hl-opts">
+          <label class="sw-lbl" style="font-size:11.5px"><input type="checkbox" id="oa-auto-cal-chk" checked> 替换新截图后自动弹出校准面板</label>
+        </div>
+
+        <div class="roi-foot">
+          <button class="d-btn" id="oa-cal-reset-btn" type="button" title="恢复满幅显示与默认区域">↺ 重置</button>
+          <div style="display:flex;gap:7px">
+            <button class="d-btn" id="oa-cal-cancel-btn" type="button">取消</button>
+            <button class="btn-teal" id="oa-cal-apply-btn" type="button">✓ 应用并同步</button>
           </div>
         </div>
       </div>
@@ -9124,7 +9214,31 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     }
   }
 
-  /* 共用图 2 内部交互层（隐藏头像 + 发送前遮罩 + 实时打字 + 微信绿发送键） */
+  /* 计算输入区聚焦框与摄像机中心（动态适配用户自定义 inputBox / sendBtnBox） */
+  function inputFocusBox(cfg) {
+    var ib = cfg.inputBox, sb = cfg.sendBtnBox;
+    var x1 = Math.max(0.005, Math.min(ib.x, sb.x) - 0.015);
+    var y1 = Math.max(0.005, Math.min(ib.y, sb.y) - 0.014);
+    var x2 = Math.min(0.995, Math.max(ib.x + ib.w, sb.x + sb.w) + 0.015);
+    var y2 = Math.min(0.995, Math.max(ib.y + ib.h, sb.y + sb.h) + 0.014);
+    return { x: x1, y: y1, w: Math.max(0.1, x2 - x1), h: Math.max(0.05, y2 - y1) };
+  }
+  function inputFocusPt(cfg) {
+    var fb = inputFocusBox(cfg);
+    return {
+      nx: clamp(fb.x + fb.w * 0.5, 0.12, 0.88),
+      ny: clamp(fb.y + fb.h * 0.5, 0.12, 0.92),
+    };
+  }
+  function isLightHex(hex) {
+    var h = String(hex || '#1e1e1f').replace('#', '').trim();
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (h.length !== 6) return false;
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 148;
+  }
+
+  /* 共用图 2 内部交互层（隐藏头像 + 发送前遮罩 + 实时打字 + 微信绿发送键，全部动态读取自定义框坐标） */
   function chatOverlaysHtml(cfg, cardW) {
     var fontSize = Math.max(10, Math.round(cardW * 0.0275));
     var btnFont = Math.max(8.5, Math.round(cardW * 0.0205));
@@ -9134,13 +9248,18 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       : '';
     var sendCx = (cfg.sendBtnBox.x + cfg.sendBtnBox.w * 0.5) * 100;
     var sendCy = (cfg.sendBtnBox.y + cfg.sendBtnBox.h * 0.5) * 100;
+    var inFocus = inputFocusBox(cfg);
+    var typeCol = isLightHex(cfg.chatBg) ? '#111827' : '#f3f4f6';
+    var glowBox = (cfg.replyBox.x < 0.025 && cfg.replyBox.w > 0.65)
+      ? { x: cfg.replyBox.x + 0.092, y: cfg.replyBox.y + 0.008, w: Math.max(0.08, cfg.replyBox.w - 0.125), h: Math.max(0.04, cfg.replyBox.h - 0.016) }
+      : { x: cfg.replyBox.x + 0.004, y: cfg.replyBox.y + 0.004, w: Math.max(0.06, cfg.replyBox.w - 0.008), h: Math.max(0.04, cfg.replyBox.h - 0.008) };
     return ''
       + avHtml
       + '<div class="oa-mask-sent" style="' + boxStyle(cfg.sentBox) + ';background:' + cfg.chatBg + '"></div>'
       + '<div class="oa-mask-reply" style="' + boxStyle(cfg.replyBox) + ';background:' + cfg.chatBg + '"></div>'
-      + '<div class="oa-reply-glow" style="left:' + ((cfg.replyBox.x + 0.092) * 100).toFixed(2) + '%;top:' + ((cfg.replyBox.y + 0.01) * 100).toFixed(2) + '%;width:' + ((cfg.replyBox.w - 0.13) * 100).toFixed(2) + '%;height:' + ((cfg.replyBox.h - 0.018) * 100).toFixed(2) + '%"></div>'
-      + '<div class="oa-in-focus"></div>'
-      + '<div class="oa-typing" style="' + boxStyle(cfg.inputBox) + ';font-size:' + fontSize + 'px"><span class="oa-typed"></span><i class="oa-caret" style="height:' + caretH + 'px"></i></div>'
+      + '<div class="oa-reply-glow" style="' + boxStyle(glowBox) + '"></div>'
+      + '<div class="oa-in-focus" style="' + boxStyle(inFocus) + '"></div>'
+      + '<div class="oa-typing" style="' + boxStyle(cfg.inputBox) + ';font-size:' + fontSize + 'px;color:' + typeCol + '"><span class="oa-typed"></span><i class="oa-caret" style="height:' + caretH + 'px"></i></div>'
       + '<div class="oa-send-rip" style="left:' + sendCx.toFixed(2) + '%;top:' + sendCy.toFixed(2) + '%"></div>'
       + '<div class="oa-send-btn" style="' + boxStyle(cfg.sendBtnBox) + ';font-size:' + btnFont + 'px">发送</div>';
   }
@@ -9215,7 +9334,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     '.oa-hide-av{position:absolute;z-index:18;pointer-events:none}',
     '.oa-mask-sent,.oa-mask-reply{position:absolute;z-index:12;pointer-events:none}',
     '.oa-reply-glow{position:absolute;border-radius:8px;border:1.5px solid rgba(56,226,184,.76);box-shadow:0 0 22px rgba(56,226,184,.38);pointer-events:none;z-index:14;opacity:0}',
-    '.oa-in-focus{position:absolute;left:.5%;top:80.9%;width:98.8%;height:18.3%;border-radius:8px;border:1.5px solid rgba(45,212,191,.58);box-shadow:0 0 20px rgba(45,212,191,.2),inset 0 0 12px rgba(45,212,191,.08);pointer-events:none;z-index:15;opacity:0}',
+    '.oa-in-focus{position:absolute;border-radius:8px;border:1.5px solid rgba(45,212,191,.58);box-shadow:0 0 20px rgba(45,212,191,.2),inset 0 0 12px rgba(45,212,191,.08);pointer-events:none;z-index:15;opacity:0}',
     '.oa-typing{position:absolute;display:flex;align-items:flex-start;padding-top:2px;font-weight:500;line-height:1.35;color:#f3f4f6;z-index:16;pointer-events:none;white-space:nowrap}',
     '.oa-caret{display:inline-block;width:1.6px;margin-left:1.5px;margin-top:1px;background:#2dd4bf;border-radius:1px;opacity:0}',
     '.oa-send-btn{position:absolute;border-radius:4px;background:#07c160;color:#fff;display:grid;place-items:center;font-weight:600;box-shadow:0 3px 12px rgba(7,193,96,.42);z-index:17;pointer-events:none;opacity:0}',
@@ -9326,8 +9445,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._f2 = { l: parseFloat(r._c2.style.left), t: parseFloat(r._c2.style.top), w: parseFloat(r._c2.style.width), h: parseFloat(r._c2.style.height) };
       r._dmX = r._f1.l + r._f1.w * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = r._f1.t + r._f1.h * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = r._f2.l + r._f2.w * 0.48;
-      r._inY = r._f2.t + r._f2.h * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = r._f2.l + r._f2.w * ipt.nx;
+      r._inY = r._f2.t + r._f2.h * ipt.ny;
 
       r._wfO = r._wf.querySelector('.wf-o');
       r._wfE = Array.prototype.slice.call(r._wf.querySelectorAll('.wf-e'));
@@ -9499,8 +9619,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       // 顶部 3 步胶囊高亮切换
@@ -9668,8 +9789,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
       r._dmX = l1 + w1 * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = t1 + h1 * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = l2 + w2 * 0.48;
-      r._inY = t2 + h2 * 0.88;
+      var ipt = inputFocusPt(cfg);
+      r._inX = l2 + w2 * ipt.nx;
+      r._inY = t2 + h2 * ipt.ny;
     },
     tick: function (r, t) {
       tickDusts(r, t, 0.55);
@@ -9809,8 +9931,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._headX = l1 + w1 * 0.34; r._headY = t1 + h1 * 0.10;
       r._dmX = l1 + w1 * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = t1 + h1 * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       var barOpen = seg(t, 6.45, 7.55, E.outCubic);
@@ -9957,8 +10080,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       tickDusts(r, t, 0.62);
@@ -10132,8 +10256,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       r._ring1.setAttribute('transform', 'rotate(' + (t * 14).toFixed(1) + ' 480 300)');
@@ -10317,8 +10442,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       // 左侧大字 + 3 步清单交错弹入
@@ -10474,8 +10600,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       // 阶段 1 (0.0–1.5s)：五张卡牌从四周飞散聚拢 → 扇形微展开呼吸
@@ -10603,8 +10730,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var px = Math.round((W - (sw + 20)) / 2), py = Math.round((H - (sh + 24)) / 2) + 4;
       var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
       var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, sw, sh);
+      var f1Left = Math.round((sw - f1.w) / 2), f1Top = Math.round((sh - f1.h) / 2);
       var f2 = fitBox(cfg.img2W, cfg.img2H, sw, sh);
-      var f2Top = Math.round((sh - f2.h) / 2);
+      var f2Left = Math.round((sw - f2.w) / 2), f2Top = Math.round((sh - f2.h) / 2);
 
       return '<div class="oa-bg"><div class="oa-grid" style="opacity:.45"></div>'
         + '<div style="position:absolute;left:280px;right:280px;bottom:22px;height:28px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 74%);filter:blur(8px)"></div></div>'
@@ -10627,14 +10756,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         + '      <div class="oa09-island" style="position:absolute;left:50%;top:19px;transform:translateX(-50%);height:22px;padding:0 12px;border-radius:999px;background:#05080a;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#5eead4;z-index:30;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:#10b981;display:block"></i><span class="oa09-itxt">' + esc(cfg.accountName) + '</span></div>'
         /* 手机内屏剪裁框 */
         + '      <div class="oa09-scr" style="position:relative;width:' + sw + 'px;height:' + sh + 'px;border-radius:26px;overflow:hidden;background:#1e1e1f">'
-        + '        <div class="oa09-p1" style="position:absolute;inset:0">'
-        + '          <img src="' + cfg.img1 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
-        + '          <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
-        + '          <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
-        + '          ' + cursorSvg('oa09-cur')
+        + '        <div class="oa09-p1" style="position:absolute;inset:0;background:' + cfg.chatBg + '">'
+        + '          <div style="position:absolute;left:' + f1Left + 'px;top:' + f1Top + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
+        + '            <img src="' + cfg.img1 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
+        + '            <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '            <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
+        + '            ' + cursorSvg('oa09-cur')
+        + '          </div>'
         + '        </div>'
         + '        <div class="oa09-p2" style="position:absolute;left:0;top:0;width:' + sw + 'px;height:' + sh + 'px;background:' + cfg.chatBg + ';transform:translateX(' + sw + 'px)">'
-        + '          <div style="position:absolute;left:0;top:' + f2Top + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
+        + '          <div style="position:absolute;left:' + f2Left + 'px;top:' + f2Top + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
         + '            <img src="' + cfg.img2 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
         + chatOverlaysHtml(cfg, f2.w)
         + '          </div>'
@@ -10662,15 +10793,18 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
       var pl = parseFloat(r._phone.style.left) + 10;
       var pt = parseFloat(r._phone.style.top) + 12;
+      var f1 = fitBox(cfg.img1W, cfg.img1H, r._sw, r._sh);
+      var f1Left = Math.round((r._sw - f1.w) / 2), f1Top = Math.round((r._sh - f1.h) / 2);
       var f2 = fitBox(cfg.img2W, cfg.img2H, r._sw, r._sh);
-      var f2Top = Math.round((r._sh - f2.h) / 2);
+      var f2Left = Math.round((r._sw - f2.w) / 2), f2Top = Math.round((r._sh - f2.h) / 2);
+      var ipt = inputFocusPt(cfg);
 
       r._cur.style.left = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2) + '%';
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
-      r._dmX = pl + r._sw * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
-      r._dmY = pt + r._sh * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = pl + f2.w * 0.48;
-      r._inY = pt + f2Top + f2.h * 0.895;
+      r._dmX = pl + f1Left + f1.w * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
+      r._dmY = pt + f1Top + f1.h * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
+      r._inX = pl + f2Left + f2.w * ipt.nx;
+      r._inY = pt + f2Top + f2.h * ipt.ny;
     },
     tick: function (r, t) {
       // 手机弹性升起
@@ -10835,8 +10969,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._cur.style.top = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2) + '%';
       r._dmX = parseFloat(r._c1.style.left) + parseFloat(r._c1.style.width) * (cfg.dmBox.x + cfg.dmBox.w * 0.5);
       r._dmY = parseFloat(r._c1.style.top) + parseFloat(r._c1.style.height) * (cfg.dmBox.y + cfg.dmBox.h * 0.5);
-      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * 0.48;
-      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * 0.895;
+      var ipt = inputFocusPt(cfg);
+      r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
+      r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
       for (var xi = 0; xi < 4; xi++) {
@@ -11214,6 +11349,76 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     }
   }
 
+  function getAutoOpenOACalPref() {
+    try { return localStorage.getItem('wr_auto_open_oacal_v1') !== '0'; } catch (e) { return true; }
+  }
+  function setAutoOpenOACalPref(v) {
+    try { localStorage.setItem('wr_auto_open_oacal_v1', v ? '1' : '0'); } catch (e) {}
+  }
+  function oaDefaultBoxes() {
+    return {
+      crop1:      { x: 0,      y: 0,      w: 1,      h: 1 },
+      dmBox:      { x: 0.2575, y: 0.2930, w: 0.1767, h: 0.0443 },
+      crop2:      { x: 0,      y: 0,      w: 1,      h: 1 },
+      avatarBox:  { x: 0.8955, y: 0.5160, w: 0.0910, h: 0.0720 },
+      sentBox:    { x: 0.6250, y: 0.5120, w: 0.2750, h: 0.0820 },
+      replyBox:   { x: 0.0120, y: 0.6020, w: 0.7350, h: 0.1960 },
+      inputBox:   { x: 0.0340, y: 0.8240, w: 0.8000, h: 0.0920 },
+      sendBtnBox: { x: 0.8820, y: 0.9380, w: 0.0865, h: 0.0450 },
+    };
+  }
+  function ensureOAOrig(oa) {
+    var d = oaDefaultBoxes();
+    if (!oa.origImg1) { oa.origImg1 = oa.img1; oa.origImg1W = oa.img1W || 1064; oa.origImg1H = oa.img1H || 1536; }
+    if (!oa.origImg2) { oa.origImg2 = oa.img2; oa.origImg2W = oa.img2W || 1186; oa.origImg2H = oa.img2H || 1256; }
+    if (!oa.crop1) oa.crop1 = Object.assign({}, d.crop1);
+    if (!oa.crop2) oa.crop2 = Object.assign({}, d.crop2);
+    if (!oa._raw) {
+      oa._raw = {
+        dmBox:      Object.assign({}, oa.dmBox || d.dmBox),
+        avatarBox:  Object.assign({}, oa.avatarBox || d.avatarBox),
+        sentBox:    Object.assign({}, oa.sentBox || d.sentBox),
+        replyBox:   Object.assign({}, oa.replyBox || d.replyBox),
+        inputBox:   Object.assign({}, oa.inputBox || d.inputBox),
+        sendBtnBox: Object.assign({}, oa.sendBtnBox || d.sendBtnBox),
+      };
+    }
+    return oa;
+  }
+  function syncOACalBtnBadge() {
+    var btn = $('oa-cal-btn');
+    if (!btn) return;
+    if (CURRENT_OA && CURRENT_OA._isCalibrated) {
+      btn.classList.add('roi-locked');
+      btn.textContent = '🎯 已校准显示与高光';
+    } else {
+      btn.classList.remove('roi-locked');
+      btn.textContent = '🎯 校准显示与高光';
+    }
+  }
+  function sampleChatBgAt(imgSrc, box, cb) {
+    if (!imgSrc) { cb('#1e1e1f'); return; }
+    var im = new Image();
+    im.onload = function () {
+      try {
+        var cv = document.createElement('canvas');
+        var sw = Math.min(256, im.naturalWidth || 256);
+        var sh = Math.max(64, Math.round(sw * ((im.naturalHeight || 256) / (im.naturalWidth || 256))));
+        cv.width = sw; cv.height = sh;
+        var cx = cv.getContext('2d');
+        cx.drawImage(im, 0, 0, sw, sh);
+        // 在头像框正上方或偏左一点的纯聊天空白区采样底色
+        var sx = Math.max(2, Math.min(sw - 3, Math.round((box ? (box.x + box.w * 0.5) : 0.5) * sw)));
+        var sy = Math.max(2, Math.min(sh - 3, Math.round((box ? Math.max(0.05, box.y - 0.03) : 0.46) * sh)));
+        var px = cx.getImageData(sx, sy, 1, 1).data;
+        var hex = '#' + [px[0], px[1], px[2]].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+        cb(hex);
+      } catch (e) { cb('#1e1e1f'); }
+    };
+    im.onerror = function () { cb('#1e1e1f'); };
+    im.src = imgSrc;
+  }
+
   function loadOAImageFile(slot, file) {
     if (!file || !/^image\//i.test(file.type || 'image/png')) {
       toast('请选择 PNG / JPG / WebP 图片文件');
@@ -11226,30 +11431,37 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       img.onload = function () {
         var w = img.naturalWidth || 560;
         var h = img.naturalHeight || 720;
+        ensureOAOrig(CURRENT_OA);
         if (slot === 1) {
+          CURRENT_OA.origImg1 = dataUrl;
+          CURRENT_OA.origImg1W = w;
+          CURRENT_OA.origImg1H = h;
           CURRENT_OA.img1 = dataUrl;
           CURRENT_OA.img1W = w;
           CURRENT_OA.img1H = h;
+          CURRENT_OA.crop1 = { x: 0, y: 0, w: 1, h: 1 };
         } else {
+          CURRENT_OA.origImg2 = dataUrl;
+          CURRENT_OA.origImg2W = w;
+          CURRENT_OA.origImg2H = h;
           CURRENT_OA.img2 = dataUrl;
           CURRENT_OA.img2W = w;
           CURRENT_OA.img2H = h;
-          // 自动采样聊天区底色，替换不同深浅主题微信截图时自动精准贴合隐藏头像
-          try {
-            var cv = document.createElement('canvas');
-            cv.width = 64; cv.height = 64;
-            var cx = cv.getContext('2d');
-            cx.drawImage(img, 0, 0, 64, 64);
-            var px = cx.getImageData(Math.round(64 * 0.5), Math.round(64 * 0.46), 1, 1).data;
-            CURRENT_OA.chatBg = '#' + [px[0], px[1], px[2]].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
-          } catch (e) {}
+          CURRENT_OA.crop2 = { x: 0, y: 0, w: 1, h: 1 };
+          sampleChatBgAt(dataUrl, CURRENT_OA._raw.avatarBox, function (hex) {
+            CURRENT_OA.chatBg = hex;
+            if (isOAMode()) { buildCards(); mountHero(state.oaActiveIdx, false); }
+          });
         }
         renderOAMeta();
         if (isOAMode()) {
           buildCards();
           mountHero(state.oaActiveIdx, false);
         }
-        toast('已替换图 ' + slot + '（' + w + '×' + h + '）并同步全部 10 套公众号模板！');
+        toast('已替换图 ' + slot + '（' + w + '×' + h + '），请拖拽校准显示区域与高光框！');
+        if (getAutoOpenOACalPref()) {
+          setTimeout(function () { openOACalibrator(slot === 1 ? 'img1' : 'img2'); }, 180);
+        }
       };
       img.src = dataUrl;
     };
@@ -11884,8 +12096,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     var parserScript = imgMode && $('img-parser-script') ? $('img-parser-script').textContent : '';
     var engineScript = $(oaMode ? 'oa-engine-script' : (imgMode ? 'img-engine-script' : 'web-engine-script')).textContent;
     var engName = oaMode ? 'OAMotionEngine' : (imgMode ? 'ImageMotionEngine' : 'WebRevealEngine');
-    var payload = imgMode ? Object.assign({}, curPayload()) : curPayload();
+    var payload = (imgMode || oaMode) ? Object.assign({}, curPayload()) : curPayload();
     if (imgMode) delete payload._compiled;
+    if (oaMode) { delete payload.origImg1; delete payload.origImg2; delete payload._raw; }
     var dataJson = JSON.stringify(payload).replace(/<\/script>/gi, '<\\/script>');
     var titleText = oaMode ? ((payload.accountName || '公众号') + ' · ' + (payload.keyword || '')) : (imgMode ? (payload.title || payload.name || 'Image') : (payload.displayTitle || 'Webpage'));
     var filePrefix = oaMode ? 'oa-reply' : (imgMode ? (payload.id || 'image') : (payload.slug || 'webpage'));
@@ -12155,8 +12368,305 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   });
   if ($('oa-reset-btn')) $('oa-reset-btn').addEventListener('click', function () {
     CURRENT_OA = Object.assign({}, DEFAULT_OA);
+    syncOACalBtnBadge();
     refreshOAStage();
     toast('已恢复默认演示素材（星辰动效实验室 · Halo2026）');
+  });
+
+  /* ---------- 公众号双图显示区域（裁切）与高光框可视化校准编辑器 (#oa-roi-mask) ---------- */
+  var OA_CAL_DEFS = {
+    img1: [
+      { key: 'crop1', short: '显示区域', label: '📺 画面显示区域（裁切）', color: '#10b981', isCrop: true, desc: '拖四角裁掉手机状态栏或多余黑边，留满幅则整图展示' },
+      { key: 'dmBox', short: '私信高光', label: '🎯「私信」高光点击框', color: '#38bdf8', desc: '镜头推近、边缘发光与鼠标精准点击落点' },
+    ],
+    img2: [
+      { key: 'crop2',      short: '显示区域',   label: '📺 画面显示区域（裁切）', color: '#10b981', isCrop: true, desc: '限定图 2 在舞台中实际裁剪展示的画面范围' },
+      { key: 'avatarBox',  short: '隐藏头像',   label: '🙈 隐藏右侧头像区', color: '#f43f5e', desc: '自动用聊天底色遮盖此区保护个人隐私' },
+      { key: 'sentBox',    short: '发送气泡',   label: '🟢 发送的关键词气泡', color: '#22c55e', desc: '发送前隐藏，敲完字按发送后瞬间弹显' },
+      { key: 'replyBox',   short: '回复高光',   label: '✨ 自动回复高光框', color: '#a855f7', desc: '发送后弹出并亮起青绿高光边框' },
+      { key: 'inputBox',   short: '打字输入区', label: '⌨️ 输入框打字区', color: '#f59e0b', tagInside: true, desc: '镜头特写放大并逐字敲击关键词的位置' },
+      { key: 'sendBtnBox', short: '发送键',     label: '📤「发送」按键位置', color: '#06b6d4', desc: '有字输入时变微信绿并触发点击波纹' },
+    ],
+  };
+  var oaCal = { tab: 'img1', activeKey: 'dmBox', draft: null, drag: null };
+
+  function fitOACalCanvas() {
+    if (!oaCal.draft) return;
+    var is1 = oaCal.tab === 'img1';
+    var iw = is1 ? (oaCal.draft.origImg1W || 532) : (oaCal.draft.origImg2W || 593);
+    var ih = is1 ? (oaCal.draft.origImg1H || 768) : (oaCal.draft.origImg2H || 628);
+    var frame = $('oa-cal-frame');
+    var maxW = Math.max(260, (frame ? frame.clientWidth : 620) - 26);
+    var maxH = Math.max(300, Math.min(500, Math.round(window.innerHeight * 0.54)));
+    var ratio = iw / Math.max(1, ih);
+    var cw = maxW, ch = cw / ratio;
+    if (ch > maxH) { ch = maxH; cw = ch * ratio; }
+    var cv = $('oa-cal-canvas');
+    cv.style.width = Math.round(cw) + 'px';
+    cv.style.height = Math.round(ch) + 'px';
+  }
+
+  function renderOACalEditor() {
+    if (!oaCal.draft) return;
+    var defs = OA_CAL_DEFS[oaCal.tab];
+    var is1 = oaCal.tab === 'img1';
+    var iw = is1 ? (oaCal.draft.origImg1W || 532) : (oaCal.draft.origImg2W || 593);
+    var ih = is1 ? (oaCal.draft.origImg1H || 768) : (oaCal.draft.origImg2H || 628);
+    $('oa-cal-img').src = is1 ? oaCal.draft.origImg1 : oaCal.draft.origImg2;
+    $('oa-cal-bgrow').style.display = is1 ? 'none' : 'flex';
+    $('oa-cal-bgcol').value = oaCal.draft.chatBg || '#1e1e1f';
+    fitOACalCanvas();
+
+    var boxesEl = $('oa-cal-boxes');
+    boxesEl.innerHTML = defs.map(function (def) {
+      var b = oaCal.draft[def.key];
+      var act = def.key === oaCal.activeKey ? ' active' : '';
+      var inside = (b.y < 0.065 || def.tagInside) ? ' inside' : '';
+      var alignR = (b.x > 0.72 && !def.isCrop) ? ' align-r' : '';
+      var isCropped = def.isCrop && (b.x > 0.005 || b.y > 0.005 || b.w < 0.99 || b.h < 0.99);
+      var cls = def.isCrop ? ('oa-cal-crop' + (isCropped ? ' cropped' : '') + act) : ('roi-box' + act);
+      return '<div class="' + cls + '" data-ok="' + def.key + '" style="--rc:' + def.color
+        + ';left:' + (b.x * 100).toFixed(2) + '%;top:' + (b.y * 100).toFixed(2)
+        + '%;width:' + (b.w * 100).toFixed(2) + '%;height:' + (b.h * 100).toFixed(2) + '%">'
+        + '<span class="roi-box-tag' + inside + alignR + '" style="background:' + def.color + '">' + (def.short || def.label) + '</span>'
+        + '<i class="roi-hdl" data-dir="nw" style="border-color:' + def.color + '"></i>'
+        + '<i class="roi-hdl" data-dir="ne" style="border-color:' + def.color + '"></i>'
+        + '<i class="roi-hdl" data-dir="sw" style="border-color:' + def.color + '"></i>'
+        + '<i class="roi-hdl" data-dir="se" style="border-color:' + def.color + '"></i>'
+        + '</div>';
+    }).join('');
+
+    var slotsEl = $('oa-cal-slots');
+    slotsEl.innerHTML = defs.map(function (def) {
+      var b = oaCal.draft[def.key];
+      var act = def.key === oaCal.activeKey ? ' active' : '';
+      return '<div class="roi-slot' + act + '" data-ok="' + def.key + '" style="--rc:' + def.color + ';padding:9px 11px;gap:4px">'
+        + '<div class="roi-slot-top">'
+        + '  <span class="roi-slot-title"><i></i><span>' + def.label + '</span></span>'
+        + '  <span class="mono" style="font-size:10px;color:var(--ink3)">' + Math.round(b.w * iw) + '×' + Math.round(b.h * ih) + '</span>'
+        + '</div>'
+        + '<div style="font-size:11px;color:var(--ink3);line-height:1.38">' + def.desc + '</div>'
+        + '</div>';
+    }).join('');
+
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-slot'), function (sl) {
+      sl.addEventListener('click', function () {
+        oaCal.activeKey = sl.getAttribute('data-ok');
+        renderOACalEditor();
+      });
+    });
+
+    var curB = oaCal.draft[oaCal.activeKey];
+    var curDef = defs.find(function (d) { return d.key === oaCal.activeKey; }) || defs[0];
+    if (curB && curDef) {
+      $('oa-cal-read').textContent = curDef.label + ' · ' + Math.round(curB.w * iw) + '×' + Math.round(curB.h * ih) + 'px';
+    }
+  }
+
+  function switchOACalTab(tab) {
+    oaCal.tab = tab === 'img2' ? 'img2' : 'img1';
+    oaCal.activeKey = oaCal.tab === 'img1' ? 'dmBox' : 'replyBox';
+    Array.prototype.forEach.call($('oa-cal-tabs').querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tab') === oaCal.tab);
+    });
+    renderOACalEditor();
+  }
+
+  function openOACalibrator(defaultTab) {
+    ensureOAOrig(CURRENT_OA);
+    oaCal.draft = {
+      origImg1: CURRENT_OA.origImg1, origImg1W: CURRENT_OA.origImg1W, origImg1H: CURRENT_OA.origImg1H,
+      origImg2: CURRENT_OA.origImg2, origImg2W: CURRENT_OA.origImg2W, origImg2H: CURRENT_OA.origImg2H,
+      chatBg: CURRENT_OA.chatBg || '#1e1e1f',
+      crop1:      Object.assign({}, CURRENT_OA.crop1),
+      crop2:      Object.assign({}, CURRENT_OA.crop2),
+      dmBox:      Object.assign({}, CURRENT_OA._raw.dmBox),
+      avatarBox:  Object.assign({}, CURRENT_OA._raw.avatarBox),
+      sentBox:    Object.assign({}, CURRENT_OA._raw.sentBox),
+      replyBox:   Object.assign({}, CURRENT_OA._raw.replyBox),
+      inputBox:   Object.assign({}, CURRENT_OA._raw.inputBox),
+      sendBtnBox: Object.assign({}, CURRENT_OA._raw.sendBtnBox),
+    };
+    if ($('oa-auto-cal-chk')) $('oa-auto-cal-chk').checked = getAutoOpenOACalPref();
+    $('oa-roi-mask').classList.add('on');
+    switchOACalTab(defaultTab || 'img1');
+    setTimeout(fitOACalCanvas, 40);
+  }
+
+  function cropOAImageAsync(origSrc, origW, origH, crop, boxMap) {
+    return new Promise(function (resolve) {
+      var full = crop.x <= 0.004 && crop.y <= 0.004 && crop.w >= 0.992 && crop.h >= 0.992;
+      var mapped = {};
+      Object.keys(boxMap).forEach(function (k) {
+        var b = boxMap[k];
+        if (full) {
+          mapped[k] = Object.assign({}, b);
+        } else {
+          var nx = Math.max(0, Math.min(0.96, (b.x - crop.x) / Math.max(0.05, crop.w)));
+          var ny = Math.max(0, Math.min(0.96, (b.y - crop.y) / Math.max(0.05, crop.h)));
+          var nw = Math.max(0.03, Math.min(1 - nx, b.w / Math.max(0.05, crop.w)));
+          var nh = Math.max(0.03, Math.min(1 - ny, b.h / Math.max(0.05, crop.h)));
+          mapped[k] = { x: +nx.toFixed(4), y: +ny.toFixed(4), w: +nw.toFixed(4), h: +nh.toFixed(4) };
+        }
+      });
+      if (full || !origSrc) {
+        resolve({ src: origSrc, w: origW, h: origH, boxes: mapped });
+        return;
+      }
+      var im = new Image();
+      im.onload = function () {
+        var rw = im.naturalWidth || origW;
+        var rh = im.naturalHeight || origH;
+        var sx = Math.max(0, Math.round(crop.x * rw));
+        var sy = Math.max(0, Math.round(crop.y * rh));
+        var sw = Math.max(24, Math.min(rw - sx, Math.round(crop.w * rw)));
+        var sh = Math.max(24, Math.min(rh - sy, Math.round(crop.h * rh)));
+        var cv = document.createElement('canvas');
+        cv.width = sw; cv.height = sh;
+        var cx = cv.getContext('2d');
+        cx.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+        resolve({ src: cv.toDataURL('image/png'), w: sw, h: sh, boxes: mapped });
+      };
+      im.onerror = function () { resolve({ src: origSrc, w: origW, h: origH, boxes: mapped }); };
+      im.src = origSrc;
+    });
+  }
+
+  $('oa-cal-canvas').addEventListener('pointerdown', function (e) {
+    if (!oaCal.draft) return;
+    var rect = $('oa-cal-canvas').getBoundingClientRect();
+    var nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    var ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    var hdl = e.target.closest('.roi-hdl');
+    var boxEl = e.target.closest('[data-ok]');
+    if (hdl && boxEl) {
+      var k = boxEl.getAttribute('data-ok');
+      oaCal.activeKey = k;
+      oaCal.drag = { mode: 'resize', dir: hdl.getAttribute('data-dir'), key: k, sx: nx, sy: ny, orig: Object.assign({}, oaCal.draft[k]), rect: rect };
+    } else if (boxEl) {
+      var k2 = boxEl.getAttribute('data-ok');
+      oaCal.activeKey = k2;
+      oaCal.drag = { mode: 'move', key: k2, sx: nx, sy: ny, orig: Object.assign({}, oaCal.draft[k2]), rect: rect };
+      renderOACalEditor();
+    } else {
+      oaCal.drag = { mode: 'draw', key: oaCal.activeKey, sx: nx, sy: ny, rect: rect };
+    }
+    $('oa-cal-canvas').setPointerCapture && $('oa-cal-canvas').setPointerCapture(e.pointerId);
+  });
+
+  $('oa-cal-canvas').addEventListener('pointermove', function (e) {
+    if (!oaCal.drag || !oaCal.draft) return;
+    var d = oaCal.drag;
+    var nx = Math.max(0, Math.min(1, (e.clientX - d.rect.left) / d.rect.width));
+    var ny = Math.max(0, Math.min(1, (e.clientY - d.rect.top) / d.rect.height));
+    var b = oaCal.draft[d.key];
+    var minSz = (d.key === 'crop1' || d.key === 'crop2') ? 0.16 : 0.03;
+    if (d.mode === 'move') {
+      b.x = +Math.max(0, Math.min(1 - d.orig.w, d.orig.x + (nx - d.sx))).toFixed(4);
+      b.y = +Math.max(0, Math.min(1 - d.orig.h, d.orig.y + (ny - d.sy))).toFixed(4);
+    } else if (d.mode === 'draw') {
+      var x1 = Math.min(d.sx, nx), y1 = Math.min(d.sy, ny);
+      var x2 = Math.max(d.sx, nx), y2 = Math.max(d.sy, ny);
+      b.x = +x1.toFixed(4); b.y = +y1.toFixed(4);
+      b.w = +Math.max(minSz, x2 - x1).toFixed(4);
+      b.h = +Math.max(minSz, y2 - y1).toFixed(4);
+    } else if (d.mode === 'resize') {
+      var ox1 = d.orig.x, oy1 = d.orig.y, ox2 = d.orig.x + d.orig.w, oy2 = d.orig.y + d.orig.h;
+      var x1r = ox1, y1r = oy1, x2r = ox2, y2r = oy2;
+      if (d.dir.indexOf('w') >= 0) x1r = Math.min(ox2 - minSz, nx);
+      if (d.dir.indexOf('e') >= 0) x2r = Math.max(ox1 + minSz, nx);
+      if (d.dir.indexOf('n') >= 0) y1r = Math.min(oy2 - minSz, ny);
+      if (d.dir.indexOf('s') >= 0) y2r = Math.max(oy1 + minSz, ny);
+      b.x = +Math.max(0, x1r).toFixed(4);
+      b.y = +Math.max(0, y1r).toFixed(4);
+      b.w = +Math.min(1 - b.x, x2r - x1r).toFixed(4);
+      b.h = +Math.min(1 - b.y, y2r - y1r).toFixed(4);
+    }
+    var bx = $('oa-cal-boxes').querySelector('[data-ok="' + d.key + '"]');
+    if (bx) {
+      bx.style.left = (b.x * 100).toFixed(2) + '%';
+      bx.style.top = (b.y * 100).toFixed(2) + '%';
+      bx.style.width = (b.w * 100).toFixed(2) + '%';
+      bx.style.height = (b.h * 100).toFixed(2) + '%';
+      if (d.key === 'crop1' || d.key === 'crop2') {
+        bx.classList.toggle('cropped', b.x > 0.005 || b.y > 0.005 || b.w < 0.99 || b.h < 0.99);
+      }
+      var tg = bx.querySelector('.roi-box-tag');
+      if (tg) {
+        tg.classList.toggle('inside', b.y < 0.065 || d.key === 'inputBox');
+        tg.classList.toggle('align-r', b.x > 0.72 && d.key !== 'crop1' && d.key !== 'crop2');
+      }
+    }
+  });
+
+  $('oa-cal-canvas').addEventListener('pointerup', function () {
+    if (!oaCal.drag) return;
+    oaCal.drag = null;
+    renderOACalEditor();
+  });
+
+  Array.prototype.forEach.call($('oa-cal-tabs').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () { switchOACalTab(b.getAttribute('data-tab')); });
+  });
+  if ($('oa-cal-btn')) $('oa-cal-btn').addEventListener('click', function () { openOACalibrator('img1'); });
+  if ($('ins-oa-cal-btn')) $('ins-oa-cal-btn').addEventListener('click', function () { openOACalibrator('img1'); });
+  if ($('oa-assets-cal-btn')) $('oa-assets-cal-btn').addEventListener('click', function () { openOACalibrator('img1'); });
+  $('oa-cal-close-x').addEventListener('click', function () { $('oa-roi-mask').classList.remove('on'); });
+  $('oa-cal-cancel-btn').addEventListener('click', function () { $('oa-roi-mask').classList.remove('on'); });
+  $('oa-roi-mask').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+  $('oa-auto-cal-chk').addEventListener('change', function () { setAutoOpenOACalPref(this.checked); });
+  $('oa-cal-bgcol').addEventListener('input', function () { if (oaCal.draft) oaCal.draft.chatBg = this.value; });
+  $('oa-cal-pickbg').addEventListener('click', function () {
+    if (!oaCal.draft) return;
+    sampleChatBgAt(oaCal.draft.origImg2, oaCal.draft.avatarBox, function (hex) {
+      oaCal.draft.chatBg = hex;
+      $('oa-cal-bgcol').value = hex;
+      toast('已自动吸取头像旁聊天底色：' + hex);
+    });
+  });
+  $('oa-cal-reset-btn').addEventListener('click', function () {
+    if (!oaCal.draft) return;
+    var d = oaDefaultBoxes();
+    Object.assign(oaCal.draft, d);
+    renderOACalEditor();
+    toast('已恢复满幅显示与默认高光位置');
+  });
+  $('oa-cal-apply-btn').addEventListener('click', function () {
+    if (!oaCal.draft) return;
+    var dr = oaCal.draft;
+    $('oa-roi-mask').classList.remove('on');
+    Promise.all([
+      cropOAImageAsync(dr.origImg1, dr.origImg1W, dr.origImg1H, dr.crop1, { dmBox: dr.dmBox }),
+      cropOAImageAsync(dr.origImg2, dr.origImg2W, dr.origImg2H, dr.crop2, {
+        avatarBox: dr.avatarBox, sentBox: dr.sentBox, replyBox: dr.replyBox,
+        inputBox: dr.inputBox, sendBtnBox: dr.sendBtnBox,
+      }),
+    ]).then(function (res) {
+      var r1 = res[0], r2 = res[1];
+      CURRENT_OA.img1 = r1.src; CURRENT_OA.img1W = r1.w; CURRENT_OA.img1H = r1.h;
+      CURRENT_OA.img2 = r2.src; CURRENT_OA.img2W = r2.w; CURRENT_OA.img2H = r2.h;
+      CURRENT_OA.crop1 = Object.assign({}, dr.crop1);
+      CURRENT_OA.crop2 = Object.assign({}, dr.crop2);
+      CURRENT_OA._raw = {
+        dmBox: Object.assign({}, dr.dmBox),
+        avatarBox: Object.assign({}, dr.avatarBox),
+        sentBox: Object.assign({}, dr.sentBox),
+        replyBox: Object.assign({}, dr.replyBox),
+        inputBox: Object.assign({}, dr.inputBox),
+        sendBtnBox: Object.assign({}, dr.sendBtnBox),
+      };
+      CURRENT_OA.dmBox = r1.boxes.dmBox;
+      CURRENT_OA.avatarBox = r2.boxes.avatarBox;
+      CURRENT_OA.sentBox = r2.boxes.sentBox;
+      CURRENT_OA.replyBox = r2.boxes.replyBox;
+      CURRENT_OA.inputBox = r2.boxes.inputBox;
+      CURRENT_OA.sendBtnBox = r2.boxes.sendBtnBox;
+      CURRENT_OA.chatBg = dr.chatBg || '#1e1e1f';
+      CURRENT_OA._isCalibrated = true;
+      syncOACalBtnBadge();
+      refreshOAStage();
+      toast('已应用自定义显示区域与高光坐标，同步全部 10 套模板！');
+    });
   });
 
   /* ---------- 顶层界面分类切换（网页展示 25 / 图片动画 24 / 公众号回复 05） ---------- */
@@ -12665,7 +13175,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       bx.style.width = (b.w * 100).toFixed(2) + '%';
       bx.style.height = (b.h * 100).toFixed(2) + '%';
       var tg = bx.querySelector('.roi-box-tag');
-      if (tg) tg.classList.toggle('inside', b.y < 0.065);
+      if (tg) {
+        tg.classList.toggle('inside', b.y < 0.065 || d.key === 'inputBox');
+        tg.classList.toggle('align-r', b.x > 0.72 && d.key !== 'crop1' && d.key !== 'crop2');
+      }
     }
     $('roi-active-read').textContent = '当前选中：焦点 0' + (d.idx + 1) + ' (' + Math.round(b.w * 1440) + '×' + Math.round(b.h * 900) + 'px)';
   });
@@ -13056,7 +13569,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       payloadBody.imageMedia = cleanImgMedia;
     }
     if (isOAMode() && CURRENT_OA) {
-      payloadBody.oaMedia = CURRENT_OA;
+      var cleanOA = Object.assign({}, CURRENT_OA);
+      delete cleanOA.origImg1; delete cleanOA.origImg2; delete cleanOA._raw;
+      payloadBody.oaMedia = cleanOA;
     }
     fetch('/api/export', {
       method: 'POST',
@@ -13095,6 +13610,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       $('lb-mask').classList.remove('on');
       $('roi-mask').classList.remove('on');
       $('iel-mask').classList.remove('on');
+      $('oa-roi-mask').classList.remove('on');
       $('export-mask').classList.remove('on');
     }
   });
@@ -13193,6 +13709,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     openRoiEditor: openRoiEditor,
     openHighlightEditor: function () { openRoiEditor('highlight'); },
+    openOACalibrator: openOACalibrator,
     openExportModal: openExportModal,
     setTransparent: function (on) { setTransparentPreview(on, true); },
     setRois: function (rois) { applyCustomRois(rois, true); },
