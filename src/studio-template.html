@@ -733,13 +733,20 @@ body.night .exp-row{background:rgba(79,191,166,.08)}
 .exp-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#34D399,#4FBFA6,#F59E0B);transition:width .25s}
 .exp-cli{background:#0B1E22;color:#D6F2EC;padding:10px 12px;border-radius:12px;font:500 11.5px/1.55 ui-monospace,monospace;
   word-break:break-all;user-select:all;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.exp-vlist{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto}
+.exp-vhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exp-vlist{display:flex;flex-direction:column;gap:6px;max-height:165px;overflow-y:auto}
 .exp-vitem{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:12px;
   background:rgba(255,255,255,.65);border:1px solid var(--line-soft);font-size:12px;
 }
 body.night .exp-vitem{background:rgba(255,255,255,.06);border-color:rgba(159,196,192,.18)}
+.exp-vitem.latest{border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.08)}
+body.night .exp-vitem.latest{border-color:rgba(79,191,166,.48);background:rgba(79,191,166,.12)}
+.exp-vtag{font:700 10px/1 -apple-system,"PingFang SC",sans-serif;padding:3px 6px;border-radius:999px;
+  background:linear-gradient(150deg,#18947D,#0B6A5B);color:#fff;flex:none}
 .exp-vitem .vn{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.exp-vitem .vt{font:600 10.5px/1 ui-monospace,monospace;color:var(--teal);flex:none;opacity:.88}
+body.night .exp-vitem .vt{color:#7AE3CA}
 .exp-vitem .vs{font:600 11px/1 ui-monospace,monospace;color:var(--ink3);flex:none}
 @media (max-width:640px){.exp-grid{grid-template-columns:1fr}}
 
@@ -1555,9 +1562,12 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         <span class="mono" id="exp-prog-pct">0%</span>
       </div>
       <div class="exp-bar"><i id="exp-bar-fill"></i></div>
-      <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:rgba(218,238,234,.75)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:rgba(218,238,234,.75)">
         <span id="exp-prog-eta">逐帧无损渲染中，请勿关闭本地服务</span>
-        <button class="ins-btn" id="exp-cancel-btn" type="button" style="height:28px;padding:0 10px;font-size:11.5px">✕ 取消渲染</button>
+        <div style="display:flex;align-items:center;gap:6px;flex:none">
+          <a class="btn-teal" id="exp-done-dl" href="#" download style="display:none;height:28px;padding:0 12px;font-size:11.5px;text-decoration:none;align-items:center;gap:4px">⬇ 立即下载</a>
+          <button class="ins-btn" id="exp-cancel-btn" type="button" style="height:28px;padding:0 10px;font-size:11.5px">✕ 取消渲染</button>
+        </div>
       </div>
     </div>
 
@@ -1567,7 +1577,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     </div>
 
     <div id="exp-vlist-wrap" style="display:none;flex-direction:column;gap:6px">
-      <div style="font-size:11.5px;font-weight:700;color:var(--ink3)">已渲染视频（点击直接下载到本地）</div>
+      <div class="exp-vhead">
+        <span style="font-size:11.5px;font-weight:700;color:var(--ink3)">本次已渲染视频（按最新时间排序 · 退出工作台自动无痕清空）</span>
+        <button type="button" class="d-btn" id="exp-clear-all" style="height:24px;padding:0 9px;font-size:11px">🗑 清空列表</button>
+      </div>
       <div class="exp-vlist" id="exp-vlist"></div>
     </div>
 
@@ -4030,7 +4043,26 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   $('export-one-btn').addEventListener('click', exportStandaloneEffect);
 
   /* ---------- Alpha 透明底实时预览 & 4K/1080P MP4/MOV 视频渲染导出 ---------- */
+  function getExportSid() {
+    try {
+      var sid = sessionStorage.getItem('halo_export_sid');
+      if (!sid) {
+        sid = 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        sessionStorage.setItem('halo_export_sid', sid);
+      }
+      return sid;
+    } catch (e) {
+      return 's_' + Date.now().toString(36);
+    }
+  }
+  var exportSid = getExportSid();
   var expCfg = { format: 'mp4', res: '1080p', fps: 60, pollTid: null };
+  function formatExpTime(ms) {
+    if (!ms) return '';
+    var d = new Date(ms);
+    var p = function (n) { return n < 10 ? ('0' + n) : String(n); };
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
   function setTransparentPreview(on, forExport) {
     state.transparent = !!on;
     if (forExport) {
@@ -4065,11 +4097,17 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   function renderExportVideosList(videos) {
     var wrap = $('exp-vlist-wrap');
     var list = $('exp-vlist');
-    if (!videos || !videos.length) { wrap.style.display = 'none'; return; }
+    if (!videos || !videos.length) { wrap.style.display = 'none'; list.innerHTML = ''; return; }
+    var sorted = videos.slice().sort(function (a, b) { return (b.mtime || 0) - (a.mtime || 0); });
     wrap.style.display = 'flex';
-    list.innerHTML = videos.map(function (v) {
+    list.innerHTML = sorted.map(function (v, idx) {
       var mb = (v.bytes / 1024 / 1024).toFixed(2) + ' MB';
-      return '<div class="exp-vitem"><span class="vn mono" title="' + v.name + '">' + v.name + '</span>'
+      var tStr = formatExpTime(v.mtime);
+      var isLatest = idx === 0;
+      return '<div class="exp-vitem' + (isLatest ? ' latest' : '') + '">'
+        + (isLatest ? '<span class="exp-vtag">最新</span>' : '')
+        + '<span class="vn mono" title="' + v.name + '">' + v.name + '</span>'
+        + (tStr ? ('<span class="vt" title="渲染完成时间">' + tStr + '</span>') : '')
         + '<span class="vs">' + mb + '</span>'
         + '<a class="d-btn" href="' + v.url + '" download style="height:26px;padding:0 10px;font-size:11px;text-decoration:none">⬇ 下载</a>'
         + '<button type="button" class="d-btn exp-vdel" data-fn="' + v.name + '" style="height:26px;padding:0 8px;font-size:11px">删</button></div>';
@@ -4077,7 +4115,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     Array.prototype.forEach.call(list.querySelectorAll('.exp-vdel'), function (btn) {
       btn.addEventListener('click', function () {
         var fn = btn.getAttribute('data-fn');
-        fetch('/api/exports/' + encodeURIComponent(fn), { method: 'DELETE' })
+        fetch('/api/exports/' + encodeURIComponent(fn) + '?sid=' + encodeURIComponent(exportSid), { method: 'DELETE' })
           .then(function (r) { return r.json(); })
           .then(function (d) { renderExportVideosList(d.videos || []); toast('已删除导出视频'); });
       });
@@ -4086,12 +4124,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
   function pollExportStatus() {
     if (!state.serverOnline) return;
-    fetch('/api/export/status').then(function (r) { return r.json(); }).then(function (d) {
+    fetch('/api/export/status?sid=' + encodeURIComponent(exportSid)).then(function (r) { return r.json(); }).then(function (d) {
       renderExportVideosList(d.videos || []);
       var job = d.job || {};
       var prog = $('exp-prog');
+      var doneDl = $('exp-done-dl');
+      var cancelBtn = $('exp-cancel-btn');
       if (job.status === 'running') {
         prog.classList.add('on');
+        if (doneDl) doneDl.style.display = 'none';
+        if (cancelBtn) cancelBtn.style.display = '';
         $('exp-prog-txt').textContent = job.message || '正在逐帧渲染...';
         $('exp-prog-pct').textContent = (job.percent || 0) + '%';
         $('exp-bar-fill').style.width = (job.percent || 0) + '%';
@@ -4101,17 +4143,22 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         expCfg.pollTid = setTimeout(pollExportStatus, 600);
       } else {
         $('exp-start-btn').disabled = false;
+        if (cancelBtn) cancelBtn.style.display = 'none';
         if (job.status === 'done' && job.result) {
           prog.classList.add('on');
           $('exp-prog-txt').textContent = '✓ 渲染完成：' + job.result.fileName + ' (' + (job.result.bytes / 1024 / 1024).toFixed(2) + ' MB)';
           $('exp-prog-pct').textContent = '100%';
           $('exp-bar-fill').style.width = '100%';
-          $('exp-prog-eta').textContent = '总耗时 ' + job.result.durationSec + 's · 点击下方按钮立即下载';
+          $('exp-prog-eta').textContent = '总耗时 ' + job.result.durationSec + 's · 退出工作台后将自动无痕清空';
+          if (doneDl) { doneDl.href = job.result.url; doneDl.style.display = 'inline-flex'; }
         } else if (job.status === 'error') {
           prog.classList.add('on');
+          if (doneDl) doneDl.style.display = 'none';
           $('exp-prog-txt').textContent = job.message || '渲染失败';
           $('exp-prog-pct').textContent = 'ERR';
+          $('exp-prog-eta').textContent = '请检查参数或重新开始渲染';
         } else {
+          if (doneDl) doneDl.style.display = 'none';
           prog.classList.remove('on');
         }
       }
@@ -4159,6 +4206,19 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   $('exp-cancel-btn').addEventListener('click', function () {
     fetch('/api/export/cancel', { method: 'POST' }).then(function () { toast('正在取消渲染...'); pollExportStatus(); });
   });
+  if ($('exp-clear-all')) {
+    $('exp-clear-all').addEventListener('click', function () {
+      fetch('/api/exports/clear', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: exportSid }),
+      }).then(function (r) { return r.json(); }).then(function () {
+        renderExportVideosList([]);
+        $('exp-prog').classList.remove('on');
+        toast('已清空本次渲染缓存');
+      }).catch(function () {});
+    });
+  }
   $('exp-start-btn').addEventListener('click', function () {
     if (!state.serverOnline) {
       navigator.clipboard && navigator.clipboard.writeText($('exp-cli-txt').textContent);
@@ -4168,10 +4228,13 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     var ef = curEffects()[state.activeIdx];
     $('exp-start-btn').disabled = true;
     $('exp-prog').classList.add('on');
+    if ($('exp-done-dl')) $('exp-done-dl').style.display = 'none';
+    if ($('exp-cancel-btn')) $('exp-cancel-btn').style.display = '';
     $('exp-prog-txt').textContent = '正在提交渲染任务...';
     $('exp-prog-pct').textContent = '1%';
     $('exp-bar-fill').style.width = '2%';
     var payloadBody = {
+      sessionId: exportSid,
       workspace: state.workspace,
       slug: CURRENT_PAGE.slug || '',
       effect: ef.id,

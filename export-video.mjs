@@ -364,10 +364,12 @@ export async function renderEffectVideo(opts = {}) {
     const fullFrames = Math.ceil(targetDur * fps);
     const totalFrames = opts.maxFrames ? Math.min(fullFrames, Number(opts.maxFrames)) : fullFrames;
 
-    const outDir = path.join(__dirname, 'output', 'videos');
+    const outDir = opts.outDir ? path.resolve(opts.outDir) : path.join(__dirname, 'output', 'videos');
     fs.mkdirSync(outDir, { recursive: true });
     const tagRes = outWidth >= 3800 ? '4K' : (outHeight === 1080 ? '1080P' : `${outWidth}x${outHeight}`);
-    const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+    const now = new Date();
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const stamp = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}-${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
     const defaultName = `effect-${ef.index}-${ef.id}-${tagRes}-${fps}fps-${formatKey}-${stamp}${fmtPreset.ext}`;
     const outFile = path.resolve(opts.outPath || path.join(outDir, defaultName));
     fs.mkdirSync(path.dirname(outFile), { recursive: true });

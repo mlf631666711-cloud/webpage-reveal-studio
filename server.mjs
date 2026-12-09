@@ -33,7 +33,50 @@ function openBrowser(url) {
   } catch {}
 }
 const VIDEOS_DIR = path.join(__dirname, 'output', 'videos');
+const SESSION_VIDEOS_ROOT = path.join(VIDEOS_DIR, '_session');
 const IMAGES_DIR = path.join(__dirname, 'captures', '_images');
+
+function sanitizeSid(raw) {
+  const s = String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+  return s || 'default';
+}
+
+function getSessionDir(sid) {
+  const safe = sanitizeSid(sid);
+  const dir = path.resolve(SESSION_VIDEOS_ROOT, safe);
+  if (!dir.startsWith(path.resolve(SESSION_VIDEOS_ROOT) + path.sep)) {
+    return path.resolve(SESSION_VIDEOS_ROOT, 'default');
+  }
+  return dir;
+}
+
+function cleanupAllSessionVideos() {
+  try {
+    if (fs.existsSync(SESSION_VIDEOS_ROOT)) {
+      fs.rmSync(SESSION_VIDEOS_ROOT, { recursive: true, force: true });
+    }
+  } catch {}
+}
+
+function sweepOtherSessions(keepSid) {
+  if (!fs.existsSync(SESSION_VIDEOS_ROOT)) return;
+  const keep = new Set([sanitizeSid(keepSid)]);
+  if (exportJob.status === 'running' && exportJob.sessionId) {
+    keep.add(sanitizeSid(exportJob.sessionId));
+  }
+  const now = Date.now();
+  try {
+    for (const entry of fs.readdirSync(SESSION_VIDEOS_ROOT)) {
+      if (keep.has(entry)) continue;
+      const fp = path.join(SESSION_VIDEOS_ROOT, entry);
+      const st = fs.statSync(fp);
+      // 仅清理超过 30 分钟未活跃的旧会话临时文件，避免多标签同时操作误删；退出/重启服务时会全量清空
+      if (now - st.mtimeMs > 30 * 60 * 1000) {
+        fs.rmSync(fp, { recursive: true, force: true });
+      }
+    }
+  } catch {}
+}
 
 function listSavedImages() {
   if (!fs.existsSync(IMAGES_DIR)) return [];
@@ -47,16 +90,23 @@ function listSavedImages() {
     .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
 }
 
-let exportJob = { status: 'idle', phase: 'idle', percent: 0, frame: 0, totalFrames: 0, etaSec: 0, message: '', result: null, error: null };
+let exportJob = { status: 'idle', phase: 'idle', percent: 0, frame: 0, totalFrames: 0, etaSec: 0, message: '', result: null, error: null, sessionId: '' };
 let exportAbort = null;
 
-function listExportedVideos() {
-  if (!fs.existsSync(VIDEOS_DIR)) return [];
-  return fs.readdirSync(VIDEOS_DIR)
+function listExportedVideos(sid) {
+  const dir = getSessionDir(sid);
+  if (!fs.existsSync(dir)) return [];
+  const safeSid = sanitizeSid(sid);
+  return fs.readdirSync(dir)
     .filter((f) => /\.(mp4|mov|webm)$/i.test(f))
     .map((name) => {
-      const st = fs.statSync(path.join(VIDEOS_DIR, name));
-      return { name, bytes: st.size, mtime: st.mtimeMs, url: '/api/exports/' + encodeURIComponent(name) };
+      const st = fs.statSync(path.join(dir, name));
+      return {
+        name,
+        bytes: st.size,
+        mtime: st.mtimeMs,
+        url: '/api/exports/' + encodeURIComponent(name) + '?sid=' + encodeURIComponent(safeSid),
+      };
     })
     .sort((a, b) => b.mtime - a.mtime)
     .slice(0, 20);
@@ -272,7 +322,25 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && pathname === '/api/export/status') {
-      return sendJson(res, 200, { job: exportJob, videos: listExportedVideos() });
+      const sid = sanitizeSid(urlObj.searchParams.get('sid'));
+      sweepOtherSessions(sid);
+      const visibleJob = (exportJob.status === 'running' || !exportJob.sessionId || exportJob.sessionId === sid)
+        ? exportJob
+        : { status: 'idle', phase: 'idle', percent: 0, frame: 0, totalFrames: 0, etaSec: 0, message: '', result: null, error: null, sessionId: sid };
+      return sendJson(res, 200, { job: visibleJob, videos: listExportedVideos(sid) });
+    }
+
+    if (req.method === 'POST' && pathname === '/api/exports/clear') {
+      const body = await readJsonBody(req).catch(() => ({}));
+      const sid = sanitizeSid(body.sessionId || urlObj.searchParams.get('sid'));
+      const dir = getSessionDir(sid);
+      try {
+        if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true });
+      } catch {}
+      if (exportJob.status !== 'running' && (!exportJob.sessionId || exportJob.sessionId === sid)) {
+        exportJob = { status: 'idle', phase: 'idle', percent: 0, frame: 0, totalFrames: 0, etaSec: 0, message: '', result: null, error: null, sessionId: sid };
+      }
+      return sendJson(res, 200, { ok: true, videos: [] });
     }
 
     if (req.method === 'POST' && pathname === '/api/export/cancel') {
@@ -288,6 +356,9 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 429, { error: '已有视频正在渲染中，请稍候或先取消当前任务' });
       }
       const body = await readJsonBody(req);
+      const sid = sanitizeSid(body.sessionId);
+      const outDir = getSessionDir(sid);
+      sweepOtherSessions(sid);
       const slug = String(body.slug || '').replace(/[^a-zA-Z0-9_-]/g, '');
       const effect = String(body.effect || '21');
       const resPreset = String(body.res || '1080p');
@@ -318,9 +389,10 @@ const server = http.createServer(async (req, res) => {
         message: '正在启动 60fps 渲染引擎...',
         result: null,
         error: null,
+        sessionId: sid,
       };
 
-      console.log(`\n[export] 开始后台渲染: workspace=${body.workspace || 'auto'} effect=${effect} res=${resPreset} format=${format} fps=${fps}`);
+      console.log(`\n[export] 开始后台渲染: workspace=${body.workspace || 'auto'} effect=${effect} res=${resPreset} format=${format} fps=${fps} sid=${sid}`);
       renderEffectVideo({
         workspace: body.workspace,
         imageMedia: body.imageMedia,
@@ -331,11 +403,12 @@ const server = http.createServer(async (req, res) => {
         fps,
         stageMode,
         htmlPath,
+        outDir,
         highlight: body.highlight,
         rois: body.rois,
         signal: exportAbort.signal,
         onProgress: (p) => {
-          exportJob = { ...exportJob, status: 'running', ...p };
+          exportJob = { ...exportJob, status: 'running', sessionId: sid, ...p };
         },
       }).then((result) => {
         exportJob = {
@@ -346,8 +419,9 @@ const server = http.createServer(async (req, res) => {
           totalFrames: exportJob.totalFrames,
           etaSec: 0,
           message: '视频渲染完成！',
-          result: { ...result, url: '/api/exports/' + encodeURIComponent(result.fileName) },
+          result: { ...result, mtime: Date.now(), url: '/api/exports/' + encodeURIComponent(result.fileName) + '?sid=' + encodeURIComponent(sid) },
           error: null,
+          sessionId: sid,
         };
         exportAbort = null;
         console.log(`[export] 渲染完成: ${result.fileName} (${(result.bytes / 1024 / 1024).toFixed(2)} MB)`);
@@ -372,10 +446,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && pathname.startsWith('/api/exports/')) {
+      const sid = sanitizeSid(urlObj.searchParams.get('sid'));
+      const dir = getSessionDir(sid);
       const fileName = path.basename(decodeURIComponent(pathname.slice('/api/exports/'.length)));
-      const fullPath = path.resolve(VIDEOS_DIR, fileName);
-      if (!fullPath.startsWith(path.resolve(VIDEOS_DIR) + path.sep) || !fs.existsSync(fullPath)) {
-        return sendJson(res, 404, { error: '找不到该导出视频文件' });
+      const fullPath = path.resolve(dir, fileName);
+      if (!fullPath.startsWith(dir + path.sep) || !fs.existsSync(fullPath)) {
+        return sendJson(res, 404, { error: '找不到该导出视频文件（可能已随会话结束自动清理）' });
       }
       const stat = fs.statSync(fullPath);
       const mime = fileName.endsWith('.mov') ? 'video/quicktime' : (fileName.endsWith('.webm') ? 'video/webm' : 'video/mp4');
@@ -389,12 +465,14 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'DELETE' && pathname.startsWith('/api/exports/')) {
+      const sid = sanitizeSid(urlObj.searchParams.get('sid'));
+      const dir = getSessionDir(sid);
       const fileName = path.basename(decodeURIComponent(pathname.slice('/api/exports/'.length)));
-      const fullPath = path.resolve(VIDEOS_DIR, fileName);
-      if (fullPath.startsWith(path.resolve(VIDEOS_DIR) + path.sep) && fs.existsSync(fullPath)) {
+      const fullPath = path.resolve(dir, fileName);
+      if (fullPath.startsWith(dir + path.sep) && fs.existsSync(fullPath)) {
         fs.unlinkSync(fullPath);
       }
-      return sendJson(res, 200, { ok: true, videos: listExportedVideos() });
+      return sendJson(res, 200, { ok: true, videos: listExportedVideos(sid) });
     }
 
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
@@ -441,11 +519,25 @@ function startServer(tryPort, attempt = 0) {
   });
 
   server.listen(tryPort, '127.0.0.1', () => {
+    // 每次启动本地服务时清空上一次工作台遗留的临时渲染视频，保持无痕
+    cleanupAllSessionVideos();
+    let shuttingDown = false;
+    const onShutdown = () => {
+      if (shuttingDown) return;
+      shuttingDown = true;
+      cleanupAllSessionVideos();
+      process.exit(0);
+    };
+    process.on('SIGINT', onShutdown);
+    process.on('SIGTERM', onShutdown);
+    process.on('SIGBREAK', onShutdown);
+    process.on('exit', cleanupAllSessionVideos);
+
     const url = `http://127.0.0.1:${tryPort}`;
     const nodeMajor = parseInt(String(process.versions.node || '0').split('.')[0], 10);
     console.log(`\n✦ Halo Stage 动效工作台已启动: ${url}`);
     console.log(`  内置三大分类：🌐 25 式网页展示 · 🖼 24 式 2×超清图片动画 · 💬 10 式公众号回复模板`);
-    console.log(`  支持 8 路并发 4K / 1080P MP4 & 带 Alpha 透明底 MOV 视频渲染导出！`);
+    console.log(`  支持 8 路并发 4K / 1080P MP4 & 带 Alpha 透明底 MOV 视频渲染导出（本次会话无痕存储，退出自动清理）！`);
     if (nodeMajor < 22) {
       console.log(`  ⚠️ 当前 Node.js 版本为 v${process.versions.node}，网页实时采集与视频渲染建议升级至 Node.js 22+`);
     }
