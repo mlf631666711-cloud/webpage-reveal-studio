@@ -93,47 +93,30 @@
     return (page && page.accent) || '#58a6ff';
   }
 
-  function getPalette(page, stageMode) {
-    var darkStage = stageMode === 'dark' || (stageMode !== 'light' && (page ? page.isDark !== false : true));
-    var accent = getAccent(page);
-    if (darkStage) {
-      return {
-        dark: true,
-        accent: accent,
-        stageBg: 'radial-gradient(ellipse 88% 76% at 50% 38%, #182238 0%, #0d121d 54%, #070a10 100%)',
-        gridLine: 'rgba(138, 172, 232, 0.075)',
-        dotColor: 'rgba(148, 180, 238, 0.16)',
-        chromeBg: 'rgba(22, 27, 36, 0.94)',
-        chromeBorder: 'rgba(255, 255, 255, 0.11)',
-        chromeText: 'rgba(232, 239, 250, 0.84)',
-        chromeMuted: 'rgba(164, 178, 202, 0.62)',
-        pillBg: 'rgba(19, 25, 38, 0.88)',
-        pillBorder: 'rgba(255, 255, 255, 0.16)',
-        ink: '#f3f6fc',
-        inkSub: 'rgba(210, 222, 242, 0.68)',
-        inkQuiet: 'rgba(155, 172, 200, 0.54)',
-        cardShadow: '0 32px 84px rgba(0, 0, 0, 0.62), 0 8px 24px rgba(0, 0, 0, 0.42)',
-        pageBg: (page && page.bodyBg) || '#0d1117',
-      };
-    }
-    return {
-      dark: false,
-      accent: accent,
-      stageBg: 'radial-gradient(ellipse 92% 80% at 50% 30%, #ffffff 0%, #eef3fb 56%, #e2eaf6 100%)',
-      gridLine: 'rgba(48, 76, 128, 0.065)',
-      dotColor: 'rgba(66, 98, 156, 0.18)',
-      chromeBg: 'rgba(248, 250, 253, 0.96)',
-      chromeBorder: 'rgba(18, 32, 58, 0.12)',
-      chromeText: '#1b2434',
-      chromeMuted: '#64748b',
-      pillBg: 'rgba(255, 255, 255, 0.94)',
-      pillBorder: 'rgba(18, 32, 58, 0.14)',
-      ink: '#141c2b',
-      inkSub: '#475569',
-      inkQuiet: '#7b8aa1',
-      cardShadow: '0 28px 70px rgba(18, 34, 68, 0.18), 0 6px 20px rgba(18, 34, 68, 0.10)',
-      pageBg: (page && page.bodyBg) || '#ffffff',
-    };
+  function getPalette(page, stageMode, effect) {
+    var fallback = (effect && effect.defaultTheme) || 'cream';
+    var customAcc = getAccent(page);
+    var th = global.HaloStageThemes
+      ? global.HaloStageThemes.resolve(stageMode, fallback, customAcc)
+      : {
+          id: 'studio', dark: false, accent: customAcc,
+          bg: 'radial-gradient(ellipse 92% 80% at 50% 30%, #ffffff 0%, #f1f5f9 56%, #e2e8f0 100%)',
+          orb1: 'radial-gradient(circle, rgba(148,163,184,0.18), transparent 68%)',
+          orb2: 'radial-gradient(circle, rgba(96,165,250,0.12), transparent 68%)',
+          pattern: 'grid', gridLine: 'rgba(15,23,42,0.055)', dotColor: 'rgba(51,65,85,0.16)',
+          chromeBg: 'rgba(255,255,255,0.96)', chromeBorder: 'rgba(15,23,42,0.10)',
+          chromeText: '#0f172a', chromeMuted: '#64748b',
+          pillBg: 'rgba(255,255,255,0.94)', pillBorder: 'rgba(15,23,42,0.12)',
+          ink: '#0f172a', inkSub: '#475569', inkQuiet: '#8290a5',
+          cardShadow: '0 28px 70px rgba(15,23,42,0.14), 0 6px 20px rgba(15,23,42,0.07)',
+          wireStroke: 'rgba(37,99,235,0.70)', wireGlow: 'rgba(37,99,235,0.24)',
+          slabBg: 'linear-gradient(145deg,rgba(255,255,255,0.9),rgba(241,245,249,0.78))',
+          slabBorder: 'rgba(37,99,235,0.28)',
+        };
+    return Object.assign({}, th, {
+      stageBg: th.bg,
+      pageBg: (page && page.bodyBg) || (th.dark ? '#111113' : '#ffffff'),
+    });
   }
 
   function faviconHtml(page, size) {
@@ -3316,8 +3299,8 @@
         + '.c20-card-r h4{margin:0 0 8px;font:750 16px/1.3 -apple-system,"PingFang SC",sans-serif;color:#fff;}'
         + '.c20-card-r p{margin:0;font:400 12.5px/1.62 -apple-system,"PingFang SC",sans-serif;color:rgba(218,238,234,.82);}'
         + '</style>'
-        + '<div class="wr-bg" style="background:linear-gradient(155deg,#DDEAEB 0%,#E8F0F0 45%,#D9E7E9 100%)">'
-        + '<div class="c20-orb1"></div><div class="c20-orb2"></div><div class="wr-dots"></div>'
+        + '<div class="wr-bg" style="background:' + pal.stageBg + '">'
+        + '<div class="c20-orb1" style="background:' + (pal.orb1 || '') + '"></div><div class="c20-orb2" style="background:' + (pal.orb2 || '') + '"></div><div class="wr-dots"></div>'
         + '</div>'
         + '<div class="c20-win">'
         + '  <div class="c20-bar"><div class="wr-tl"><i></i><i></i><i></i></div>' + faviconHtml(page, 13) + '<span>' + esc(c.urlText) + '</span></div>'
@@ -3494,22 +3477,20 @@
     ],
     html: function (page, pal) {
       var lay = getDeconLayout(page);
-      var isDark = !!page.isDark;
-      var FW = 660, FH = 412.5; // 1440×900 严格 16:10 比例，俯仰 39° 时完整入画且四周留出标尺与虚线网格
-      var strokeMain = isDark ? 'rgba(244,248,255,.92)' : 'rgba(218,236,255,.92)';
-      var strokeSub = isDark ? 'rgba(226,236,250,.56)' : 'rgba(196,222,250,.58)';
-      var strokeDash = isDark ? 'rgba(236,244,255,.46)' : 'rgba(208,228,252,.48)';
-      var groundBg = isDark
-        ? 'radial-gradient(ellipse 88% 72% at 50% 24%, #252b34 0%, #12161d 52%, #07090d 100%)'
-        : 'radial-gradient(ellipse 88% 72% at 50% 24%, #233246 0%, #131d2b 54%, #090e16 100%)';
-      var wallCol = isDark ? 'rgba(34,40,50,.92)' : 'rgba(224,234,246,.82)';
-      var wallSide = isDark ? 'rgba(54,64,78,.86)' : 'rgba(182,198,218,.88)';
+      var isDark = !!pal.dark;
+      var FW = 660, FH = 412.5;
+      var strokeMain = isDark ? 'rgba(250,245,235,.92)' : (pal.wireStroke || 'rgba(37,99,235,.78)');
+      var strokeSub = isDark ? 'rgba(235,228,216,.56)' : 'rgba(51,65,85,.42)';
+      var strokeDash = isDark ? 'rgba(244,238,228,.46)' : 'rgba(71,85,105,.38)';
+      var groundBg = pal.stageBg;
+      var wallCol = isDark ? 'rgba(42,40,38,.92)' : 'rgba(255,255,255,.86)';
+      var wallSide = isDark ? 'rgba(72,68,62,.86)' : 'rgba(186,196,210,.88)';
       var bezelCol = isDark
-        ? 'linear-gradient(180deg,#525a66 0%,#262b33 50%,#14171d 100%)'
-        : 'linear-gradient(180deg,#eef3f8 0%,#b8c4d4 52%,#6c788a 100%)';
+        ? 'linear-gradient(180deg,#52504b 0%,#262523 50%,#141312 100%)'
+        : 'linear-gradient(180deg,#ffffff 0%,#e2e8f0 52%,#cbd5e1 100%)';
       var lipCol = isDark
-        ? 'linear-gradient(180deg,#646e7c 0%,#2a303a 36%,#14181f 68%,#38404d 86%,#0e1116 100%)'
-        : 'linear-gradient(180deg,#ffffff 0%,#bcc7d6 34%,#7d8a9c 68%,#cbd5e1 86%,#475569 100%)';
+        ? 'linear-gradient(180deg,#64605a 0%,#2a2826 36%,#141312 68%,#383633 86%,#0e0d0c 100%)'
+        : 'linear-gradient(180deg,#ffffff 0%,#cbd5e1 34%,#94a3b8 68%,#e2e8f0 86%,#64748b 100%)';
 
       // 1) 构建真实 DOM 组件的 SVG 线框路径（精细 .85px 线宽）
       var comps = lay.components.slice(0, 16);
@@ -3589,19 +3570,19 @@
         + '.w21-stage{position:absolute;left:150px;top:93.75px;width:' + FW + 'px;height:' + FH + 'px;transform-style:preserve-3d;}'
         /* 地面虚线投影网格 + 镜面虚化倒影 */
         + '.w21-floorgrid{position:absolute;inset:-140px -210px;transform:translateZ(-16px);pointer-events:none;opacity:0;}'
-        + '.w21-fline-h{position:absolute;left:0;right:0;height:1px;border-top:1px dashed rgba(255,255,255,.26);}'
-        + '.w21-fline-v{position:absolute;top:0;bottom:0;width:1px;border-left:1px dashed rgba(255,255,255,.26);}'
+        + '.w21-fline-h{position:absolute;left:0;right:0;height:1px;border-top:1px dashed ' + (isDark ? 'rgba(255,255,255,.24)' : 'rgba(15,23,42,.18)') + ';}'
+        + '.w21-fline-v{position:absolute;top:0;bottom:0;width:1px;border-left:1px dashed ' + (isDark ? 'rgba(255,255,255,.24)' : 'rgba(15,23,42,.18)') + ';}'
         + '.w21-mirror{position:absolute;inset:0;transform:translateZ(-14px);filter:blur(4.5px);opacity:0;pointer-events:none;}'
         /* 工程尺寸标注与引线 */
         + '.w21-marks{position:absolute;inset:0;transform:translateZ(-8px);pointer-events:none;opacity:0;'
-        + 'font:600 9.5px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:rgba(232,242,255,.74);}'
-        + '.w21-m-top{position:absolute;left:0;right:0;top:-22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:4px;}'
+        + 'font:600 9.5px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:' + (isDark ? 'rgba(244,240,232,.74)' : 'var(--wr-ink-sub)') + ';}'
+        + '.w21-m-top{position:absolute;left:0;right:0;top:-22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid ' + (isDark ? 'rgba(255,255,255,.32)' : 'var(--wr-chrome-bd)') + ';padding-bottom:4px;}'
         + '.w21-m-left{position:absolute;left:-98px;top:14px;width:82px;text-align:right;display:flex;flex-direction:column;gap:48px;}'
         + '.w21-m-right{position:absolute;right:-106px;top:18px;width:90px;display:flex;flex-direction:column;gap:56px;}'
         + '.w21-m-right span{position:relative;padding-left:10px;}'
-        + '.w21-m-right span::before{content:"";position:absolute;left:-14px;top:5px;width:18px;height:1px;background:rgba(255,255,255,.42);}'
-        /* 线框主层（置顶 screen 混合，让线框在实屏显影时柔和叠加再淡出，彻底消灭硬切感） */
-        + '.w21-wf{position:absolute;inset:0;transform:translateZ(2px);pointer-events:none;z-index:8;mix-blend-mode:screen;filter:drop-shadow(0 0 6px rgba(255,255,255,.26));}'
+        + '.w21-m-right span::before{content:"";position:absolute;left:-14px;top:5px;width:18px;height:1px;background:' + (isDark ? 'rgba(255,255,255,.38)' : 'var(--wr-chrome-bd)') + ';}'
+        /* 线框主层（深色用 screen、浅色正常正片清晰锐利，彻底适配多风格背景） */
+        + '.w21-wf{position:absolute;inset:0;transform:translateZ(2px);pointer-events:none;z-index:8;' + (isDark ? 'mix-blend-mode:screen;filter:drop-shadow(0 0 6px rgba(255,255,255,.26));' : 'filter:drop-shadow(0 2px 6px rgba(15,23,42,.12));') + '}'
         /* 腾空的厚壁 3D 磨砂玻璃块 */
         + '.w21-gsh{position:absolute;border-radius:8px;background:rgba(0,0,0,.55);filter:blur(12px);transform:translateZ(-13px);opacity:0;pointer-events:none;}'
         + '.w21-gp{position:absolute;transform-style:preserve-3d;opacity:0;pointer-events:none;z-index:10;}'
@@ -3814,15 +3795,16 @@
     ],
     html: function (page, pal) {
       var FW = 660, FH = 412.5;
+      var dk = !!pal.dark;
       var kit = buildWireframeKit(page, FW, FH, {
-        strokeMain: 'rgba(186,232,255,.94)',
-        strokeSub: 'rgba(125,211,252,.58)',
-        strokeDash: 'rgba(165,224,255,.46)',
+        strokeMain: dk ? 'rgba(251,191,36,.92)' : (pal.wireStroke || 'rgba(124,58,237,.78)'),
+        strokeSub: dk ? 'rgba(245,238,224,.56)' : 'rgba(71,85,105,.44)',
+        strokeDash: dk ? 'rgba(245,238,224,.44)' : 'rgba(100,116,139,.38)',
       });
       return ''
         + '<style>'
-        + '.w22-bg{position:absolute;inset:0;background:radial-gradient(ellipse 88% 76% at 48% 28%,#172844 0%,#0b1526 56%,#050912 100%);}'
-        + '.w22-gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.07) 1px,transparent 1px);background-size:36px 36px;opacity:.85;}'
+        + '.w22-bg{position:absolute;inset:0;background:' + pal.stageBg + ';}'
+        + '.w22-gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--wr-grid) 1px,transparent 1px),linear-gradient(90deg,var(--wr-grid) 1px,transparent 1px);background-size:36px 36px;opacity:.85;}'
         + '.w22-scene{position:absolute;inset:0;perspective:1260px;perspective-origin:50% 50%;}'
         + '.w22-stage{position:absolute;left:150px;top:93.75px;width:' + FW + 'px;height:' + FH + 'px;transform-style:preserve-3d;}'
         + '.w22-floor{position:absolute;inset:-120px -190px;transform:translateZ(-14px);pointer-events:none;opacity:0;}'
@@ -3950,27 +3932,25 @@
     ],
     html: function (page, pal) {
       var FW = 660, FH = 412.5;
+      var dk = !!pal.dark;
       var kit = buildWireframeKit(page, FW, FH, {
-        strokeMain: 'rgba(244,248,255,.92)',
-        strokeSub: 'rgba(147,197,253,.72)',
-        strokeDash: 'rgba(167,243,208,.74)',
+        strokeMain: dk ? 'rgba(250,245,235,.92)' : (pal.wireStroke || 'rgba(37,99,235,.78)'),
+        strokeSub: dk ? 'rgba(251,191,36,.72)' : (pal.accent || '#2563EB'),
+        strokeDash: dk ? 'rgba(167,243,208,.74)' : 'rgba(51,65,85,.56)',
       });
-      var isDark = !!page.isDark;
-      var bg = isDark
-        ? 'radial-gradient(ellipse 88% 74% at 50% 24%,#232934 0%,#11151d 54%,#07090d 100%)'
-        : 'radial-gradient(ellipse 88% 74% at 50% 24%,#1e2e40 0%,#101926 54%,#080c13 100%)';
+      var bg = pal.stageBg;
       return ''
         + '<style>'
         + '.w23-scene{position:absolute;inset:0;perspective:1340px;perspective-origin:50% 50%;}'
         + '.w23-stage{position:absolute;left:150px;top:93.75px;width:' + FW + 'px;height:' + FH + 'px;transform-style:preserve-3d;}'
         + '.w23-layer{position:absolute;inset:0;border-radius:14px;pointer-events:none;transform-style:preserve-3d;}'
-        + '.w23-l0{background:rgba(148,184,230,.04);border:1px dashed rgba(255,255,255,.36);'
-        + 'background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;}'
-        + '.w23-l1{background:rgba(125,211,252,.06);border:1.2px solid rgba(147,197,253,.52);box-shadow:0 12px 28px rgba(0,0,0,.28);mix-blend-mode:screen;}'
-        + '.w23-l2{background:rgba(167,243,208,.045);border:1.2px solid rgba(167,243,208,.50);box-shadow:0 16px 34px rgba(0,0,0,.28);mix-blend-mode:screen;}'
-        + '.w23-ltag{position:absolute;right:-94px;padding:4px 8px;border-radius:6px;background:rgba(10,18,30,.86);'
-        + 'border:1px solid rgba(186,230,253,.35);color:#e0f2fe;font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.1em;white-space:nowrap;}'
-        + '.w23-l0 .w23-ltag{top:16px}.w23-l1 .w23-ltag{top:64px;border-color:rgba(147,197,253,.55)}.w23-l2 .w23-ltag{top:112px;border-color:rgba(167,243,208,.55);color:#a7f3d0}'
+        + '.w23-l0{background:' + (dk ? 'rgba(255,255,255,.03)' : 'rgba(255,255,255,.45)') + ';border:1px dashed ' + (dk ? 'rgba(255,255,255,.32)' : 'rgba(15,23,42,.26)') + ';'
+        + 'background-image:linear-gradient(var(--wr-grid) 1px,transparent 1px),linear-gradient(90deg,var(--wr-grid) 1px,transparent 1px);background-size:32px 32px;}'
+        + '.w23-l1{background:' + (dk ? 'rgba(251,191,36,.06)' : 'rgba(255,255,255,.55)') + ';border:1.2px solid ' + (pal.slabBorder || 'rgba(37,99,235,.45)') + ';box-shadow:0 12px 28px rgba(0,0,0,' + (dk ? '.28' : '.10') + ');' + (dk ? 'mix-blend-mode:screen;' : '') + '}'
+        + '.w23-l2{background:' + (dk ? 'rgba(244,244,245,.045)' : 'rgba(255,255,255,.45)') + ';border:1.2px solid ' + (dk ? 'rgba(251,191,36,.48)' : 'rgba(15,23,42,.24)') + ';box-shadow:0 16px 34px rgba(0,0,0,' + (dk ? '.28' : '.08') + ');' + (dk ? 'mix-blend-mode:screen;' : '') + '}'
+        + '.w23-ltag{position:absolute;right:-94px;padding:4px 8px;border-radius:6px;background:var(--wr-pill-bg);'
+        + 'border:1px solid var(--wr-pill-bd);color:var(--wr-ink);font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.1em;white-space:nowrap;}'
+        + '.w23-l0 .w23-ltag{top:16px}.w23-l1 .w23-ltag{top:64px}.w23-l2 .w23-ltag{top:112px}'
         + '.w23-slab{position:absolute;inset:-4px;border-radius:16px;padding:4px;box-sizing:border-box;background:' + kit.bezelCol + ';'
         + 'box-shadow:0 28px 66px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.42);opacity:0;transform:translateZ(0px);}'
         + '.w23-scr{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:var(--wr-page-bg);}'
@@ -4287,23 +4267,47 @@
     }
   };
 
+  /* 精选 16 式高质感网页展示动效（剔除 9 个重复/过时深蓝套路，每式分配专属视觉世界） */
+  var CURATED_WEB_THEMES = {
+    'url-pill-unfold':          'cream',
+    'oblique-rise-flatten':     'studio',
+    'slice-curtain-assemble':   'sunset',
+    'isometric-layer-fanout':   'aurora',
+    'cam-refocus-swing':        'mint',
+    'cam-macro-dolly-glide':    'cream',
+    'cam-magnifier-roi-lift':   'studio',
+    'decon-skeleton-then-type': 'bauhaus',
+    'decon-magnetic-puzzle':    'sunset',
+    'decon-layer-compose':      'mint',
+    'creative-origami-unfold':  'cream',
+    'creative-macbook-studio':  'studio',
+    'creative-liquid-refract':  'aurora',
+    'willphan-wireframe-reveal':'studio',
+    'wireframe-blueprint-wipe': 'aurora',
+    'wireframe-exploded-layers':'graphite',
+  };
   var EFFECTS = [
-    effect01, effect02, effect03, effect04, effect05,
-    effect06, effect07, effect08, effect09, effect10,
-    effect11, effect12, effect13, effect14, effect15,
-    effect16, effect17, effect18, effect19, effect20,
-    effect21, effect22, effect23, effect24, effect25
+    effect01, effect02, effect03, effect04,
+    effect06, effect07, effect09,
+    effect12, effect13, effect14,
+    effect16, effect19, effect20,
+    effect21, effect22, effect23
   ];
+  for (var ei = 0; ei < EFFECTS.length; ei++) {
+    EFFECTS[ei].index = (ei + 1 < 10 ? '0' : '') + (ei + 1);
+    EFFECTS[ei].defaultTheme = CURATED_WEB_THEMES[EFFECTS[ei].id] || 'cream';
+  }
 
   /* 挂载任意动效到目标容器（自动等比适配容器尺寸，支持 seek / rebind） */
   function mountEffect(container, effect, page, options) {
     options = options || {};
     var stageMode = options.stageMode || 'auto';
-    var pal = getPalette(page, stageMode);
+    var pal = getPalette(page, stageMode, effect);
 
     container.innerHTML = '';
     var root = document.createElement('div');
     root.className = 'wr-root';
+    if (global.HaloStageThemes) global.HaloStageThemes.applyVars(root, pal);
     root.style.setProperty('--wr-accent', pal.accent);
     root.style.setProperty('--wr-grid', pal.gridLine);
     root.style.setProperty('--wr-dot', pal.dotColor);
@@ -4319,7 +4323,12 @@
     root.style.setProperty('--wr-shadow', pal.cardShadow);
     root.style.setProperty('--wr-page-bg', pal.pageBg);
 
-    root.innerHTML = '<style>' + SHARED_CSS + '</style>' + effect.html(page, pal);
+    var atmoCss = global.HaloStageThemes ? global.HaloStageThemes.getBackdropCss() : '';
+    root.innerHTML = '<style>' + SHARED_CSS + '\n' + atmoCss + '</style>' + effect.html(page, pal);
+    if (global.HaloStageThemes) {
+      var bgEl = root.querySelector('.wr-bg, .w22-bg');
+      if (bgEl) bgEl.insertAdjacentHTML('afterbegin', global.HaloStageThemes.buildBackdropHtml(pal));
+    }
     if (options.transparent) root.classList.add('wr-alpha');
     container.appendChild(root);
 

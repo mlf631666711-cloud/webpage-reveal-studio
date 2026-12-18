@@ -135,25 +135,19 @@
     return { w: Math.round(w), h: Math.round(h) };
   }
 
-  function getPalette(oa, stageMode) {
-    var light = stageMode === 'light';
-    var acc = (oa && oa.accent) || '#28d2a0';
-    if (light) {
-      return {
-        dark: false, accent: acc,
-        bg: 'radial-gradient(ellipse 86% 74% at 50% 38%, #f6fbfa 0%, #e5efec 62%, #d5e3df 100%)',
-        gridLine: 'rgba(12,66,58,.055)',
-        ink: '#0d2624', inkSub: 'rgba(18,54,50,.72)',
-        pillBg: 'rgba(255,255,255,.84)', pillBd: 'rgba(14,104,88,.22)',
-      };
-    }
-    return {
-      dark: true, accent: acc,
-      bg: 'radial-gradient(ellipse 84% 72% at 50% 34%, #15232c 0%, #0a1016 58%, #04070a 100%)',
-      gridLine: 'rgba(110,232,205,.048)',
-      ink: '#f1faf7', inkSub: 'rgba(210,240,232,.72)',
-      pillBg: 'rgba(10,24,30,.82)', pillBd: 'rgba(100,238,208,.28)',
-    };
+  function getPalette(oa, stageMode, effect) {
+    var fallback = (effect && effect.defaultTheme) || 'cream';
+    var customAcc = (oa && oa.accent) || '#0D9488';
+    var th = global.HaloStageThemes
+      ? global.HaloStageThemes.resolve(stageMode, fallback, customAcc)
+      : {
+          id: 'cream', dark: false, accent: '#D97706',
+          bg: 'linear-gradient(150deg,#FBF6ED 0%,#F4E9D8 55%,#EFE0CA 100%)',
+          gridLine: 'rgba(120,86,48,.08)', dotColor: 'rgba(138,96,52,.20)',
+          ink: '#231A12', inkSub: '#5C4A38',
+          pillBg: 'rgba(255,252,246,.92)', pillBorder: 'rgba(148,106,62,.20)',
+        };
+    return Object.assign({}, th, { pillBd: th.pillBorder || 'rgba(15,23,42,.14)' });
   }
 
   function boxStyle(b) {
@@ -1201,7 +1195,7 @@
     en: 'Pop Circle Iris MG Wipe',
     tag: 'MG 圆形虹膜',
     dur: 8.0,
-    rest: 4.82,
+    rest: 6.85,
     summary: '明快波普几何 MG 风格：中心圆环虹膜炸开弹出图 1，动态波普箭头指引点击「私信」，点击瞬间双层青蓝圆环虹膜径向切镜进入图 2 键入关键词，尾段回正并弹出圆标角框。',
     refs: ['圆形虹膜开合', '波普指向箭头', '双环径向切镜', 'MG 角框定格'],
     beats: [
@@ -1403,34 +1397,40 @@
       var l1 = Math.round((vw - f1.w) / 2), t1 = Math.round((vh - f1.h) / 2);
       var l2 = Math.round((vw - f2.w) / 2), t2 = Math.round((vh - f2.h) / 2);
 
-      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.48"></div>'
-        + '<div style="position:absolute;left:-80px;top:-60px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.18),transparent 70%)"></div></div>'
+      var dk = !!pal.dark;
+      var cardBg = dk ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.78)';
+      var cardBd = dk ? 'rgba(255,255,255,.12)' : 'rgba(15,23,42,.10)';
+      var chkBg = dk ? 'rgba(255,255,255,.10)' : 'rgba(15,23,42,.08)';
+      var vpBg = dk ? 'rgba(20,19,18,.78)' : 'rgba(255,255,255,.68)';
+      var vpBd = dk ? 'rgba(255,255,255,.16)' : 'rgba(15,23,42,.12)';
+      var kickerBg = dk ? 'rgba(245,158,11,.18)' : (pal.accentSoft || 'rgba(217,119,6,.15)');
+      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.48"></div></div>'
         + '<div class="oa-scene">'
         /* 左侧 MG 教学排版列 (left: 38, width: 386) */
         + '  <div class="oa07-left" style="position:absolute;left:38px;top:52px;width:386px;z-index:20">'
-        + '    <div class="oa07-kicker oa-mono" style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.4);color:#5eead4;font-size:11px;font-weight:700;letter-spacing:.1em;opacity:0">HOW TO GET · 3 STEPS</div>'
-        + '    <div class="oa07-title" style="margin-top:14px;font-size:32px;font-weight:850;line-height:1.22;color:#f8fafc;letter-spacing:-.5px;opacity:0">三步领取资料<br><span style="color:#34d399">' + esc(cfg.accountName) + '</span></div>'
+        + '    <div class="oa07-kicker oa-mono" style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:' + kickerBg + ';border:1px solid ' + pal.pillBd + ';color:' + pal.accent + ';font-size:11px;font-weight:750;letter-spacing:.1em;opacity:0">HOW TO GET · 3 STEPS</div>'
+        + '    <div class="oa07-title" style="margin-top:14px;font-size:32px;font-weight:850;line-height:1.22;color:' + pal.ink + ';letter-spacing:-.5px;opacity:0">三步领取资料<br><span style="color:' + pal.accent + '">' + esc(cfg.accountName) + '</span></div>'
         + '    <div style="margin-top:26px;display:flex;flex-direction:column;gap:12px">'
-        + '      <div class="oa07-row" data-si="0" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);opacity:0">'
-        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.10);color:#94a3b8;flex:none">1</span>'
-        + '        <div><div style="font-size:14px;font-weight:700;color:#f1f5f9">搜索关注公众号</div><div style="font-size:11.5px;color:#94a3b8;margin-top:1px">' + esc(cfg.accountName) + '</div></div>'
+        + '      <div class="oa07-row" data-si="0" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:' + cardBg + ';border:1.5px solid ' + cardBd + ';opacity:0">'
+        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:' + chkBg + ';color:' + pal.inkSub + ';flex:none">1</span>'
+        + '        <div><div style="font-size:14px;font-weight:750;color:' + pal.ink + '">搜索关注公众号</div><div style="font-size:11.5px;color:' + pal.inkSub + ';margin-top:1px">' + esc(cfg.accountName) + '</div></div>'
         + '      </div>'
-        + '      <div class="oa07-row" data-si="1" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);opacity:0">'
-        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.10);color:#94a3b8;flex:none">2</span>'
-        + '        <div><div style="font-size:14px;font-weight:700;color:#f1f5f9">点击主页「私信」按键</div><div style="font-size:11.5px;color:#94a3b8;margin-top:1px">进入公众号对话窗口</div></div>'
+        + '      <div class="oa07-row" data-si="1" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:' + cardBg + ';border:1.5px solid ' + cardBd + ';opacity:0">'
+        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:' + chkBg + ';color:' + pal.inkSub + ';flex:none">2</span>'
+        + '        <div><div style="font-size:14px;font-weight:750;color:' + pal.ink + '">点击主页「私信」按键</div><div style="font-size:11.5px;color:' + pal.inkSub + ';margin-top:1px">进入公众号对话窗口</div></div>'
         + '      </div>'
-        + '      <div class="oa07-row" data-si="2" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.10);opacity:0">'
-        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.10);color:#94a3b8;flex:none">3</span>'
-        + '        <div><div style="font-size:14px;font-weight:700;color:#f1f5f9">回复关键词：' + esc(cfg.keyword) + '</div><div style="font-size:11.5px;color:#94a3b8;margin-top:1px">' + esc(cfg.replyNote) + '</div></div>'
+        + '      <div class="oa07-row" data-si="2" style="display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:' + cardBg + ';border:1.5px solid ' + cardBd + ';opacity:0">'
+        + '        <span class="oa07-chk" style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:' + chkBg + ';color:' + pal.inkSub + ';flex:none">3</span>'
+        + '        <div><div style="font-size:14px;font-weight:750;color:' + pal.ink + '">回复关键词：' + esc(cfg.keyword) + '</div><div style="font-size:11.5px;color:' + pal.inkSub + ';margin-top:1px">' + esc(cfg.replyNote) + '</div></div>'
         + '      </div>'
         + '    </div>'
-        + '    <div class="oa07-kwbox" style="margin-top:18px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 30px rgba(16,185,129,.35);opacity:0">'
-        + '      <div><div style="font-size:10.5px;opacity:.85;letter-spacing:.08em">回复口令</div><div style="font-size:18px;font-weight:850;letter-spacing:.3px">' + esc(cfg.keyword) + '</div></div>'
+        + '    <div class="oa07-kwbox" style="margin-top:18px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,' + pal.accent + ',' + (pal.accent2 || '#059669') + ');color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 30px ' + (pal.accentGlow || 'rgba(16,185,129,.35)') + ';opacity:0">'
+        + '      <div><div style="font-size:10.5px;opacity:.88;letter-spacing:.08em">回复口令</div><div style="font-size:18px;font-weight:850;letter-spacing:.3px">' + esc(cfg.keyword) + '</div></div>'
         + '      <span style="padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11.5px;font-weight:700">✓ 秒回</span>'
         + '    </div>'
         + '  </div>'
         /* 右侧高清 MG 视窗容器 */
-        + '  <div class="oa07-vp" style="position:absolute;left:454px;top:44px;width:' + vw + 'px;height:' + vh + 'px;border-radius:22px;overflow:hidden;background:rgba(12,24,28,.72);border:1.5px solid rgba(94,234,212,.28);box-shadow:0 26px 68px rgba(0,0,0,.55)">'
+        + '  <div class="oa07-vp" style="position:absolute;left:454px;top:44px;width:' + vw + 'px;height:' + vh + 'px;border-radius:22px;overflow:hidden;background:' + vpBg + ';border:1.5px solid ' + vpBd + ';box-shadow:' + (pal.cardShadow || '0 26px 68px rgba(0,0,0,.22)') + '">'
         + '    <div class="oa-cam oa07-cam1" style="width:' + vw + 'px;height:' + vh + 'px">'
         + '      <div class="oa-card oa07-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '        <div class="oa-face">'
@@ -1479,7 +1479,9 @@
       r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
       r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
-    tick: function (r, t) {
+    tick: function (r, t, ctx) {
+      var dk7 = !!(ctx && ctx.palette && ctx.palette.dark);
+      var acc7 = (ctx && ctx.palette && ctx.palette.accent) || '#D97706';
       // 左侧大字 + 3 步清单交错弹入
       var kIn = seg(t, 0.0, 0.48, E.outQuart);
       r._kicker.style.opacity = kIn.toFixed(3);
@@ -1492,7 +1494,7 @@
       r._vp.style.opacity = seg(t, 0.12, 0.45, E.outCubic).toFixed(3);
       r._vp.style.transform = 'translateY(' + lerp(40, 0, clamp(vpIn, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.92, 1.0, clamp(vpIn, 0, 1.04)).toFixed(4) + ')';
 
-      // 三步状态机（实时打钩）
+      // 三步状态机（实时打钩，自适应深浅多风格主题）
       var activeStep = t < 2.15 ? 0 : (t < 4.75 ? 1 : (t < 6.5 ? 2 : 3));
       for (var i = 0; i < r._rows.length; i++) {
         var rp = seg(t, 0.30 + i * 0.16, 0.78 + i * 0.16, E.outBack);
@@ -1500,11 +1502,12 @@
         var done = i < activeStep;
         var cur = i === activeStep;
         r._rows[i].style.transform = 'translateX(' + (lerp(-28, 0, clamp(rp, 0, 1.05)) + (cur ? 6 : 0)).toFixed(1) + 'px)';
-        r._rows[i].style.borderColor = cur ? '#34d399' : (done ? 'rgba(52,211,153,.45)' : 'rgba(255,255,255,.10)');
-        r._rows[i].style.background = cur ? 'rgba(16,185,129,.18)' : (done ? 'rgba(16,185,129,.08)' : 'rgba(255,255,255,.04)');
+        r._rows[i].style.borderColor = cur ? acc7 : (done ? (dk7 ? 'rgba(245,158,11,.42)' : 'rgba(15,23,42,.18)') : (dk7 ? 'rgba(255,255,255,.10)' : 'rgba(15,23,42,.08)'));
+        r._rows[i].style.background = cur ? (dk7 ? 'rgba(245,158,11,.16)' : '#ffffff') : (done ? (dk7 ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,.82)') : (dk7 ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.54)'));
+        r._rows[i].style.boxShadow = cur && !dk7 ? '0 10px 24px rgba(15,23,42,.08)' : 'none';
         r._chks[i].textContent = done ? '✓' : String(i + 1);
-        r._chks[i].style.background = (done || cur) ? '#10b981' : 'rgba(255,255,255,.10)';
-        r._chks[i].style.color = (done || cur) ? '#042019' : '#94a3b8';
+        r._chks[i].style.background = (done || cur) ? acc7 : (dk7 ? 'rgba(255,255,255,.10)' : 'rgba(15,23,42,.08)');
+        r._chks[i].style.color = (done || cur) ? '#ffffff' : (dk7 ? '#94a3b8' : '#64748b');
       }
 
       // 关键词高光底卡（4.8s 随图 2 弹入）
@@ -1587,8 +1590,7 @@
           + '</div>';
       }).join('');
 
-      return '<div class="oa-bg" style="background:radial-gradient(ellipse 86% 78% at 50% 48%,#13262b 0%,#0a1518 76%,#060d10 100%)">'
-        + '<div class="oa-grid" style="opacity:.38"></div></div>'
+      return '<div class="oa-bg"><div class="oa-grid" style="opacity:.38"></div></div>'
         + '<div class="oa-scene">'
         /* 整个牌桌摄像机容器 */
         + '  <div class="oa-cam oa08-cam">'
@@ -1938,19 +1940,23 @@
         sparksHtml += '<i class="oa10-spk" style="position:absolute;left:50%;top:50%;width:4px;height:16px;margin:-8px 0 0 -2px;border-radius:99px;background:' + (s % 2 === 0 ? '#f4f1ea' : '#10b981') + ';transform:rotate(' + ang + 'deg) translateY(-250px);opacity:0"></i>';
       }
 
+      var dk10 = !!pal.dark;
+      var xCol = dk10 ? 'rgba(244,241,234,.42)' : 'rgba(24,24,27,.26)';
+      var lineTrack = dk10 ? 'rgba(255,255,255,.18)' : 'rgba(24,24,27,.14)';
+      var lineFill = dk10 ? '#f4f1ea' : (pal.ink || '#18181b');
       return '<div class="oa-bg"><div class="oa-grid" style="opacity:.38"></div></div>'
         + '<div class="oa-scene">'
         /* 四角极简细十字装饰 */
-        + '  <div class="oa10-x1" style="position:absolute;left:76px;top:70px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
-        + '  <div class="oa10-x2" style="position:absolute;right:76px;top:70px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
-        + '  <div class="oa10-x3" style="position:absolute;left:76px;bottom:100px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
-        + '  <div class="oa10-x4" style="position:absolute;right:76px;bottom:100px;font-size:22px;font-weight:700;color:rgba(244,241,234,.42);pointer-events:none">+</div>'
+        + '  <div class="oa10-x1" style="position:absolute;left:76px;top:70px;font-size:22px;font-weight:700;color:' + xCol + ';pointer-events:none">+</div>'
+        + '  <div class="oa10-x2" style="position:absolute;right:76px;top:70px;font-size:22px;font-weight:700;color:' + xCol + ';pointer-events:none">+</div>'
+        + '  <div class="oa10-x3" style="position:absolute;left:76px;bottom:100px;font-size:22px;font-weight:700;color:' + xCol + ';pointer-events:none">+</div>'
+        + '  <div class="oa10-x4" style="position:absolute;right:76px;bottom:100px;font-size:22px;font-weight:700;color:' + xCol + ';pointer-events:none">+</div>'
         /* 尾段放射刻度层 */
         + '  <div style="position:absolute;inset:0;pointer-events:none;z-index:26">' + sparksHtml + '</div>'
         /* 图 1 */
         + '  <div class="oa-cam oa10-cam1">'
         + '    <div class="oa-card oa10-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
-        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14)">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.18)">'
         + '        <img src="' + cfg.img1 + '" alt="">'
         + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
@@ -1961,18 +1967,18 @@
         /* 图 2 */
         + '  <div class="oa-cam oa10-cam2" style="display:none">'
         + '    <div class="oa-card oa10-c2" style="left:' + l2 + 'px;top:' + t2 + 'px;width:' + f2.w + 'px;height:' + f2.h + 'px">'
-        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.16)">'
+        + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.18)">'
         + '        <img src="' + cfg.img2 + '" alt="">'
         + chatOverlaysHtml(cfg, f2.w)
         + '      </div>'
         + '    </div>'
         + '  </div>'
-        /* 底部去 AI 味极简步骤指示器（无黑框、无发光边框、无彩虹渐变） */
+        /* 底部去 AI 味极简步骤指示器（自适应深浅主题，无发光边框、无彩虹渐变） */
         + '  <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:34;pointer-events:none">'
         + '    <div class="oa10-st" data-s="0" style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;transition:none"><i class="oa10-dot" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800">1</i><span>搜「' + esc(cfg.accountName) + '」</span></div>'
-        + '    <div style="width:28px;height:1.5px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden"><i class="oa10-l1" style="display:block;height:100%;width:0%;background:#f4f1ea"></i></div>'
+        + '    <div style="width:28px;height:1.5px;background:' + lineTrack + ';border-radius:2px;overflow:hidden"><i class="oa10-l1" style="display:block;height:100%;width:0%;background:' + lineFill + '"></i></div>'
         + '    <div class="oa10-st" data-s="1" style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;transition:none"><i class="oa10-dot" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800">2</i><span>点击私信</span></div>'
-        + '    <div style="width:28px;height:1.5px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden"><i class="oa10-l2" style="display:block;height:100%;width:0%;background:#f4f1ea"></i></div>'
+        + '    <div style="width:28px;height:1.5px;background:' + lineTrack + ';border-radius:2px;overflow:hidden"><i class="oa10-l2" style="display:block;height:100%;width:0%;background:' + lineFill + '"></i></div>'
         + '    <div class="oa10-st" data-s="2" style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;transition:none"><i class="oa10-dot" style="width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800">3</i><span>发「' + esc(cfg.keyword) + '」</span></div>'
         + '  </div>'
         /* 四柱阶梯波浪色块幕布 */
@@ -2006,7 +2012,7 @@
       r._inX = parseFloat(r._c2.style.left) + parseFloat(r._c2.style.width) * ipt.nx;
       r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
-    tick: function (r, t) {
+    tick: function (r, t, ctx) {
       for (var xi = 0; xi < 4; xi++) {
         r._xs[xi].style.transform = 'rotate(' + ((xi % 2 === 0 ? 1 : -1) * t * 38).toFixed(1) + 'deg)';
       }
@@ -2016,33 +2022,34 @@
       var allDone = t >= 6.55;
       r._l1.style.width = (seg(t, 1.9, 2.5, E.outCubic) * 100).toFixed(0) + '%';
       r._l2.style.width = (seg(t, 4.5, 5.1, E.outCubic) * 100).toFixed(0) + '%';
+      var isDkStep = !!(ctx && ctx.palette && ctx.palette.dark);
       for (var si = 0; si < 3; si++) {
         var st = r._sts[si], dt = r._dots[si];
         var isDone = allDone ? (si < 2) : (si < curStep);
         var isCur = allDone ? (si === 2) : (si === curStep);
         if (isCur) {
-          st.style.background = '#f8f7f3';
-          st.style.color = '#111827';
-          st.style.boxShadow = '0 8px 20px rgba(0,0,0,.32)';
+          st.style.background = isDkStep ? '#f8f7f3' : '#18181b';
+          st.style.color = isDkStep ? '#111827' : '#ffffff';
+          st.style.boxShadow = isDkStep ? '0 8px 20px rgba(0,0,0,.32)' : '0 10px 22px rgba(24,24,27,.18)';
           st.style.transform = 'scale(1.04)';
-          dt.style.background = allDone ? '#10b981' : '#111827';
-          dt.style.color = '#ffffff';
+          dt.style.background = allDone ? '#10b981' : (isDkStep ? '#111827' : '#ffffff');
+          dt.style.color = allDone ? '#ffffff' : (isDkStep ? '#ffffff' : '#18181b');
           dt.textContent = allDone ? '✓' : String(si + 1);
         } else if (isDone) {
-          st.style.background = 'rgba(255,255,255,.08)';
-          st.style.color = 'rgba(241,245,249,.82)';
+          st.style.background = isDkStep ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.72)';
+          st.style.color = isDkStep ? 'rgba(241,245,249,.82)' : '#18181b';
           st.style.boxShadow = 'none';
           st.style.transform = 'scale(1)';
           dt.style.background = '#10b981';
-          dt.style.color = '#052e23';
+          dt.style.color = '#ffffff';
           dt.textContent = '✓';
         } else {
-          st.style.background = 'transparent';
-          st.style.color = 'rgba(226,232,240,.38)';
+          st.style.background = isDkStep ? 'transparent' : 'rgba(255,255,255,.42)';
+          st.style.color = isDkStep ? 'rgba(226,232,240,.38)' : 'rgba(24,24,27,.46)';
           st.style.boxShadow = 'none';
           st.style.transform = 'scale(1)';
-          dt.style.background = 'rgba(255,255,255,.12)';
-          dt.style.color = 'rgba(226,232,240,.55)';
+          dt.style.background = isDkStep ? 'rgba(255,255,255,.12)' : 'rgba(24,24,27,.10)';
+          dt.style.color = isDkStep ? 'rgba(226,232,240,.55)' : 'rgba(24,24,27,.55)';
           dt.textContent = String(si + 1);
         }
       }
@@ -2104,24 +2111,45 @@
     },
   };
 
-  var OA_EFFECTS = [oa01, oa02, oa03, oa04, oa05, oa06, oa07, oa08, oa09, oa10];
+  /* 精选 8 套高转化公众号回复模板（6 套明亮 MG 展示置前 + 2 套线框/双屏经典，剔除 2 套暗蓝冗余模板） */
+  var CURATED_OA_THEMES = {
+    'oa-mg-guide':           'mint',
+    'oa-mg-circle-wipe':     'sunset',
+    'oa-mg-editorial-split': 'cream',
+    'oa-mg-kinetic-tape':    'bauhaus',
+    'oa-mg-phone-frame':     'aurora',
+    'oa-mg-grid-pop':        'cream',
+    'oa-wireframe-dm':       'studio',
+    'oa-dual-split':         'graphite',
+  };
+  var OA_EFFECTS = [oa02, oa06, oa07, oa08, oa09, oa10, oa01, oa03];
+  for (var oi = 0; oi < OA_EFFECTS.length; oi++) {
+    OA_EFFECTS[oi].index = (oi + 1 < 10 ? '0' : '') + (oi + 1);
+    OA_EFFECTS[oi].defaultTheme = CURATED_OA_THEMES[OA_EFFECTS[oi].id] || 'cream';
+  }
 
   function mountEffect(container, effect, oaData, options) {
     options = options || {};
     var stageMode = options.stageMode || 'auto';
     var cfg = normCfg(oaData);
-    var pal = getPalette(cfg, stageMode);
+    var pal = getPalette(cfg, stageMode, effect);
 
     container.innerHTML = '';
     var root = document.createElement('div');
     root.className = 'oa-root';
+    if (global.HaloStageThemes) global.HaloStageThemes.applyVars(root, pal);
     root.style.setProperty('--oa-accent', pal.accent);
     root.style.setProperty('--oa-bg', pal.bg);
     root.style.setProperty('--oa-grid', pal.gridLine);
     root.style.setProperty('--oa-ink', pal.ink);
     root.style.setProperty('--oa-ink-sub', pal.inkSub);
 
-    root.innerHTML = '<style>' + SHARED_CSS + '</style>' + effect.html(cfg, pal);
+    var atmoCss = global.HaloStageThemes ? global.HaloStageThemes.getBackdropCss() : '';
+    root.innerHTML = '<style>' + SHARED_CSS + '\n' + atmoCss + '</style>' + effect.html(cfg, pal);
+    if (global.HaloStageThemes) {
+      var bgEl = root.querySelector('.oa-bg');
+      if (bgEl) bgEl.insertAdjacentHTML('afterbegin', global.HaloStageThemes.buildBackdropHtml(pal));
+    }
     if (options.transparent) root.classList.add('wr-alpha');
     container.appendChild(root);
 

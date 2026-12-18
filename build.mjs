@@ -55,12 +55,14 @@ function loadDefaultOAData() {
 
 export function buildShowcase(payload, options = {}) {
   const tplPath = path.join(__dirname, 'src', 'studio-template.html');
+  const themesPath = path.join(__dirname, 'src', 'stage-themes.js');
   const enginePath = path.join(__dirname, 'src', 'animations.js');
   const imgParserPath = path.join(__dirname, 'src', 'image-parser.js');
   const imgEnginePath = path.join(__dirname, 'src', 'image-animations.js');
   const oaEnginePath = path.join(__dirname, 'src', 'oa-templates.js');
 
   const tpl = fs.readFileSync(tplPath, 'utf8');
+  const themesJs = fs.existsSync(themesPath) ? fs.readFileSync(themesPath, 'utf8') : '';
   const engineJs = fs.readFileSync(enginePath, 'utf8');
   const imgParserJs = fs.existsSync(imgParserPath) ? fs.readFileSync(imgParserPath, 'utf8') : '';
   const imgEngineJs = fs.existsSync(imgEnginePath) ? fs.readFileSync(imgEnginePath, 'utf8') : '';
@@ -72,6 +74,7 @@ export function buildShowcase(payload, options = {}) {
   const safeOAJson = JSON.stringify(defaultOA || {}).replace(/<\/script>/gi, '<\\/script>');
 
   let html = tpl
+    .replace('/*__STAGE_THEMES_JS__*/', () => themesJs)
     .replace('/*__ANIMATIONS_JS__*/', () => engineJs)
     .replace('/*__IMAGE_PARSER_JS__*/', () => imgParserJs)
     .replace('/*__IMAGE_ANIMATIONS_JS__*/', () => imgEngineJs)

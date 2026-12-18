@@ -14,36 +14,36 @@
    3. 1px 顶部内高光 + 两段冷青投影 + 深墨绿反色检视卡 (#0E2A2E) 压住画面重心
    ========================================================================== */
 :root{
-  --ink:#0E2328;
-  --ink2:#334B51;
-  --ink3:#4A6167;
-  --teal:#0B6A5B;
-  --teal-hi:#14947E;
-  --teal-l:#4FBFA6;
-  --amber:#A6501F;
-  --amber-l:#D98A52;
-  --dark:#0E2A2E;
+  --ink:#1C1917;
+  --ink2:#44403C;
+  --ink3:#78716C;
+  --teal:#0F766E;
+  --teal-hi:#149488;
+  --teal-l:#2DD4BF;
+  --amber:#C25E28;
+  --amber-l:#E69A5E;
+  --dark:#1C1B1A;
 
   --page-bg:
-    radial-gradient(1100px 760px at 14% 4%, #EDF7F5 0%, rgba(237,247,245,0) 62%),
-    radial-gradient(940px 720px at 90% 8%, #DCE9F6 0%, rgba(220,233,246,0) 64%),
-    radial-gradient(1000px 760px at 66% 100%, #F2E6D2 0%, rgba(242,230,210,0) 60%),
-    linear-gradient(158deg,#E6EEEF 0%,#D7E2E5 54%,#DBE4DF 100%);
-  --grid-c:rgba(14,35,40,.042);
+    radial-gradient(1100px 760px at 14% 4%, #FFFBF4 0%, rgba(255,251,244,0) 62%),
+    radial-gradient(940px 720px at 90% 8%, #F0EAFF 0%, rgba(240,234,255,0) 64%),
+    radial-gradient(1000px 760px at 64% 100%, #FCE8D5 0%, rgba(252,232,213,0) 60%),
+    linear-gradient(156deg,#F7F4EE 0%,#F0ECE6 52%,#EDEAF3 100%);
+  --grid-c:rgba(28,25,23,.038);
 
-  --g-board:linear-gradient(166deg,rgba(255,255,255,.54) 0%,rgba(255,255,255,.28) 48%,rgba(255,255,255,.38) 100%);
-  --g-panel:linear-gradient(166deg,rgba(255,255,255,.70) 0%,rgba(255,255,255,.48) 52%,rgba(255,255,255,.58) 100%);
-  --g-chip:linear-gradient(168deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.80) 100%);
-  --g-bd:rgba(255,255,255,.68);
-  --g-bd-strong:rgba(255,255,255,.95);
-  --g-inset:inset 0 1px 0 rgba(255,255,255,.94), inset 0 -1px 0 rgba(255,255,255,.32);
-  --g-sh:0 2px 8px rgba(12,36,42,.06), 0 18px 44px rgba(12,36,42,.11), 0 36px 80px rgba(12,36,42,.07);
-  --g-sh-sm:0 2px 6px rgba(12,36,42,.06), 0 10px 24px rgba(12,36,42,.10);
-  --g-in-bg:rgba(255,255,255,.68);
-  --g-in-sh:inset 0 2px 6px rgba(12,36,42,.09);
-  --line-soft:rgba(14,35,40,.10);
-  --pill-bg:linear-gradient(170deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.88) 100%);
-  --pill-sh:inset 0 1px 0 #fff, 0 2px 6px rgba(12,36,42,.06), 0 10px 22px rgba(12,36,42,.15);
+  --g-board:linear-gradient(166deg,rgba(255,255,255,.64) 0%,rgba(255,255,255,.38) 48%,rgba(255,255,255,.48) 100%);
+  --g-panel:linear-gradient(166deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.56) 52%,rgba(255,255,255,.66) 100%);
+  --g-chip:linear-gradient(168deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.84) 100%);
+  --g-bd:rgba(255,255,255,.74);
+  --g-bd-strong:rgba(255,255,255,.96);
+  --g-inset:inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.36);
+  --g-sh:0 2px 8px rgba(28,25,23,.05), 0 18px 44px rgba(28,25,23,.09), 0 36px 80px rgba(28,25,23,.05);
+  --g-sh-sm:0 2px 6px rgba(28,25,23,.05), 0 10px 24px rgba(28,25,23,.08);
+  --g-in-bg:rgba(255,255,255,.76);
+  --g-in-sh:inset 0 2px 6px rgba(28,25,23,.07);
+  --line-soft:rgba(28,25,23,.09);
+  --pill-bg:linear-gradient(170deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.90) 100%);
+  --pill-sh:inset 0 1px 0 #fff, 0 2px 6px rgba(28,25,23,.05), 0 10px 22px rgba(28,25,23,.12);
 
   --r-xl:34px;
   --r-lg:26px;
@@ -53,33 +53,33 @@
   --spring:cubic-bezier(.22,1.18,.36,1);
 }
 
-/* 夜场深青液态玻璃（VS-10D 切换态） */
+/* 质感碳黑夜场模式（零发蓝，中性高定石墨） */
 body.night{
-  --ink:#EAF6F3;
-  --ink2:#A8C9C4;
-  --ink3:#729894;
-  --teal:#4FBFA6;
-  --teal-hi:#67D6BC;
+  --ink:#FAFAF9;
+  --ink2:#D6D3D1;
+  --ink3:#A8A29E;
+  --teal:#F59E0B;
+  --teal-hi:#FBBF24;
   --page-bg:
-    radial-gradient(960px 680px at 18% 0%, rgba(51,75,81,.72) 0%, rgba(14,35,40,0) 64%),
-    radial-gradient(820px 640px at 88% 12%, rgba(11,106,91,.36) 0%, rgba(11,106,91,0) 66%),
-    radial-gradient(880px 640px at 56% 100%, rgba(166,80,31,.20) 0%, rgba(166,80,31,0) 62%),
-    linear-gradient(160deg,#0E2328 0%,#09191D 56%,#061114 100%);
-  --grid-c:rgba(159,196,192,.055);
+    radial-gradient(960px 680px at 18% 0%, rgba(68,64,60,.45) 0%, rgba(20,20,22,0) 64%),
+    radial-gradient(820px 640px at 88% 12%, rgba(217,119,6,.16) 0%, rgba(217,119,6,0) 66%),
+    radial-gradient(880px 640px at 56% 100%, rgba(168,85,247,.12) 0%, rgba(168,85,247,0) 62%),
+    linear-gradient(160deg,#18181B 0%,#111113 56%,#09090B 100%);
+  --grid-c:rgba(250,245,235,.045);
 
-  --g-board:linear-gradient(166deg,rgba(36,62,68,.46) 0%,rgba(16,38,43,.34) 52%,rgba(22,48,54,.42) 100%);
-  --g-panel:linear-gradient(166deg,rgba(46,76,82,.56) 0%,rgba(20,45,50,.48) 54%,rgba(28,58,64,.52) 100%);
-  --g-chip:linear-gradient(168deg,rgba(56,92,98,.84) 0%,rgba(26,56,62,.82) 100%);
-  --g-bd:rgba(159,196,192,.22);
-  --g-bd-strong:rgba(159,196,192,.36);
-  --g-inset:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.25);
-  --g-sh:0 4px 14px rgba(0,0,0,.30), 0 24px 60px rgba(0,0,0,.46);
-  --g-sh-sm:0 4px 12px rgba(0,0,0,.28), 0 12px 28px rgba(0,0,0,.32);
-  --g-in-bg:rgba(8,22,26,.62);
-  --g-in-sh:inset 0 2px 8px rgba(0,0,0,.36);
-  --line-soft:rgba(159,196,192,.14);
-  --pill-bg:linear-gradient(170deg,rgba(79,191,166,.26) 0%,rgba(11,106,91,.36) 100%);
-  --pill-sh:inset 0 1px 0 rgba(255,255,255,.26), 0 8px 22px rgba(0,0,0,.36);
+  --g-board:linear-gradient(166deg,rgba(39,39,42,.56) 0%,rgba(24,24,27,.46) 52%,rgba(28,28,32,.52) 100%);
+  --g-panel:linear-gradient(166deg,rgba(46,46,50,.64) 0%,rgba(26,26,30,.56) 54%,rgba(32,32,36,.60) 100%);
+  --g-chip:linear-gradient(168deg,rgba(56,56,62,.86) 0%,rgba(34,34,38,.84) 100%);
+  --g-bd:rgba(255,255,255,.12);
+  --g-bd-strong:rgba(255,255,255,.22);
+  --g-inset:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(0,0,0,.30);
+  --g-sh:0 4px 14px rgba(0,0,0,.34), 0 24px 60px rgba(0,0,0,.52);
+  --g-sh-sm:0 4px 12px rgba(0,0,0,.30), 0 12px 28px rgba(0,0,0,.36);
+  --g-in-bg:rgba(14,14,16,.68);
+  --g-in-sh:inset 0 2px 8px rgba(0,0,0,.38);
+  --line-soft:rgba(255,255,255,.11);
+  --pill-bg:linear-gradient(170deg,rgba(245,158,11,.24) 0%,rgba(217,119,6,.32) 100%);
+  --pill-sh:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 22px rgba(0,0,0,.38);
 }
 
 *{box-sizing:border-box}
@@ -98,9 +98,9 @@ a:hover{text-decoration:underline}
 /* ---------- 背景氛围层：三团柔光 + 极淡工程网格 ---------- */
 .atmo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .orb{position:absolute;border-radius:50%;filter:blur(86px);opacity:.78;transition:opacity .4s}
-.orb-1{width:560px;height:560px;left:-110px;top:-120px;background:radial-gradient(circle,rgba(79,191,166,.46),rgba(79,191,166,0) 68%)}
-.orb-2{width:640px;height:640px;right:-120px;top:-90px;background:radial-gradient(circle,rgba(120,170,225,.38),rgba(120,170,225,0) 70%)}
-.orb-3{width:540px;height:540px;left:42%;bottom:-180px;background:radial-gradient(circle,rgba(226,178,110,.38),rgba(226,178,110,0) 70%)}
+.orb-1{width:560px;height:560px;left:-110px;top:-120px;background:radial-gradient(circle,rgba(251,191,36,.32),rgba(251,191,36,0) 68%)}
+.orb-2{width:640px;height:640px;right:-120px;top:-90px;background:radial-gradient(circle,rgba(167,139,250,.28),rgba(167,139,250,0) 70%)}
+.orb-3{width:540px;height:540px;left:42%;bottom:-180px;background:radial-gradient(circle,rgba(251,146,60,.26),rgba(251,146,60,0) 70%)}
 body.night .orb{opacity:.42}
 .atmo-grid{
   position:absolute;inset:0;
@@ -546,8 +546,8 @@ body.cinema .stage-foot{display:none}
 /* ============ 右侧深墨绿反色检视卡 (Exact VS-10 #darkCard) ============ */
 .inspector{
   position:relative;border-radius:var(--r-lg);padding:18px 18px 16px;overflow:hidden;
-  background:linear-gradient(168deg,#14383C 0%,#0E2A2E 54%,#0A2024 100%);
-  border:1px solid rgba(159,196,192,.20);color:#EEF8F6;
+  background:linear-gradient(168deg,#242321 0%,#191817 54%,#121110 100%);
+  border:1px solid rgba(255,255,255,.12);color:#FAFAF9;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 2px 6px rgba(6,20,24,.18), 0 24px 56px rgba(6,20,23,.26);
   display:flex;flex-direction:column;gap:11px;
 }
@@ -999,6 +999,37 @@ body.night .hl-opts{background:rgba(79,191,166,.08)}
 .spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.22);border-top-color:#4FBFA6;animation:wrspin .7s linear infinite}
 @keyframes wrspin{to{transform:rotate(360deg)}}
 
+/* 8 风格舞台视觉主题胶囊选择器 */
+.theme-picker{position:relative}
+.theme-trig{
+  height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--g-bd-strong);
+  background:var(--g-chip);box-shadow:var(--g-sh-sm);color:var(--ink);
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer;
+  transition:transform .16s var(--spring),box-shadow .18s;white-space:nowrap;
+}
+.theme-trig:hover{transform:translateY(-1px)}
+.theme-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(0,0,0,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.7);flex:none}
+.theme-pop{
+  position:absolute;right:0;top:48px;z-index:80;width:276px;padding:11px;border-radius:22px;
+  background:linear-gradient(168deg,rgba(255,255,255,.97),rgba(249,246,242,.95));
+  border:1px solid #fff;-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);
+  box-shadow:0 24px 60px rgba(28,25,23,.22), 0 4px 12px rgba(28,25,23,.08);
+  display:none;flex-direction:column;gap:8px;animation:popIn .18s var(--spring);
+}
+body.night .theme-pop{background:linear-gradient(168deg,rgba(36,36,40,.97),rgba(20,20,24,.96));border-color:rgba(255,255,255,.16);color:#FAFAF9}
+.theme-pop.on{display:flex}
+.theme-pop-hd{font-size:11px;font-weight:750;color:var(--ink3);display:flex;justify-content:space-between;padding:0 3px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.theme-opt{
+  height:36px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line-soft);
+  background:rgba(255,255,255,.72);color:var(--ink);font-size:12px;font-weight:650;
+  display:flex;align-items:center;gap:7px;cursor:pointer;transition:all .14s;text-align:left;
+}
+body.night .theme-opt{background:rgba(255,255,255,.06);color:#FAFAF9;border-color:rgba(255,255,255,.12)}
+.theme-opt:hover{border-color:var(--teal);transform:translateY(-1px)}
+.theme-opt.on{border-color:var(--teal);background:rgba(15,118,110,.10);box-shadow:0 0 0 2px rgba(15,118,110,.14)}
+body.night .theme-opt.on{background:rgba(245,158,11,.18);border-color:#F59E0B}
+.theme-opt i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none;display:block}
 #toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:160;
   background:linear-gradient(155deg,#16917A,#0B6A5B);color:#fff;border-radius:999px;
@@ -1071,16 +1102,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </div>
     </div>
 
-    <!-- 顶层界面分类：网页展示 (25) / 图片转动画 (24) / 公众号回复模板 (05) -->
+    <!-- 顶层界面分类：网页展示 (16) / 图片转动画 (15) / 公众号回复模板 (08) -->
     <div class="ws-switch" id="ws-switch" title="切换工作台界面分类">
       <button type="button" class="ws-btn" data-ws="web">
-        <span>🌐 网页</span><em class="mono">25</em>
+        <span>🌐 网页</span><em class="mono">16</em>
       </button>
       <button type="button" class="ws-btn" data-ws="image">
-        <span>🖼 图片</span><em class="mono">24</em>
+        <span>🖼 图片</span><em class="mono">15</em>
       </button>
       <button type="button" class="ws-btn on ws-full" data-ws="oa">
-        <span>💬 公众号回复模板</span><em class="mono">10</em>
+        <span>💬 公众号回复模板</span><em class="mono">08</em>
       </button>
     </div>
 
@@ -1088,27 +1119,27 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       <div class="nav-pill" id="nav-pill-web"></div>
       <button type="button" class="nav-item on" data-g="all">
         <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-        <span>全部动效</span><span class="cnt mono">25</span>
-      </button>
-      <button type="button" class="nav-item" data-g="wireframe">
-        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-        <span>线框美学</span><span class="cnt mono">05</span>
-      </button>
-      <button type="button" class="nav-item" data-g="creative">
-        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
-        <span>创意展示</span><span class="cnt mono">05</span>
-      </button>
-      <button type="button" class="nav-item" data-g="story">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>
-        <span>拆解拼装</span><span class="cnt mono">05</span>
-      </button>
-      <button type="button" class="nav-item" data-g="camera">
-        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="3"/><path d="M17 10l4-2.5v9L17 14"/></svg>
-        <span>电影运镜</span><span class="cnt mono">05</span>
+        <span>全部动效</span><span class="cnt mono">16</span>
       </button>
       <button type="button" class="nav-item" data-g="reveal">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 14l3-3 3 3"/></svg>
-        <span>展开入场</span><span class="cnt mono">05</span>
+        <span>展开入场</span><span class="cnt mono">04</span>
+      </button>
+      <button type="button" class="nav-item" data-g="camera">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="3"/><path d="M17 10l4-2.5v9L17 14"/></svg>
+        <span>电影运镜</span><span class="cnt mono">03</span>
+      </button>
+      <button type="button" class="nav-item" data-g="story">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>拆解拼装</span><span class="cnt mono">03</span>
+      </button>
+      <button type="button" class="nav-item" data-g="creative">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span>创意展示</span><span class="cnt mono">03</span>
+      </button>
+      <button type="button" class="nav-item" data-g="wireframe">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <span>线框美学</span><span class="cnt mono">03</span>
       </button>
     </nav>
 
@@ -1116,11 +1147,11 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       <div class="nav-pill" id="nav-pill-img"></div>
       <button type="button" class="nav-item on" data-g="all">
         <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-        <span>全部图片动效</span><span class="cnt mono">24</span>
+        <span>全部图片动效</span><span class="cnt mono">15</span>
       </button>
       <button type="button" class="nav-item" data-g="im-mg">
         <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><polygon points="16.5,4.5 20.5,11.5 12.5,11.5"/><rect x="5" y="14.5" width="14" height="5" rx="2.5"/></svg>
-        <span>MG 动画</span><span class="cnt mono">05</span>
+        <span>MG 动效</span><span class="cnt mono">05</span>
       </button>
       <button type="button" class="nav-item" data-g="im-wire">
         <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
@@ -1128,15 +1159,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </button>
       <button type="button" class="nav-item" data-g="im-choreo">
         <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="3"/><path d="M17 10l4-2.5v9L17 14"/></svg>
-        <span>镜头叙事</span><span class="cnt mono">05</span>
-      </button>
-      <button type="button" class="nav-item" data-g="im-decon">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>
-        <span>空间解构</span><span class="cnt mono">05</span>
-      </button>
-      <button type="button" class="nav-item" data-g="im-style">
-        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
-        <span>视觉风格</span><span class="cnt mono">04</span>
+        <span>叙事质感</span><span class="cnt mono">05</span>
       </button>
     </nav>
 
@@ -1144,7 +1167,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       <div class="nav-pill" id="nav-pill-oa"></div>
       <button type="button" class="nav-item on" data-g="all">
         <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>全部回复模板</span><span class="cnt mono">10</span>
+        <span>全部回复模板</span><span class="cnt mono">08</span>
       </button>
       <button type="button" class="nav-item" data-g="oa-mg">
         <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><polygon points="16.5,4.5 20.5,11.5 12.5,11.5"/><rect x="5" y="14.5" width="14" height="5" rx="2.5"/></svg>
@@ -1152,7 +1175,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </button>
       <button type="button" class="nav-item" data-g="oa-tpl">
         <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-        <span>经典 / 线框</span><span class="cnt mono">04</span>
+        <span>线框 / 双屏</span><span class="cnt mono">02</span>
       </button>
     </nav>
 
@@ -1232,7 +1255,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     <header class="topbar">
       <form class="url-form ws-web-only" id="url-form">
         <svg class="link-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <input class="url-input" id="url-input" type="text" placeholder="输入任意网页链接，自动拆解组件并生成 25 式高清动效…" autocomplete="off">
+        <input class="url-input" id="url-input" type="text" placeholder="输入任意网页链接，自动拆解组件并生成 16 式精选高清动效…" autocomplete="off">
         <select class="pill-sel" id="theme-select" title="网页采集配色">
           <option value="auto">网页原色</option>
           <option value="dark">深色采集</option>
@@ -1268,16 +1291,22 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </div>
 
       <div class="orb-tools">
-        <div class="seg-glass" id="stage-mode" title="舞台灯光模式">
-          <button type="button" data-mode="auto" class="on">跟随</button>
-          <button type="button" data-mode="dark">剧场</button>
-          <button type="button" data-mode="light">浅灰</button>
+        <div class="theme-picker" id="stage-theme-wrap">
+          <button type="button" class="theme-trig" id="stage-theme-btn" title="切换 8 套舞台视觉风格主题（同步所有动效、HTML 与视频渲染）">
+            <span class="theme-dot" id="stage-theme-dot" style="background:conic-gradient(from 45deg,#F9D7B5,#E6D9FF,#CBEFE4,#FFD8C4,#F9D7B5)"></span>
+            <span id="stage-theme-lbl">智能百变</span>
+            <span style="font-size:10px;opacity:.55">▾</span>
+          </button>
+          <div class="theme-pop" id="stage-theme-pop">
+            <div class="theme-pop-hd"><span>🎨 舞台视觉背景风格</span><span>8 套主题</span></div>
+            <div class="theme-grid" id="stage-mode"></div>
+          </div>
         </div>
         <button class="orb-btn" id="cmdk-btn" type="button" title="快速搜索与跳转 (Ctrl+K / ⌘K)">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
           <kbd>⌘K</kbd>
         </button>
-        <button class="orb-btn" id="night-btn" type="button" title="切换冷雾青 / 深青夜场液态玻璃">
+        <button class="orb-btn" id="night-btn" type="button" title="切换暖瓷浅色 / 质感碳黑工作台">
           <svg id="night-ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
       </div>
@@ -1293,9 +1322,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
             <span class="en" id="hero-en">Document Typewriter Reveal</span>
           </div>
           <div style="display:flex;gap:6px;flex:none;align-items:center">
-            <button class="d-btn roi-hot ws-web-only" id="roi-edit-btn" type="button" title="自定义全页高光展示部分与聚焦框文字（同步全部 25 式动效）">✨ 自定义高光展示</button>
-            <button class="d-btn roi-hot ws-img-only" id="iel-edit-btn" type="button" title="可视化调整图片内拆解出的文字与画面元素框，实时重编全部 24 式动效">🧩 调整元素拆解</button>
-            <button class="d-btn ws-img-only" id="img-replace-btn" type="button" title="上传或拖拽任意本地图片自动解析元素并生成 24 式动效">📁 换图</button>
+            <button class="d-btn roi-hot ws-web-only" id="roi-edit-btn" type="button" title="自定义全页高光展示部分与聚焦框文字（同步全部 16 式动效）">✨ 自定义高光展示</button>
+            <button class="d-btn roi-hot ws-img-only" id="iel-edit-btn" type="button" title="可视化调整图片内拆解出的文字与画面元素框，实时重编全部 15 式动效">🧩 调整元素拆解</button>
+            <button class="d-btn ws-img-only" id="img-replace-btn" type="button" title="上传或拖拽任意本地图片自动解析元素并生成 15 式动效">📁 换图</button>
             <button class="d-btn roi-hot ws-oa-only" id="oa-cal-btn" type="button" title="自定义图 1 / 图 2 的画面显示区域（裁切）及私信、头像、回复、输入框高光位置">🎯 校准显示与高光</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up1" type="button" title="替换图 1（公众号主页截图）">📁 换图1</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up2" type="button" title="替换图 2（私信自动回复截图）">📁 换图2</button>
@@ -1451,7 +1480,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         <div class="assets-info">
           <div>
             <p class="pt" id="oa-meta-title">星辰动效实验室 · 公众号留言自动回复模板</p>
-            <div class="pu"><span class="mono" id="oa-meta-sub">关键词：Halo2026 · 10 套风格（含 6 套 MG） · 自动隐藏右侧头像</span></div>
+            <div class="pu"><span class="mono" id="oa-meta-sub">关键词：Halo2026 · 8 套精选风格（6 套 MG + 2 套线框双屏） · 自动隐藏右侧头像</span></div>
           </div>
         </div>
         <div class="swatch-row">
@@ -1497,7 +1526,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   <div class="cmd-panel">
     <div class="cmd-in">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="cmdk-input" type="text" placeholder="搜索 25 式动效名称 / 编号 / 分类，回车立即跳转…" autocomplete="off">
+      <input id="cmdk-input" type="text" placeholder="搜索 39 式精选动效名称 / 编号 / 分类，回车立即跳转…" autocomplete="off">
       <kbd>ESC</kbd>
     </div>
     <div class="cmd-list" id="cmdk-list"></div>
@@ -1755,7 +1784,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
           <button class="d-btn" id="iel-del-btn" type="button" style="color:#dc2626">🗑 删除选中</button>
           <div style="display:flex;gap:7px">
             <button class="d-btn" id="iel-cancel-btn" type="button">取消</button>
-            <button class="btn-teal" id="iel-apply-btn" type="button">✓ 应用并重编 24 式动效</button>
+            <button class="btn-teal" id="iel-apply-btn" type="button">✓ 应用并重编 15 式动效</button>
           </div>
         </div>
       </div>
@@ -1824,6 +1853,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
 <div id="toast"></div>
 
+<script id="stage-themes-script">/*__STAGE_THEMES_JS__*/</script>
 <script id="web-engine-script">/*__ANIMATIONS_JS__*/</script>
 <script id="img-parser-script">/*__IMAGE_PARSER_JS__*/</script>
 <script id="img-engine-script">/*__IMAGE_ANIMATIONS_JS__*/</script>
@@ -1932,11 +1962,11 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   restoreSavedRois(CURRENT_PAGE);
 
   var state = {
-    workspace: (location.hash === '#web' ? 'web' : (location.hash === '#image' ? 'image' : 'oa')), // 默认展示「公众号回复模板 (05式)」，一键切换图片动画 / 网页展示
+    workspace: (location.hash === '#web' ? 'web' : (location.hash === '#image' ? 'image' : 'oa')),
     activeIdx: 0,
-    webActiveIdx: 20, // 网页模式默认 21 号线框玻璃
-    imgActiveIdx: 14, // 图片模式默认 15 号经典 MG 色块推幕弹入
-    oaActiveIdx: 0,   // 公众号模式默认 01 号玻璃线框经典私信流程
+    webActiveIdx: 0,
+    imgActiveIdx: 0,
+    oaActiveIdx: 0,
     t: 0,
     playing: true,
     loop: true,
@@ -2005,7 +2035,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     if ($('oa-rail-dim1')) $('oa-rail-dim1').textContent = d1;
     if ($('oa-rail-dim2')) $('oa-rail-dim2').textContent = d2;
     if ($('oa-meta-title')) $('oa-meta-title').textContent = (oa.accountName || '公众号') + ' · 留言自动回复演示模板';
-    if ($('oa-meta-sub')) $('oa-meta-sub').textContent = '关键词：' + (oa.keyword || '未设置') + ' · 10 套创意风格（含 6 套 MG） · ' + (oa.hideAvatar !== false ? '右侧头像已隐藏' : '右侧头像显示中');
+    if ($('oa-meta-sub')) $('oa-meta-sub').textContent = '关键词：' + (oa.keyword || '未设置') + ' · 8 套精选风格（6 套 MG + 2 套线框双屏） · ' + (oa.hideAvatar !== false ? '右侧头像已隐藏' : '右侧头像显示中');
     if ($('oa-meta-av')) $('oa-meta-av').textContent = oa.hideAvatar !== false ? '右侧头像：已隐藏' : '右侧头像：显示';
     if ($('ins-oa-av-btn')) $('ins-oa-av-btn').textContent = oa.hideAvatar !== false ? '🙈 头像已隐藏' : '👁 显示头像中';
 
@@ -2013,7 +2043,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var railAv = $('rail-av');
       if (railAv && oa.img1) railAv.innerHTML = '<img src="' + oa.img1 + '" alt="" style="width:100%;height:100%;object-fit:cover">';
       if ($('rail-title')) $('rail-title').textContent = (oa.accountName || '公众号') + ' · 回复模板';
-      if ($('rail-sub')) $('rail-sub').textContent = '10 TEMPLATES · ' + (oa.keyword || 'KEYWORD').slice(0, 14);
+      if ($('rail-sub')) $('rail-sub').textContent = '8 TEMPLATES · ' + (oa.keyword || 'KEYWORD').slice(0, 14);
     }
   }
 
@@ -2199,7 +2229,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var railAv = $('rail-av');
       if (railAv) railAv.innerHTML = '<img src="' + m.src + '" alt="" style="width:100%;height:100%;object-fit:cover">';
       if ($('rail-title')) $('rail-title').textContent = m.name || m.title || '封面素材';
-      if ($('rail-sub')) $('rail-sub').textContent = '拆解 ' + (layers.length || 8) + ' 元素 · 24 PRESETS';
+      if ($('rail-sub')) $('rail-sub').textContent = '拆解 ' + (layers.length || 8) + ' 元素 · 15 PRESETS';
     }
     renderImageList();
   }
@@ -2351,9 +2381,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     Array.prototype.forEach.call($('ws-switch').querySelectorAll('.ws-btn'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-ws') === state.workspace);
     });
-    if ($('brand-mark')) $('brand-mark').textContent = isOAMode() ? '10×' : (isImgMode() ? '24×' : '25×');
-    if ($('brand-sub')) $('brand-sub').textContent = isOAMode() ? 'WECHAT OA' : (isImgMode() ? 'IMAGE MOTION' : 'LIQUID GLASS');
-    if ($('gallery-title')) $('gallery-title').textContent = isOAMode() ? '10 套公众号留言回复模板（含 6 套 MG 展示）' : (isImgMode() ? '24 式图片转动画预设' : '25 式网页展示动效');
+    if ($('brand-mark')) $('brand-mark').textContent = isOAMode() ? '08×' : (isImgMode() ? '15×' : '16×');
+    if ($('brand-sub')) $('brand-sub').textContent = isOAMode() ? 'WECHAT OA' : (isImgMode() ? 'IMAGE MOTION' : 'WEB MOTION');
+    if ($('gallery-title')) $('gallery-title').textContent = isOAMode() ? '8 套精选公众号回复模板（6 套 MG + 2 套线框双屏）' : (isImgMode() ? '15 式精选图片动效（MG / 玻璃线框 / 叙事质感）' : '16 式精选网页展示动效');
     if ($('stage-spec')) $('stage-spec').textContent = isOAMode() ? 'WECHAT OA TEMPLATE · 8.0s · 60fps · PRIVACY MASK' : (isImgMode() ? 'IMAGE MOTION · 60fps · ALPHA READY' : '2× PNG · 60fps · DOM DECONSTRUCT');
     if ($('upload-trigger-btn')) $('upload-trigger-btn').textContent = isOAMode() ? '📁 替换图2回复' : '🖼 替换图片';
 
@@ -2783,6 +2813,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     var ef = curEffects()[state.activeIdx];
     var oaMode = isOAMode();
     var imgMode = isImgMode();
+    var themesScript = $('stage-themes-script') ? $('stage-themes-script').textContent : '';
     var parserScript = imgMode && $('img-parser-script') ? $('img-parser-script').textContent : '';
     var engineScript = $(oaMode ? 'oa-engine-script' : (imgMode ? 'img-engine-script' : 'web-engine-script')).textContent;
     var engName = oaMode ? 'OAMotionEngine' : (imgMode ? 'ImageMotionEngine' : 'WebRevealEngine');
@@ -2795,10 +2826,11 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     var html = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
       + '<meta name="viewport" content="width=device-width,initial-scale=1">'
       + '<title>' + ef.index + ' · ' + ef.name + ' — ' + titleText + '</title>'
-      + '<style>html,body{margin:0;width:100%;height:100%;background:#050b0e;overflow:hidden;font-family:-apple-system,sans-serif}'
+      + '<style>html,body{margin:0;width:100%;height:100%;background:#f7f4ee;overflow:hidden;font-family:-apple-system,sans-serif}'
       + '#stage{position:fixed;inset:0}#hud{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;gap:8px;opacity:.25;transition:opacity .2s}'
-      + '#hud:hover{opacity:1}#hud button{border:1px solid rgba(255,255,255,.22);background:rgba(14,42,46,.86);color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:12px}</style>'
+      + '#hud:hover{opacity:1}#hud button{border:1px solid rgba(255,255,255,.22);background:rgba(24,24,27,.86);color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:12px}</style>'
       + '</head><body><div id="stage"></div><div id="hud"><button id="p">暂停</button><button id="r">重播</button></div>'
+      + (themesScript ? ('<script>' + themesScript + '<\/script>') : '')
       + (parserScript ? ('<script>' + parserScript + '<\/script>') : '')
       + '<script>' + engineScript + '<\/script>'
       + '<script>var DATA=' + dataJson + ';'
@@ -3569,7 +3601,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       state.playing = true;
       syncPlayBtn();
       setWorkspace(ws, true);
-      toast(ws === 'oa' ? '已进入：公众号留言回复模板（10 套风格 · 含 6 套 MG）' : (ws === 'image' ? '已进入：图片转动画工作台（24 式预设）' : '已进入：网页展示动画工作台（25 式预设）'));
+      toast(ws === 'oa' ? '已进入：公众号留言回复模板（8 套精选 · 含 6 套 MG）' : (ws === 'image' ? '已进入：图片转动画工作台（15 式精选）' : '已进入：网页展示动画工作台（16 式精选）'));
     });
   });
 
@@ -3651,14 +3683,42 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       Array.prototype.forEach.call($('speed-ctrl').querySelectorAll('button'), function (b) { b.classList.toggle('on', b === btn); });
     });
   });
-  Array.prototype.forEach.call($('stage-mode').querySelectorAll('button'), function (btn) {
-    btn.addEventListener('click', function () {
-      state.stageMode = btn.getAttribute('data-mode');
-      Array.prototype.forEach.call($('stage-mode').querySelectorAll('button'), function (b) { b.classList.toggle('on', b === btn); });
-      mountHero(state.activeIdx, false);
-      buildCards();
+  /* ---------- 8 风格舞台视觉主题选择器（彻底告别单一深蓝背景） ---------- */
+  function renderStageThemePicker() {
+    var grid = $('stage-mode');
+    var list = (window.HaloStageThemes && window.HaloStageThemes.LIST) || [];
+    if (!grid || !list.length) return;
+    grid.innerHTML = list.map(function (th) {
+      var on = th.id === state.stageMode ? ' on' : '';
+      return '<button type="button" class="theme-opt' + on + '" data-mode="' + th.id + '">'
+        + '<i style="background:' + th.swatch + '"></i><span>' + th.name + '</span></button>';
+    }).join('');
+    var cur = list.find(function (t) { return t.id === state.stageMode; }) || list[0];
+    if ($('stage-theme-dot')) $('stage-theme-dot').style.background = cur.swatch;
+    if ($('stage-theme-lbl')) $('stage-theme-lbl').textContent = cur.name;
+    Array.prototype.forEach.call(grid.querySelectorAll('button'), function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-mode');
+        state.stageMode = mode;
+        renderStageThemePicker();
+        $('stage-theme-pop').classList.remove('on');
+        mountHero(state.activeIdx, false);
+        buildCards();
+        var item = list.find(function (t) { return t.id === mode; });
+        if (item) toast('已切换舞台风格：' + item.icon + ' ' + item.name);
+      });
     });
-  });
+  }
+  renderStageThemePicker();
+  if ($('stage-theme-btn')) {
+    $('stage-theme-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      $('stage-theme-pop').classList.toggle('on');
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#stage-theme-wrap')) $('stage-theme-pop').classList.remove('on');
+    });
+  }
 
   /* ---------- 聚焦框可视化精准定位与文字自定义编辑器 ---------- */
   var ROI_COLORS = ['#18947D', '#2F7CF6', '#D98A52'];
@@ -4817,6 +4877,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     setStageMode: function (mode) {
       state.stageMode = mode;
+      renderStageThemePicker();
       mountHero(state.activeIdx, false);
       buildCards();
     },

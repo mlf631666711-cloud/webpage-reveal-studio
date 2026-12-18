@@ -537,7 +537,7 @@ function startServer(tryPort, attempt = 0) {
     const url = `http://127.0.0.1:${tryPort}`;
     const nodeMajor = parseInt(String(process.versions.node || '0').split('.')[0], 10);
     console.log(`\n✦ Halo Stage 动效工作台已启动: ${url}`);
-    console.log(`  内置三大分类：🌐 25 式网页展示 · 🖼 24 式 2×超清图片动画 · 💬 10 式公众号回复模板`);
+    console.log(`  内置三大精选分类：🌐 16 式网页展示 · 🖼 15 式 2×超清图片动效 · 💬 8 式公众号回复模板（8 套视觉背景主题）`);
     console.log(`  支持 8 路并发 4K / 1080P MP4 & 带 Alpha 透明底 MOV 视频渲染导出（本次会话无痕存储，退出自动清理）！`);
     if (nodeMajor < 22) {
       console.log(`  ⚠️ 当前 Node.js 版本为 v${process.versions.node}，网页实时采集与视频渲染建议升级至 Node.js 22+`);

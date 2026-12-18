@@ -103,37 +103,21 @@
     return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
   }
 
-  function getImagePalette(media, stageMode) {
+  function getImagePalette(media, stageMode, effect) {
     var compiled = media && media._compiled;
-    var dark = stageMode === 'dark' || (stageMode !== 'light' && (media ? media.isDark !== false : true));
-    var accent = (media && media.accent) || '#28d2a0';
-    var bgHex = (compiled && compiled.bg && compiled.bg.hex) || (dark ? '#0b131a' : '#eef4f2');
-    if (dark) {
-      return {
-        dark: true,
-        accent: accent,
-        accentSoft: hexToRgba(accent, 0.24),
-        accentGlow: hexToRgba(accent, 0.56),
-        bgHex: bgHex,
-        bg: 'radial-gradient(ellipse 88% 76% at 50% 44%, ' + bgHex + ' 0%, #060d12 72%, #03070a 100%)',
-        gridLine: 'rgba(66,228,192,.065)',
-        ink: '#f1faf7',
-        inkSub: 'rgba(214,242,234,.76)',
-        inkQuiet: 'rgba(155,204,194,.48)',
-      };
-    }
-    return {
-      dark: false,
-      accent: accent,
-      accentSoft: hexToRgba(accent, 0.16),
-      accentGlow: hexToRgba(accent, 0.36),
-      bgHex: bgHex,
-      bg: 'radial-gradient(ellipse 88% 76% at 50% 42%, #f8fcfb 0%, #e7f0ee 68%, #d7e5e2 100%)',
-      gridLine: 'rgba(12,66,58,.06)',
-      ink: '#0e2624',
-      inkSub: 'rgba(22,60,56,.74)',
-      inkQuiet: 'rgba(42,84,78,.48)',
-    };
+    var fallback = (effect && effect.defaultTheme) || 'cream';
+    var customAcc = (media && media.accent) || '#2563EB';
+    var th = global.HaloStageThemes
+      ? global.HaloStageThemes.resolve(stageMode, fallback, customAcc)
+      : {
+          id: 'cream', dark: false, accent: '#D97706', accentSoft: 'rgba(217,119,6,0.16)', accentGlow: 'rgba(217,119,6,0.34)',
+          bg: 'linear-gradient(150deg,#FBF6ED 0%,#F4E9D8 55%,#EFE0CA 100%)',
+          gridLine: 'rgba(120,86,48,0.08)', dotColor: 'rgba(138,96,52,0.20)',
+          ink: '#231A12', inkSub: '#5C4A38', inkQuiet: '#8C7660',
+          wireStroke: 'rgba(166,98,36,0.72)', wireGlow: 'rgba(217,119,6,0.26)',
+        };
+    var bgHex = (compiled && compiled.bg && compiled.bg.hex) || (th.dark ? '#141312' : '#f8f5ef');
+    return Object.assign({}, th, { bgHex: bgHex });
   }
 
   /* 计算海报舞台尺寸（画布内留出极少量安全呼吸边距，支持 16:10 满幅与原比例） */
@@ -256,8 +240,9 @@
         + '</div></div>';
     }).join('');
 
-    return '<div class="im-bg"><div class="im-grid"></div>'
-      + '<div class="im-glow im-bg-g1" style="width:540px;height:360px;left:210px;top:120px;background:' + pal.accentSoft + ';opacity:.5"></div>'
+    var atmoHtml = global.HaloStageThemes ? global.HaloStageThemes.buildBackdropHtml(pal) : '<div class="im-grid"></div>';
+    return '<div class="im-bg">' + atmoHtml
+      + '<div class="im-glow im-bg-g1" style="width:540px;height:360px;left:210px;top:120px;background:' + pal.accentSoft + ';opacity:.42"></div>'
       + '</div>'
       + (opts.withDust ? dustHtml(16) : '')
       + '<div class="im-stage">'
@@ -1718,9 +1703,11 @@
   function buildWireframeSvgHtml(layers, fit, pal) {
     var fw = fit.w, fh = fit.h;
     var outerP = Math.round(2 * (fw + fh) + 24);
-    var strokeMain = 'rgba(215,248,242,.92)';
-    var strokeSub = 'rgba(92,238,206,.68)';
-    var strokeDash = 'rgba(130,245,222,.48)';
+    var dk = pal && pal.dark;
+    var strokeMain = dk ? 'rgba(250,245,235,.92)' : ((pal && pal.wireStroke) || 'rgba(37,99,235,.78)');
+    var strokeSub = dk ? 'rgba(251,191,36,.72)' : ((pal && pal.accent) || '#2563EB');
+    var strokeDash = dk ? 'rgba(244,238,228,.50)' : 'rgba(51,65,85,.45)';
+    var rectFill = dk ? 'rgba(251,191,36,0.045)' : 'rgba(255,255,255,0.22)';
 
     var elRects = layers.map(function (el, i) {
       var rx = el.x * fw, ry = el.y * fh, rw = el.w * fw, rh = el.h * fh;
@@ -1733,7 +1720,7 @@
         innerLines = '<line class="iw-dash" data-i="' + i + '" x1="' + (rx + 8).toFixed(1) + '" y1="' + (ry + 22).toFixed(1) + '" x2="' + (rx + rw - 8).toFixed(1) + '" y2="' + (ry + 22).toFixed(1) + '" stroke="' + strokeDash + '" stroke-width="1.1" opacity="0"/>'
           + '<line class="iw-dash" data-i="' + i + '" x1="' + (rx + 12).toFixed(1) + '" y1="' + (ry + 44).toFixed(1) + '" x2="' + (rx + rw * 0.65).toFixed(1) + '" y2="' + (ry + 44).toFixed(1) + '" stroke="' + strokeDash + '" stroke-width="1.1" stroke-dasharray="14 6" opacity="0"/>';
       }
-      return '<rect class="iw-rect" data-i="' + i + '" data-p="' + per + '" x="' + rx.toFixed(1) + '" y="' + ry.toFixed(1) + '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" rx="8" fill="rgba(40,210,160,0.035)" stroke="' + strokeSub + '" stroke-width="1.15" stroke-dasharray="' + per + '" stroke-dashoffset="' + per + '"/>' + innerLines;
+      return '<rect class="iw-rect" data-i="' + i + '" data-p="' + per + '" x="' + rx.toFixed(1) + '" y="' + ry.toFixed(1) + '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" rx="8" fill="' + rectFill + '" stroke="' + strokeSub + '" stroke-width="1.25" stroke-dasharray="' + per + '" stroke-dashoffset="' + per + '"/>' + innerLines;
     }).join('');
 
     return '<svg class="iw-svg" viewBox="0 0 ' + fw + ' ' + fh + '" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:48">'
@@ -2130,13 +2117,36 @@
     },
   };
 
+  /* 精选 15 式图片转动画（MG 05 + 玻璃线框 05 + 叙事质感 05，剔除 9 个重复/过时战术赛博套路） */
+  var CURATED_IMG_THEMES = {
+    'img-mg-block-wipe':     'bauhaus',
+    'img-mg-elastic-pop':    'sunset',
+    'img-mg-track-slide':    'cream',
+    'img-mg-circle-iris':    'aurora',
+    'img-mg-kinetic-cards':  'mint',
+    'img-wf-glass-slab':     'studio',
+    'img-wf-laser-sweep':    'aurora',
+    'img-wf-z-explode':      'graphite',
+    'img-wf-xray-lens':      'mint',
+    'img-wf-crystal-bloom':  'cream',
+    'img-director-dolly':    'cream',
+    'img-zdepth-flythrough': 'aurora',
+    'img-editorial-peel':    'bauhaus',
+    'img-zero-gravity':      'studio',
+    'img-stopmotion-pop':    'sunset',
+  };
+  img11.group = 'im-choreo';
+  img12.group = 'im-choreo';
+  img13.group = 'im-choreo';
   var IMAGE_EFFECTS = [
-    img01, img02, img03, img04, img05,
-    img06, img07, img08, img09, img10,
-    img11, img12, img13, img14,
     img15, img16, img17, img18, img19,
     img20, img21, img22, img23, img24,
+    img01, img02, img11, img12, img13,
   ];
+  for (var ii = 0; ii < IMAGE_EFFECTS.length; ii++) {
+    IMAGE_EFFECTS[ii].index = (ii + 1 < 10 ? '0' : '') + (ii + 1);
+    IMAGE_EFFECTS[ii].defaultTheme = CURATED_IMG_THEMES[IMAGE_EFFECTS[ii].id] || 'cream';
+  }
 
   function mountEffect(container, effect, media, options) {
     options = options || {};
@@ -2147,13 +2157,14 @@
       if (c) media._compiled = c;
     }
 
-    var pal = getImagePalette(media, stageMode);
+    var pal = getImagePalette(media, stageMode, effect);
     var lastTime = options.initialTime != null ? options.initialTime : effect.rest;
     var destroyed = false;
 
     container.innerHTML = '';
     var root = document.createElement('div');
     root.className = 'im-root';
+    if (global.HaloStageThemes) global.HaloStageThemes.applyVars(root, pal);
     root.style.setProperty('--im-accent', pal.accent);
     root.style.setProperty('--im-accent-soft', pal.accentSoft);
     root.style.setProperty('--im-accent-glow', pal.accentGlow);
@@ -2163,10 +2174,12 @@
     root.style.setProperty('--im-ink-sub', pal.inkSub);
     root.style.setProperty('--im-ink-quiet', pal.inkQuiet);
 
+    var atmoCss = global.HaloStageThemes ? global.HaloStageThemes.getBackdropCss() : '';
     function renderDom() {
-      pal = getImagePalette(media, stageMode);
+      pal = getImagePalette(media, stageMode, effect);
+      if (global.HaloStageThemes) global.HaloStageThemes.applyVars(root, pal);
       root.style.setProperty('--im-bg', pal.bg);
-      root.innerHTML = '<style>' + SHARED_CSS + '</style>' + effect.html(media, pal);
+      root.innerHTML = '<style>' + SHARED_CSS + '\n' + atmoCss + '</style>' + effect.html(media, pal);
       effect.setup(root, { media: media, palette: pal });
       seek(lastTime);
     }
