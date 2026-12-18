@@ -505,15 +505,15 @@
         + '.e1-beam-rot{position:absolute;left:50%;top:50%;width:1100px;height:1100px;margin:-550px 0 0 -550px;'
         + 'background:conic-gradient(from 0deg,transparent 0deg,transparent 275deg,var(--wr-accent) 325deg,#ffffff 348deg,transparent 360deg);will-change:transform;}'
         + '.e1-shell{position:absolute;left:60px;top:26px;width:840px;height:506px;border-radius:15px;'
-        + 'background:var(--wr-page-bg);border:1px solid var(--wr-chrome-bd);box-shadow:var(--wr-shadow);overflow:hidden;'
-        + 'transform-origin:50% 0%;}'
-        + '.e1-bar{position:relative;height:44px;padding:0 16px;display:flex;align-items:center;gap:12px;'
-        + 'background:var(--wr-chrome-bg);border-bottom:1px solid var(--wr-chrome-bd);backdrop-filter:blur(16px);z-index:4;}'
-        + '.e1-urlbox{flex:1 1 auto;height:28px;border-radius:8px;padding:0 12px;display:flex;align-items:center;gap:8px;'
-        + 'background:rgba(127,148,184,.10);border:1px solid rgba(127,148,184,.16);color:var(--wr-chrome-tx);overflow:hidden;}'
+        + 'background:var(--wr-chrome-bg);border:1px solid var(--wr-chrome-bd);box-shadow:var(--wr-shadow);overflow:hidden;'
+        + 'transform-origin:50% 0%;isolation:isolate;}'
+        + '.e1-bar{position:relative;height:52px;padding:0 12px 0 14px;display:flex;align-items:center;gap:0;'
+        + 'background:var(--wr-chrome-bg);border-bottom:1px solid transparent;z-index:4;box-sizing:border-box;}'
+        + '.e1-urlbox{flex:1 1 auto;height:32px;border-radius:999px;padding:0 14px;display:flex;align-items:center;gap:8px;'
+        + 'background:rgba(127,148,184,.11);border:1px solid rgba(127,148,184,.18);color:var(--wr-chrome-tx);overflow:hidden;}'
         + '.e1-urltxt{font:500 12.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap;overflow:hidden;letter-spacing:.01em;}'
         + '.e1-caret{display:inline-block;width:2px;height:14px;background:var(--wr-accent);vertical-align:-2px;margin-left:1px;}'
-        + '.e1-go{padding:5px 10px;border-radius:7px;font:600 11px/1 ui-monospace,monospace;background:var(--wr-accent);color:#fff;flex:0 0 auto;will-change:transform,opacity;}'
+        + '.e1-go{margin-left:10px;padding:7px 13px;border-radius:999px;font:700 11px/1 ui-monospace,monospace;background:var(--wr-accent);color:#fff;flex:0 0 auto;will-change:transform,opacity;}'
         + '.e1-pulse{position:absolute;left:50%;top:50%;width:520px;height:54px;margin:-27px 0 0 -260px;border-radius:999px;'
         + 'border:2px solid var(--wr-accent);opacity:0;pointer-events:none;will-change:transform,opacity;}'
         + '.e1-vp{position:relative;width:840px;height:462px;overflow:hidden;background:var(--wr-page-bg);transform-origin:50% 0%;}'
@@ -550,6 +550,8 @@
     },
     setup: function (r) {
       r._shell = r.querySelector('.e1-shell');
+      r._bar = r.querySelector('.e1-bar');
+      r._urlbox = r.querySelector('.e1-urlbox');
       r._tl = r.querySelector('.e1-tl');
       r._txt = r.querySelector('.e1-urltxt');
       r._fullUrl = r._txt.getAttribute('data-full') || '';
@@ -585,6 +587,7 @@
       var pTilt = seg(t, 2.02, 3.05, E.outQuart);
 
       var curW = lerp(540, 840, pMove);
+      var barH = lerp(52, 44, pMove);
       var curH = lerp(52, 506, pOpen);
       var curX = (W - curW) / 2;
       var curY = lerp(H / 2 - 26, 26, pMove);
@@ -600,13 +603,28 @@
       r._shell.style.opacity = clamp(pIn * 1.4).toFixed(3);
       r._shell.style.transform = 'scale(' + sc.toFixed(4) + ') rotateX(' + rotX.toFixed(2) + 'deg)';
 
+      if (r._bar) {
+        r._bar.style.height = barH.toFixed(1) + 'px';
+        r._bar.style.borderBottomColor = pOpen > 0.04 ? 'var(--wr-chrome-bd)' : 'transparent';
+      }
+      if (r._urlbox) {
+        r._urlbox.style.height = lerp(32, 28, pMove).toFixed(1) + 'px';
+        r._urlbox.style.borderRadius = lerp(18, 8, pMove).toFixed(1) + 'px';
+      }
+
+      var tlP = seg(t, 1.90, 2.38, E.outCubic);
       r._tl.style.opacity = seg(t, 2.05, 2.48, E.outCubic).toFixed(3);
-      r._tl.style.width = (lerp(0, 42, seg(t, 1.90, 2.38, E.outCubic))).toFixed(1) + 'px';
+      r._tl.style.width = (lerp(0, 42, tlP)).toFixed(1) + 'px';
+      r._tl.style.marginRight = (lerp(0, 12, tlP)).toFixed(1) + 'px';
       r._tl.style.overflow = 'hidden';
-      r._go.style.opacity = (1 - seg(t, 1.90, 2.32, E.outCubic)).toFixed(3);
+      var goHide = seg(t, 1.90, 2.32, E.outCubic);
+      r._go.style.opacity = (1 - goHide).toFixed(3);
+      r._go.style.marginLeft = (lerp(10, 0, goHide)).toFixed(1) + 'px';
       r._go.style.transform = 'scale(' + (1 - 0.14 * pClick).toFixed(3) + ')';
 
-      r._vp.style.opacity = seg(t, 1.98, 2.40, E.outCubic).toFixed(3);
+      var vpOp = seg(t, 1.98, 2.40, E.outCubic);
+      r._vp.style.visibility = vpOp > 0.005 ? 'visible' : 'hidden';
+      r._vp.style.opacity = vpOp.toFixed(3);
       r._vp.style.transform = 'translateY(' + lerp(-18, 0, pOpen).toFixed(2) + 'px) scale(' + lerp(1.03, 1.0, pOpen).toFixed(4) + ')';
 
       // 真实 4 层物理玻璃扫光掠过整个浏览器框与边框 (2.38 - 3.45)
