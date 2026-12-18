@@ -254,6 +254,33 @@ body.night .oa-extra-row{background:rgba(79,191,166,.08)}
 }
 body.night .oa-cal-bgrow{background:rgba(79,191,166,.09)}
 .oa-cal-bgrow input[type="color"]{width:28px;height:24px;border:1px solid var(--line-soft);border-radius:6px;padding:0;background:transparent;cursor:pointer}
+.oa-add-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:8px 9px;border-radius:13px;
+  background:rgba(11,106,91,.07);border:1px solid var(--line-soft);
+}
+body.night .oa-add-bar{background:rgba(79,191,166,.09)}
+.oa-add-bar-lbl{font-size:10.5px;font-weight:750;color:var(--ink3);width:100%;margin-bottom:1px}
+.oa-add-chip{
+  height:25px;padding:0 8px;border-radius:999px;border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.86);color:var(--ink);font-size:11px;font-weight:650;
+  cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:all .14s;white-space:nowrap;
+}
+body.night .oa-add-chip{background:rgba(255,255,255,.09);color:#EAF6F3;border-color:rgba(159,196,192,.24)}
+.oa-add-chip:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-1px)}
+.oa-slot-acts{display:inline-flex;align-items:center;gap:4px;flex:none}
+.oa-mini-btn{
+  width:22px;height:22px;border-radius:7px;border:1px solid var(--line-soft);background:rgba(255,255,255,.78);
+  color:var(--ink2);font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;transition:all .14s;
+}
+body.night .oa-mini-btn{background:rgba(255,255,255,.08);color:#d7eeea;border-color:rgba(159,196,192,.22)}
+.oa-mini-btn:hover{border-color:var(--teal);color:var(--teal)}
+.oa-mini-btn.del:hover{border-color:#ef4444;color:#ef4444;background:rgba(239,68,68,.10)}
+.oa-mk-sel{
+  height:24px;border-radius:7px;border:1px solid var(--line-soft);background:rgba(255,255,255,.86);
+  color:var(--ink);font-size:10.5px;font-weight:650;padding:0 5px;outline:none;cursor:pointer;max-width:118px;
+}
+body.night .oa-mk-sel{background:rgba(6,18,22,.78);color:#EAF6F3;border-color:rgba(159,196,192,.24)}
+.roi-box.is-blur{background:rgba(148,163,184,.18);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border-style:dashed}
 @media(max-width:760px){.oa-assets-grid{grid-template-columns:1fr}}
 
 /* 图片转动画顶栏控制胶囊 */
@@ -1663,7 +1690,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </div>
     </div>
 
-    <!-- Tab 2：首屏 3 点多点聚焦框（04 / 06 / 09 专用） -->
+    <!-- Tab 2：首屏多点聚焦框与隐私遮罩（自由增减） -->
     <div class="dir-pane" id="pane-rois">
       <div class="roi-stage-col">
         <div class="roi-canvas" id="roi-canvas">
@@ -1672,17 +1699,23 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
           <div id="roi-boxes-layer"></div>
         </div>
         <div class="roi-tip">
-          <span>操作提示：点击右侧或画布选中焦点框 → 拖拽移动 / 四角缩放 / 空白处直接框选</span>
+          <span>操作提示：点击右侧或画布选中区域 → 拖拽移动 / 四角缩放 / 空白处直接框选（支持自由增删聚焦框与隐私遮罩）</span>
           <span class="mono" id="roi-active-read">FOCUS 01</span>
         </div>
       </div>
       <div class="roi-side">
-        <div id="roi-slots"></div>
+        <div class="oa-add-bar" id="roi-addbar">
+          <span class="oa-add-bar-lbl">自由增减网页自定义区域标识：</span>
+          <button type="button" class="oa-add-chip" data-add-roi="focus">＋ 🎯 聚焦框</button>
+          <button type="button" class="oa-add-chip" data-add-roi="mask">＋ 🙈 纯色遮罩</button>
+          <button type="button" class="oa-add-chip" data-add-roi="blur">＋ 🌫 模糊打码</button>
+        </div>
+        <div id="roi-slots" style="max-height:335px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px"></div>
         <div class="roi-foot">
           <button class="d-btn" id="roi-reset-btn" type="button" title="恢复自动识别的初始聚焦框">↺ 自动识别</button>
           <div style="display:flex;gap:7px">
             <button class="d-btn" id="roi-cancel-btn" type="button">取消</button>
-            <button class="btn-teal" id="roi-apply-btn" type="button">✓ 应用聚焦框</button>
+            <button class="btn-teal" id="roi-apply-btn" type="button">✓ 应用区域标识</button>
           </div>
         </div>
       </div>
@@ -1695,11 +1728,12 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   <div class="roi-modal">
     <div class="roi-head">
       <div class="roi-head-l">
-        <h2>🧩 图片元素拆解与镜头编排编辑器</h2>
-        <span style="font-size:12px;color:var(--ink3)">拖拽/缩放调整解析出的文字与画面元素框，点击「应用」将自动重做干净底图与漫水抠像，并驱动全部 15 式动效</span>
+        <h2>🧩 图片元素拆解与隐私遮罩编辑器</h2>
+        <span style="font-size:12px;color:var(--ink3)">自由增减元素框或隐私遮罩/打码框，点击「应用」自动重做无痕底图与漫水抠像，并驱动全部 24 式动效</span>
       </div>
       <div class="roi-head-r">
         <button class="d-btn" id="iel-auto-btn" type="button">🪄 自动重新解析</button>
+        <button class="d-btn" id="iel-add-mask-btn" type="button" title="新增隐私擦除或模糊打码区域，可添加任意多个">＋ 🙈 隐私遮罩</button>
         <button class="d-btn" id="iel-add-btn" type="button">＋ 新增元素框</button>
         <button class="d-btn icon-only" id="iel-close-x" type="button" title="关闭">✕</button>
       </div>
@@ -1761,10 +1795,11 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </div>
 
       <div class="roi-side">
-        <div id="oa-cal-slots" style="max-height:385px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px"></div>
+        <div class="oa-add-bar" id="oa-cal-addbar"></div>
+        <div id="oa-cal-slots" style="max-height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px"></div>
 
-        <div class="oa-cal-bgrow" id="oa-cal-bgrow" style="display:none">
-          <span>聊天底色（隐藏头像用）</span>
+        <div class="oa-cal-bgrow" id="oa-cal-bgrow">
+          <span>遮罩底色（隐藏头像/遮罩用）</span>
           <div style="display:flex;align-items:center;gap:6px">
             <input type="color" id="oa-cal-bgcol" value="#1e1e1f">
             <button type="button" class="d-btn" id="oa-cal-pickbg" style="height:26px;padding:0 9px;font-size:11px">🪄 自动吸色</button>
@@ -1989,15 +2024,24 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     try { localStorage.setItem('wr_auto_open_oacal_v1', v ? '1' : '0'); } catch (e) {}
   }
   function oaDefaultBoxes() {
+    var av = { x: 0.8955, y: 0.5160, w: 0.0910, h: 0.0720 };
+    var sent = { x: 0.6250, y: 0.5120, w: 0.2750, h: 0.0820 };
+    var rep = { x: 0.0120, y: 0.6020, w: 0.7350, h: 0.1960 };
     return {
       crop1:      { x: 0,      y: 0,      w: 1,      h: 1 },
       dmBox:      { x: 0.2575, y: 0.2930, w: 0.1767, h: 0.0443 },
       crop2:      { x: 0,      y: 0,      w: 1,      h: 1 },
-      avatarBox:  { x: 0.8955, y: 0.5160, w: 0.0910, h: 0.0720 },
-      sentBox:    { x: 0.6250, y: 0.5120, w: 0.2750, h: 0.0820 },
-      replyBox:   { x: 0.0120, y: 0.6020, w: 0.7350, h: 0.1960 },
+      avatarBox:  av,
+      sentBox:    sent,
+      replyBox:   rep,
       inputBox:   { x: 0.0340, y: 0.8240, w: 0.8000, h: 0.0920 },
       sendBtnBox: { x: 0.8820, y: 0.9380, w: 0.0865, h: 0.0450 },
+      markers1:   [],
+      markers2:   [
+        { id: 'm2-av1',    type: 'avatar', label: '隐藏头像 #1', x: av.x,   y: av.y,   w: av.w,   h: av.h },
+        { id: 'm2-sent1',  type: 'sent',   label: '发送气泡 #1', x: sent.x, y: sent.y, w: sent.w, h: sent.h },
+        { id: 'm2-reply1', type: 'reply',  label: '回复高光 #1', x: rep.x,  y: rep.y,  w: rep.w,  h: rep.h },
+      ],
     };
   }
   function ensureOAOrig(oa) {
@@ -2007,15 +2051,28 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     if (!oa.crop1) oa.crop1 = Object.assign({}, d.crop1);
     if (!oa.crop2) oa.crop2 = Object.assign({}, d.crop2);
     if (!oa._raw) {
+      var av0 = Object.assign({}, oa.avatarBox || d.avatarBox);
+      var sn0 = Object.assign({}, oa.sentBox || d.sentBox);
+      var rp0 = Object.assign({}, oa.replyBox || d.replyBox);
+      var mk1 = Array.isArray(oa.markers1) ? JSON.parse(JSON.stringify(oa.markers1)) : [];
+      var mk2 = Array.isArray(oa.markers2) ? JSON.parse(JSON.stringify(oa.markers2)) : [
+        { id: 'm2-av1',    type: 'avatar', label: '隐藏头像 #1', x: av0.x, y: av0.y, w: av0.w, h: av0.h },
+        { id: 'm2-sent1',  type: 'sent',   label: '发送气泡 #1', x: sn0.x, y: sn0.y, w: sn0.w, h: sn0.h },
+        { id: 'm2-reply1', type: 'reply',  label: '回复高光 #1', x: rp0.x, y: rp0.y, w: rp0.w, h: rp0.h },
+      ];
       oa._raw = {
         dmBox:      Object.assign({}, oa.dmBox || d.dmBox),
-        avatarBox:  Object.assign({}, oa.avatarBox || d.avatarBox),
-        sentBox:    Object.assign({}, oa.sentBox || d.sentBox),
-        replyBox:   Object.assign({}, oa.replyBox || d.replyBox),
+        avatarBox:  av0,
+        sentBox:    sn0,
+        replyBox:   rp0,
         inputBox:   Object.assign({}, oa.inputBox || d.inputBox),
         sendBtnBox: Object.assign({}, oa.sendBtnBox || d.sendBtnBox),
+        markers1:   mk1,
+        markers2:   mk2,
       };
     }
+    if (!Array.isArray(oa._raw.markers1)) oa._raw.markers1 = [];
+    if (!Array.isArray(oa._raw.markers2)) oa._raw.markers2 = JSON.parse(JSON.stringify(d.markers2));
     return oa;
   }
   function syncOACalBtnBadge() {
@@ -3006,22 +3063,110 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     toast('已恢复默认演示素材（星辰动效实验室 · Halo2026）');
   });
 
-  /* ---------- 公众号双图显示区域（裁切）与高光框可视化校准编辑器 (#oa-roi-mask) ---------- */
-  var OA_CAL_DEFS = {
+  /* ---------- 公众号双图显示区域（裁切）与自定义多区域标识校准编辑器 (#oa-roi-mask) ---------- */
+  var OA_CORE_DEFS = {
     img1: [
       { key: 'crop1', short: '显示区域', label: '📺 画面显示区域（裁切）', color: '#10b981', isCrop: true, desc: '拖四角裁掉手机状态栏或多余黑边，留满幅则整图展示' },
       { key: 'dmBox', short: '私信高光', label: '🎯「私信」高光点击框', color: '#38bdf8', desc: '镜头推近、边缘发光与鼠标精准点击落点' },
     ],
     img2: [
       { key: 'crop2',      short: '显示区域',   label: '📺 画面显示区域（裁切）', color: '#10b981', isCrop: true, desc: '限定图 2 在舞台中实际裁剪展示的画面范围' },
-      { key: 'avatarBox',  short: '隐藏头像',   label: '🙈 隐藏右侧头像区', color: '#f43f5e', desc: '自动用聊天底色遮盖此区保护个人隐私' },
-      { key: 'sentBox',    short: '发送气泡',   label: '🟢 发送的关键词气泡', color: '#22c55e', desc: '发送前隐藏，敲完字按发送后瞬间弹显' },
-      { key: 'replyBox',   short: '回复高光',   label: '✨ 自动回复高光框', color: '#a855f7', desc: '发送后弹出并亮起青绿高光边框' },
       { key: 'inputBox',   short: '打字输入区', label: '⌨️ 输入框打字区', color: '#f59e0b', tagInside: true, desc: '镜头特写放大并逐字敲击关键词的位置' },
       { key: 'sendBtnBox', short: '发送键',     label: '📤「发送」按键位置', color: '#06b6d4', desc: '有字输入时变微信绿并触发点击波纹' },
     ],
   };
-  var oaCal = { tab: 'img1', activeKey: 'dmBox', draft: null, drag: null };
+  var OA_MK_TYPES = {
+    avatar:    { name: '🙈 隐藏头像', short: '隐藏头像', color: '#f43f5e', desc: '随「隐藏头像」开关以底色遮盖，可添加多个覆盖历史对话头像', defBox: { x: 0.885, y: 0.24, w: 0.095, h: 0.075 } },
+    mask:      { name: '⬛ 纯色遮罩', short: '纯色遮罩', color: '#e11d48', desc: '常驻用底色无缝遮挡历史对话、昵称、微信号等隐私信息', defBox: { x: 0.12, y: 0.18, w: 0.68, h: 0.14 } },
+    blur:      { name: '🌫 模糊打码', short: '模糊打码', color: '#64748b', desc: '毛玻璃柔焦打码，无需吸色即可遮挡花色背景或敏感文字', defBox: { x: 0.15, y: 0.22, w: 0.56, h: 0.11 } },
+    sent:      { name: '🟢 发送气泡', short: '发送气泡', color: '#22c55e', desc: '发送前隐藏，敲完关键词点击发送后瞬间弹显', defBox: { x: 0.62, y: 0.42, w: 0.26, h: 0.08 } },
+    reply:     { name: '✨ 回复高光', short: '回复高光', color: '#a855f7', desc: '发送后延迟弹出并亮起青绿高光边框，支持多条回复同时高亮', defBox: { x: 0.04, y: 0.56, w: 0.70, h: 0.16 } },
+    highlight: { name: '🖍 重点标注', short: '重点标注', color: '#0ea5e9', desc: '常亮高亮外框，用于额外圈出重点文字、按钮或二维码', defBox: { x: 0.18, y: 0.36, w: 0.44, h: 0.12 } },
+  };
+  var OA_ADD_BTNS = {
+    img1: [
+      { type: 'mask',      label: '＋ 🙈 纯色遮罩' },
+      { type: 'blur',      label: '＋ 🌫 模糊打码' },
+      { type: 'highlight', label: '＋ 🖍 重点标注' },
+    ],
+    img2: [
+      { type: 'avatar',    label: '＋ 🙈 隐藏头像' },
+      { type: 'mask',      label: '＋ ⬛ 遮挡记录' },
+      { type: 'blur',      label: '＋ 🌫 模糊打码' },
+      { type: 'sent',      label: '＋ 🟢 发送气泡' },
+      { type: 'reply',     label: '＋ ✨ 回复高光' },
+      { type: 'highlight', label: '＋ 🖍 重点标注' },
+    ],
+  };
+  var OA_TYPE_OPTS = {
+    img1: ['mask', 'blur', 'highlight'],
+    img2: ['avatar', 'mask', 'blur', 'sent', 'reply', 'highlight'],
+  };
+  var oaCal = { tab: 'img1', activeKey: 'dmBox', draft: null, drag: null, seq: 10 };
+
+  function getOACalMarkers(tab) {
+    if (!oaCal.draft) return [];
+    return (tab || oaCal.tab) === 'img1' ? oaCal.draft.markers1 : oaCal.draft.markers2;
+  }
+  function getOACalBoxByKey(key) {
+    if (!oaCal.draft || !key) return null;
+    if (key.indexOf('mk:') === 0) {
+      var id = key.slice(3);
+      var list = getOACalMarkers();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) return list[i];
+      }
+      return null;
+    }
+    return oaCal.draft[key] || null;
+  }
+  function nextOAMarkerLabel(list, type) {
+    var meta = OA_MK_TYPES[type] || OA_MK_TYPES.mask;
+    var cnt = list.filter(function (m) { return m.type === type; }).length;
+    return meta.short + ' #' + (cnt + 1);
+  }
+  function addOACalMarker(type, cloneFrom) {
+    if (!oaCal.draft) return;
+    var list = getOACalMarkers();
+    if (list.length >= 16) { toast('单张截图最多添加 16 个自定义区域标识'); return; }
+    var meta = OA_MK_TYPES[type] || OA_MK_TYPES.mask;
+    var base = cloneFrom
+      ? {
+          x: Math.min(0.92, Math.max(0.01, cloneFrom.x)),
+          y: Math.max(0.02, cloneFrom.y > 0.24 ? (cloneFrom.y - Math.max(0.12, cloneFrom.h + 0.04)) : Math.min(0.88, cloneFrom.y + cloneFrom.h + 0.04)),
+          w: cloneFrom.w,
+          h: cloneFrom.h,
+        }
+      : Object.assign({}, meta.defBox);
+    if (!cloneFrom) {
+      var shift = (list.length % 4) * 0.035;
+      base.y = Math.min(0.84, Math.max(0.04, base.y + shift - 0.04));
+    }
+    var mk = {
+      id: 'mk_' + (++oaCal.seq) + '_' + Date.now().toString(36).slice(-4),
+      type: type,
+      label: nextOAMarkerLabel(list, type),
+      x: +Math.max(0, Math.min(1 - base.w, base.x)).toFixed(4),
+      y: +Math.max(0, Math.min(1 - base.h, base.y)).toFixed(4),
+      w: +Math.max(0.03, Math.min(1, base.w)).toFixed(4),
+      h: +Math.max(0.03, Math.min(1, base.h)).toFixed(4),
+    };
+    list.push(mk);
+    oaCal.activeKey = 'mk:' + mk.id;
+    renderOACalEditor();
+    toast('已添加：' + mk.label + '（在画布上拖拽对齐即可）');
+  }
+  function removeOACalMarker(id) {
+    var list = getOACalMarkers();
+    var idx = list.findIndex(function (m) { return m.id === id; });
+    if (idx < 0) return;
+    var removed = list.splice(idx, 1)[0];
+    if (oaCal.activeKey === 'mk:' + id) {
+      oaCal.activeKey = oaCal.tab === 'img1' ? 'dmBox' : (list[0] ? ('mk:' + list[0].id) : 'inputBox');
+    }
+    renderOACalEditor();
+    toast('已移除：' + (removed.label || '自定义区域'));
+  }
 
   function fitOACalCanvas() {
     if (!oaCal.draft) return;
@@ -3041,27 +3186,58 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
   function renderOACalEditor() {
     if (!oaCal.draft) return;
-    var defs = OA_CAL_DEFS[oaCal.tab];
     var is1 = oaCal.tab === 'img1';
+    var coreDefs = OA_CORE_DEFS[oaCal.tab];
+    var markers = getOACalMarkers();
     var iw = is1 ? (oaCal.draft.origImg1W || 532) : (oaCal.draft.origImg2W || 593);
     var ih = is1 ? (oaCal.draft.origImg1H || 768) : (oaCal.draft.origImg2H || 628);
     $('oa-cal-img').src = is1 ? oaCal.draft.origImg1 : oaCal.draft.origImg2;
-    $('oa-cal-bgrow').style.display = is1 ? 'none' : 'flex';
+    $('oa-cal-bgrow').style.display = (is1 && !markers.some(function (m) { return m.type === 'mask'; })) ? 'none' : 'flex';
     $('oa-cal-bgcol').value = oaCal.draft.chatBg || '#1e1e1f';
     fitOACalCanvas();
 
+    var addBar = $('oa-cal-addbar');
+    if (addBar) {
+      var btns = OA_ADD_BTNS[oaCal.tab] || [];
+      addBar.innerHTML = '<span class="oa-add-bar-lbl">自由添加自定义区域标识（支持多个头像遮罩 / 遮挡旧记录 / 多高光）：</span>'
+        + btns.map(function (bt) {
+          return '<button type="button" class="oa-add-chip" data-add-type="' + bt.type + '">' + bt.label + '</button>';
+        }).join('');
+      Array.prototype.forEach.call(addBar.querySelectorAll('.oa-add-chip'), function (bt) {
+        bt.addEventListener('click', function () { addOACalMarker(bt.getAttribute('data-add-type')); });
+      });
+    }
+
+    var items = [];
+    items.push({ kind: 'core', key: coreDefs[0].key, def: coreDefs[0], box: oaCal.draft[coreDefs[0].key] });
+    markers.forEach(function (m, idx) {
+      var meta = OA_MK_TYPES[m.type] || OA_MK_TYPES.mask;
+      items.push({
+        kind: 'mk',
+        key: 'mk:' + m.id,
+        mk: m,
+        idx: idx,
+        def: { short: m.label || meta.short, label: meta.name + ' · ' + (m.label || meta.short), color: meta.color, desc: meta.desc, isBlur: m.type === 'blur' },
+        box: m,
+      });
+    });
+    for (var ci = 1; ci < coreDefs.length; ci++) {
+      items.push({ kind: 'core', key: coreDefs[ci].key, def: coreDefs[ci], box: oaCal.draft[coreDefs[ci].key] });
+    }
+
     var boxesEl = $('oa-cal-boxes');
-    boxesEl.innerHTML = defs.map(function (def) {
-      var b = oaCal.draft[def.key];
-      var act = def.key === oaCal.activeKey ? ' active' : '';
+    boxesEl.innerHTML = items.map(function (it) {
+      var b = it.box, def = it.def;
+      var act = it.key === oaCal.activeKey ? ' active' : '';
       var inside = (b.y < 0.065 || def.tagInside) ? ' inside' : '';
       var alignR = (b.x > 0.72 && !def.isCrop) ? ' align-r' : '';
       var isCropped = def.isCrop && (b.x > 0.005 || b.y > 0.005 || b.w < 0.99 || b.h < 0.99);
-      var cls = def.isCrop ? ('oa-cal-crop' + (isCropped ? ' cropped' : '') + act) : ('roi-box' + act);
-      return '<div class="' + cls + '" data-ok="' + def.key + '" style="--rc:' + def.color
+      var blurCls = def.isBlur ? ' is-blur' : '';
+      var cls = def.isCrop ? ('oa-cal-crop' + (isCropped ? ' cropped' : '') + act) : ('roi-box' + blurCls + act);
+      return '<div class="' + cls + '" data-ok="' + it.key + '" style="--rc:' + def.color
         + ';left:' + (b.x * 100).toFixed(2) + '%;top:' + (b.y * 100).toFixed(2)
         + '%;width:' + (b.w * 100).toFixed(2) + '%;height:' + (b.h * 100).toFixed(2) + '%">'
-        + '<span class="roi-box-tag' + inside + alignR + '" style="background:' + def.color + '">' + (def.short || def.label) + '</span>'
+        + '<span class="roi-box-tag' + inside + alignR + '" style="background:' + def.color + '">' + String(def.short || def.label).replace(/</g, '&lt;') + '</span>'
         + '<i class="roi-hdl" data-dir="nw" style="border-color:' + def.color + '"></i>'
         + '<i class="roi-hdl" data-dir="ne" style="border-color:' + def.color + '"></i>'
         + '<i class="roi-hdl" data-dir="sw" style="border-color:' + def.color + '"></i>'
@@ -3070,35 +3246,90 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     }).join('');
 
     var slotsEl = $('oa-cal-slots');
-    slotsEl.innerHTML = defs.map(function (def) {
-      var b = oaCal.draft[def.key];
-      var act = def.key === oaCal.activeKey ? ' active' : '';
-      return '<div class="roi-slot' + act + '" data-ok="' + def.key + '" style="--rc:' + def.color + ';padding:9px 11px;gap:4px">'
+    var allowedTypes = OA_TYPE_OPTS[oaCal.tab] || [];
+    slotsEl.innerHTML = items.map(function (it) {
+      var b = it.box, def = it.def;
+      var act = it.key === oaCal.activeKey ? ' active' : '';
+      if (it.kind === 'mk') {
+        var m = it.mk;
+        var optsHtml = allowedTypes.map(function (tp) {
+          var mt = OA_MK_TYPES[tp];
+          return '<option value="' + tp + '"' + (m.type === tp ? ' selected' : '') + '>' + mt.name + '</option>';
+        }).join('');
+        return '<div class="roi-slot' + act + '" data-ok="' + it.key + '" style="--rc:' + def.color + ';padding:8px 10px;gap:5px">'
+          + '<div class="roi-slot-top">'
+          + '  <span class="roi-slot-title"><i></i><span>' + String(m.label || def.short).replace(/</g, '&lt;') + '</span></span>'
+          + '  <span class="oa-slot-acts">'
+          + '    <select class="oa-mk-sel" data-mk-id="' + m.id + '" title="切换该区域的标识类型">' + optsHtml + '</select>'
+          + '    <button type="button" class="oa-mini-btn oa-mk-dup" data-mk-id="' + m.id + '" title="复制一份同尺寸标识（方便遮挡多个头像/气泡）">⧉</button>'
+          + '    <button type="button" class="oa-mini-btn del oa-mk-del" data-mk-id="' + m.id + '" title="删除此区域标识">✕</button>'
+          + '  </span>'
+          + '</div>'
+          + '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink3)">'
+          + '  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + def.desc + '</span>'
+          + '  <span class="mono" style="flex:none">' + Math.round(b.w * iw) + '×' + Math.round(b.h * ih) + '</span>'
+          + '</div>'
+          + '</div>';
+      }
+      return '<div class="roi-slot' + act + '" data-ok="' + it.key + '" style="--rc:' + def.color + ';padding:8px 10px;gap:4px">'
         + '<div class="roi-slot-top">'
         + '  <span class="roi-slot-title"><i></i><span>' + def.label + '</span></span>'
         + '  <span class="mono" style="font-size:10px;color:var(--ink3)">' + Math.round(b.w * iw) + '×' + Math.round(b.h * ih) + '</span>'
         + '</div>'
-        + '<div style="font-size:11px;color:var(--ink3);line-height:1.38">' + def.desc + '</div>'
+        + '<div style="font-size:10.5px;color:var(--ink3);line-height:1.35">' + def.desc + '</div>'
         + '</div>';
     }).join('');
 
     Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-slot'), function (sl) {
-      sl.addEventListener('click', function () {
+      sl.addEventListener('click', function (e) {
+        if (e.target.closest('select,button')) return;
         oaCal.activeKey = sl.getAttribute('data-ok');
         renderOACalEditor();
       });
     });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.oa-mk-sel'), function (sel) {
+      sel.addEventListener('click', function (e) { e.stopPropagation(); });
+      sel.addEventListener('change', function () {
+        var id = sel.getAttribute('data-mk-id');
+        var list = getOACalMarkers();
+        var mk = list.find(function (m) { return m.id === id; });
+        if (!mk) return;
+        var newType = sel.value;
+        mk.type = newType;
+        var sameCnt = list.filter(function (m) { return m.type === newType; }).indexOf(mk) + 1;
+        mk.label = (OA_MK_TYPES[newType] ? OA_MK_TYPES[newType].short : '区域') + ' #' + Math.max(1, sameCnt);
+        renderOACalEditor();
+      });
+    });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.oa-mk-dup'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var id = btn.getAttribute('data-mk-id');
+        var mk = getOACalMarkers().find(function (m) { return m.id === id; });
+        if (mk) addOACalMarker(mk.type, mk);
+      });
+    });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.oa-mk-del'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        removeOACalMarker(btn.getAttribute('data-mk-id'));
+      });
+    });
 
-    var curB = oaCal.draft[oaCal.activeKey];
-    var curDef = defs.find(function (d) { return d.key === oaCal.activeKey; }) || defs[0];
-    if (curB && curDef) {
-      $('oa-cal-read').textContent = curDef.label + ' · ' + Math.round(curB.w * iw) + '×' + Math.round(curB.h * ih) + 'px';
+    var curItem = items.find(function (it) { return it.key === oaCal.activeKey; }) || items[0];
+    if (curItem) {
+      $('oa-cal-read').textContent = (curItem.def.short || curItem.def.label) + ' · ' + Math.round(curItem.box.w * iw) + '×' + Math.round(curItem.box.h * ih) + 'px';
     }
   }
 
   function switchOACalTab(tab) {
     oaCal.tab = tab === 'img2' ? 'img2' : 'img1';
-    oaCal.activeKey = oaCal.tab === 'img1' ? 'dmBox' : 'replyBox';
+    if (oaCal.tab === 'img1') {
+      oaCal.activeKey = 'dmBox';
+    } else {
+      var rep = oaCal.draft && oaCal.draft.markers2 && oaCal.draft.markers2.find(function (m) { return m.type === 'reply'; });
+      oaCal.activeKey = rep ? ('mk:' + rep.id) : (oaCal.draft && oaCal.draft.markers2 && oaCal.draft.markers2[0] ? ('mk:' + oaCal.draft.markers2[0].id) : 'inputBox');
+    }
     Array.prototype.forEach.call($('oa-cal-tabs').querySelectorAll('button'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-tab') === oaCal.tab);
     });
@@ -3119,6 +3350,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       replyBox:   Object.assign({}, CURRENT_OA._raw.replyBox),
       inputBox:   Object.assign({}, CURRENT_OA._raw.inputBox),
       sendBtnBox: Object.assign({}, CURRENT_OA._raw.sendBtnBox),
+      markers1:   JSON.parse(JSON.stringify(CURRENT_OA._raw.markers1 || [])),
+      markers2:   JSON.parse(JSON.stringify(CURRENT_OA._raw.markers2 || [])),
     };
     if ($('oa-auto-cal-chk')) $('oa-auto-cal-chk').checked = getAutoOpenOACalPref();
     $('oa-roi-mask').classList.add('on');
@@ -3126,24 +3359,32 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     setTimeout(fitOACalCanvas, 40);
   }
 
-  function cropOAImageAsync(origSrc, origW, origH, crop, boxMap) {
+  function remapBoxToCrop(b, crop, full) {
+    if (full) return { x: b.x, y: b.y, w: b.w, h: b.h };
+    var nx = Math.max(0, Math.min(0.96, (b.x - crop.x) / Math.max(0.05, crop.w)));
+    var ny = Math.max(0, Math.min(0.96, (b.y - crop.y) / Math.max(0.05, crop.h)));
+    var nw = Math.max(0.025, Math.min(1 - nx, b.w / Math.max(0.05, crop.w)));
+    var nh = Math.max(0.025, Math.min(1 - ny, b.h / Math.max(0.05, crop.h)));
+    return { x: +nx.toFixed(4), y: +ny.toFixed(4), w: +nw.toFixed(4), h: +nh.toFixed(4) };
+  }
+
+  function cropOAImageAsync(origSrc, origW, origH, crop, boxMap, markers) {
     return new Promise(function (resolve) {
       var full = crop.x <= 0.004 && crop.y <= 0.004 && crop.w >= 0.992 && crop.h >= 0.992;
       var mapped = {};
       Object.keys(boxMap).forEach(function (k) {
-        var b = boxMap[k];
-        if (full) {
-          mapped[k] = Object.assign({}, b);
-        } else {
-          var nx = Math.max(0, Math.min(0.96, (b.x - crop.x) / Math.max(0.05, crop.w)));
-          var ny = Math.max(0, Math.min(0.96, (b.y - crop.y) / Math.max(0.05, crop.h)));
-          var nw = Math.max(0.03, Math.min(1 - nx, b.w / Math.max(0.05, crop.w)));
-          var nh = Math.max(0.03, Math.min(1 - ny, b.h / Math.max(0.05, crop.h)));
-          mapped[k] = { x: +nx.toFixed(4), y: +ny.toFixed(4), w: +nw.toFixed(4), h: +nh.toFixed(4) };
-        }
+        mapped[k] = remapBoxToCrop(boxMap[k], crop, full);
+      });
+      var mappedMarkers = (markers || []).filter(function (m) {
+        if (full) return true;
+        return (m.x + m.w) > crop.x + 0.005 && m.x < (crop.x + crop.w - 0.005)
+          && (m.y + m.h) > crop.y + 0.005 && m.y < (crop.y + crop.h - 0.005);
+      }).map(function (m) {
+        var rb = remapBoxToCrop(m, crop, full);
+        return Object.assign({}, m, rb);
       });
       if (full || !origSrc) {
-        resolve({ src: origSrc, w: origW, h: origH, boxes: mapped });
+        resolve({ src: origSrc, w: origW, h: origH, boxes: mapped, markers: mappedMarkers });
         return;
       }
       var im = new Image();
@@ -3158,9 +3399,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         cv.width = sw; cv.height = sh;
         var cx = cv.getContext('2d');
         cx.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
-        resolve({ src: cv.toDataURL('image/png'), w: sw, h: sh, boxes: mapped });
+        resolve({ src: cv.toDataURL('image/png'), w: sw, h: sh, boxes: mapped, markers: mappedMarkers });
       };
-      im.onerror = function () { resolve({ src: origSrc, w: origW, h: origH, boxes: mapped }); };
+      im.onerror = function () { resolve({ src: origSrc, w: origW, h: origH, boxes: mapped, markers: mappedMarkers }); };
       im.src = origSrc;
     });
   }
@@ -3174,14 +3415,19 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     var boxEl = e.target.closest('[data-ok]');
     if (hdl && boxEl) {
       var k = boxEl.getAttribute('data-ok');
+      var curB = getOACalBoxByKey(k);
+      if (!curB) return;
       oaCal.activeKey = k;
-      oaCal.drag = { mode: 'resize', dir: hdl.getAttribute('data-dir'), key: k, sx: nx, sy: ny, orig: Object.assign({}, oaCal.draft[k]), rect: rect };
+      oaCal.drag = { mode: 'resize', dir: hdl.getAttribute('data-dir'), key: k, sx: nx, sy: ny, orig: Object.assign({}, curB), rect: rect };
     } else if (boxEl) {
       var k2 = boxEl.getAttribute('data-ok');
+      var curB2 = getOACalBoxByKey(k2);
+      if (!curB2) return;
       oaCal.activeKey = k2;
-      oaCal.drag = { mode: 'move', key: k2, sx: nx, sy: ny, orig: Object.assign({}, oaCal.draft[k2]), rect: rect };
+      oaCal.drag = { mode: 'move', key: k2, sx: nx, sy: ny, orig: Object.assign({}, curB2), rect: rect };
       renderOACalEditor();
     } else {
+      if (!getOACalBoxByKey(oaCal.activeKey)) return;
       oaCal.drag = { mode: 'draw', key: oaCal.activeKey, sx: nx, sy: ny, rect: rect };
     }
     $('oa-cal-canvas').setPointerCapture && $('oa-cal-canvas').setPointerCapture(e.pointerId);
@@ -3192,8 +3438,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     var d = oaCal.drag;
     var nx = Math.max(0, Math.min(1, (e.clientX - d.rect.left) / d.rect.width));
     var ny = Math.max(0, Math.min(1, (e.clientY - d.rect.top) / d.rect.height));
-    var b = oaCal.draft[d.key];
-    var minSz = (d.key === 'crop1' || d.key === 'crop2') ? 0.16 : 0.03;
+    var b = getOACalBoxByKey(d.key);
+    if (!b) return;
+    var minSz = (d.key === 'crop1' || d.key === 'crop2') ? 0.16 : 0.025;
     if (d.mode === 'move') {
       b.x = +Math.max(0, Math.min(1 - d.orig.w, d.orig.x + (nx - d.sx))).toFixed(4);
       b.y = +Math.max(0, Math.min(1 - d.orig.h, d.orig.y + (ny - d.sy))).toFixed(4);
@@ -3251,29 +3498,36 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   $('oa-cal-bgcol').addEventListener('input', function () { if (oaCal.draft) oaCal.draft.chatBg = this.value; });
   $('oa-cal-pickbg').addEventListener('click', function () {
     if (!oaCal.draft) return;
-    sampleChatBgAt(oaCal.draft.origImg2, oaCal.draft.avatarBox, function (hex) {
+    var is1 = oaCal.tab === 'img1';
+    var src = is1 ? oaCal.draft.origImg1 : oaCal.draft.origImg2;
+    var targetBox = getOACalBoxByKey(oaCal.activeKey) || (oaCal.draft.markers2 && oaCal.draft.markers2[0]) || oaCal.draft.avatarBox;
+    sampleChatBgAt(src, targetBox, function (hex) {
       oaCal.draft.chatBg = hex;
       $('oa-cal-bgcol').value = hex;
-      toast('已自动吸取头像旁聊天底色：' + hex);
+      toast('已自动吸取附近底色：' + hex);
     });
   });
   $('oa-cal-reset-btn').addEventListener('click', function () {
     if (!oaCal.draft) return;
     var d = oaDefaultBoxes();
     Object.assign(oaCal.draft, d);
+    oaCal.activeKey = oaCal.tab === 'img1' ? 'dmBox' : 'mk:m2-reply1';
     renderOACalEditor();
-    toast('已恢复满幅显示与默认高光位置');
+    toast('已恢复满幅显示与默认区域标识');
   });
   $('oa-cal-apply-btn').addEventListener('click', function () {
     if (!oaCal.draft) return;
     var dr = oaCal.draft;
     $('oa-roi-mask').classList.remove('on');
+    var firstAv = dr.markers2.find(function (m) { return m.type === 'avatar' || m.type === 'mask'; }) || dr.avatarBox;
+    var firstSn = dr.markers2.find(function (m) { return m.type === 'sent'; }) || dr.sentBox;
+    var firstRp = dr.markers2.find(function (m) { return m.type === 'reply'; }) || dr.replyBox;
     Promise.all([
-      cropOAImageAsync(dr.origImg1, dr.origImg1W, dr.origImg1H, dr.crop1, { dmBox: dr.dmBox }),
+      cropOAImageAsync(dr.origImg1, dr.origImg1W, dr.origImg1H, dr.crop1, { dmBox: dr.dmBox }, dr.markers1),
       cropOAImageAsync(dr.origImg2, dr.origImg2W, dr.origImg2H, dr.crop2, {
-        avatarBox: dr.avatarBox, sentBox: dr.sentBox, replyBox: dr.replyBox,
+        avatarBox: firstAv, sentBox: firstSn, replyBox: firstRp,
         inputBox: dr.inputBox, sendBtnBox: dr.sendBtnBox,
-      }),
+      }, dr.markers2),
     ]).then(function (res) {
       var r1 = res[0], r2 = res[1];
       CURRENT_OA.img1 = r1.src; CURRENT_OA.img1W = r1.w; CURRENT_OA.img1H = r1.h;
@@ -3282,11 +3536,13 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       CURRENT_OA.crop2 = Object.assign({}, dr.crop2);
       CURRENT_OA._raw = {
         dmBox: Object.assign({}, dr.dmBox),
-        avatarBox: Object.assign({}, dr.avatarBox),
-        sentBox: Object.assign({}, dr.sentBox),
-        replyBox: Object.assign({}, dr.replyBox),
+        avatarBox: Object.assign({}, firstAv),
+        sentBox: Object.assign({}, firstSn),
+        replyBox: Object.assign({}, firstRp),
         inputBox: Object.assign({}, dr.inputBox),
         sendBtnBox: Object.assign({}, dr.sendBtnBox),
+        markers1: JSON.parse(JSON.stringify(dr.markers1)),
+        markers2: JSON.parse(JSON.stringify(dr.markers2)),
       };
       CURRENT_OA.dmBox = r1.boxes.dmBox;
       CURRENT_OA.avatarBox = r2.boxes.avatarBox;
@@ -3294,11 +3550,14 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       CURRENT_OA.replyBox = r2.boxes.replyBox;
       CURRENT_OA.inputBox = r2.boxes.inputBox;
       CURRENT_OA.sendBtnBox = r2.boxes.sendBtnBox;
+      CURRENT_OA.markers1 = r1.markers;
+      CURRENT_OA.markers2 = r2.markers;
       CURRENT_OA.chatBg = dr.chatBg || '#1e1e1f';
       CURRENT_OA._isCalibrated = true;
       syncOACalBtnBadge();
       refreshOAStage();
-      toast('已应用自定义显示区域与高光坐标，同步全部 10 套模板！');
+      var totalMk = (r1.markers ? r1.markers.length : 0) + (r2.markers ? r2.markers.length : 0);
+      toast('已应用显示区域与 ' + totalMk + ' 个自定义标识，同步全部 10 套模板！');
     });
   });
 
@@ -3432,45 +3691,108 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   function renderRoiEditor() {
     var boxesLayer = $('roi-boxes-layer');
     var slotsEl = $('roi-slots');
+    function roiColorOf(b, i) {
+      if (b.kind === 'mask') return '#e11d48';
+      if (b.kind === 'blur') return '#64748b';
+      return ROI_COLORS[i % ROI_COLORS.length];
+    }
+    function roiKindTitle(b, i) {
+      if (b.kind === 'mask') return '🙈 遮罩';
+      if (b.kind === 'blur') return '🌫 打码';
+      return '🎯 焦点 0' + (i + 1);
+    }
     boxesLayer.innerHTML = roiEd.draft.map(function (b, i) {
-      var col = ROI_COLORS[i % ROI_COLORS.length];
+      var col = roiColorOf(b, i);
       var act = i === roiEd.active ? ' active' : '';
       var dis = b.enabled ? '' : ' disabled';
-      var lbl = String(b.label || '').trim();
+      var blurCls = b.kind === 'blur' ? ' is-blur' : '';
+      var lbl = String(b.label || (b.kind === 'mask' ? '隐私遮罩' : (b.kind === 'blur' ? '模糊打码' : ''))).trim();
       var inside = b.y < 0.065 ? ' inside' : '';
-      return '<div class="roi-box' + act + dis + '" data-ri="' + i + '" style="--rc:' + col
+      var alignR = b.x > 0.72 ? ' align-r' : '';
+      return '<div class="roi-box' + blurCls + act + dis + '" data-ri="' + i + '" style="--rc:' + col
         + ';left:' + (b.x * 100).toFixed(2) + '%;top:' + (b.y * 100).toFixed(2)
         + '%;width:' + (b.w * 100).toFixed(2) + '%;height:' + (b.h * 100).toFixed(2) + '%">'
-        + (lbl ? ('<span class="roi-box-tag' + inside + '">' + lbl.replace(/</g, '&lt;') + '</span>') : '')
+        + (lbl ? ('<span class="roi-box-tag' + inside + alignR + '">' + lbl.replace(/</g, '&lt;') + '</span>') : '')
         + '<i class="roi-hdl" data-dir="nw"></i><i class="roi-hdl" data-dir="ne"></i>'
         + '<i class="roi-hdl" data-dir="sw"></i><i class="roi-hdl" data-dir="se"></i>'
         + '</div>';
     }).join('');
 
     slotsEl.innerHTML = roiEd.draft.map(function (b, i) {
-      var col = ROI_COLORS[i % ROI_COLORS.length];
+      var col = roiColorOf(b, i);
       var act = i === roiEd.active ? ' active' : '';
+      var kind = b.kind || 'focus';
       var safeLbl = String(b.label || '').replace(/"/g, '&quot;');
-      return '<div class="roi-slot' + act + '" data-si="' + i + '" style="--rc:' + col + '">'
+      return '<div class="roi-slot' + act + '" data-si="' + i + '" style="--rc:' + col + ';padding:9px 10px;gap:6px">'
         + '<div class="roi-slot-top">'
-        + '  <span class="roi-slot-title"><i></i><span>焦点 0' + (i + 1) + '</span></span>'
-        + '  <label class="sw-lbl" style="font-size:11.5px"><input type="checkbox" class="roi-en-chk" data-si="' + i + '"' + (b.enabled ? ' checked' : '') + '> 显示</label>'
+        + '  <span class="roi-slot-title"><i></i><span>' + roiKindTitle(b, i) + '</span></span>'
+        + '  <span class="oa-slot-acts">'
+        + '    <select class="oa-mk-sel roi-kind-sel" data-si="' + i + '" title="切换标识类型">'
+        + '      <option value="focus"' + (kind === 'focus' ? ' selected' : '') + '>🎯 聚焦框</option>'
+        + '      <option value="mask"' + (kind === 'mask' ? ' selected' : '') + '>🙈 纯色遮罩</option>'
+        + '      <option value="blur"' + (kind === 'blur' ? ' selected' : '') + '>🌫 模糊打码</option>'
+        + '    </select>'
+        + '    <button type="button" class="oa-mini-btn roi-dup-btn" data-si="' + i + '" title="复制一份">⧉</button>'
+        + '    <button type="button" class="oa-mini-btn del roi-del-btn" data-si="' + i + '" title="删除此区域">✕</button>'
+        + '  </span>'
         + '</div>'
-        + '<input class="roi-lbl-in" type="text" data-si="' + i + '" value="' + safeLbl + '" placeholder="输入自定义标签文字（留空隐藏标签）">'
+        + (kind === 'focus'
+          ? ('<input class="roi-lbl-in" type="text" data-si="' + i + '" value="' + safeLbl + '" placeholder="输入自定义标签文字（留空隐藏标签）">')
+          : ('<div style="font-size:10.5px;color:var(--ink3)">' + (kind === 'blur' ? '对该区域进行毛玻璃模糊打码，同步全部 25 式网页动效' : '用周边背景无缝擦除遮盖该区域，同步全部 25 式网页动效') + '</div>'))
         + '<div class="roi-coords"><span>X ' + (b.x * 100).toFixed(1) + '% · Y ' + (b.y * 100).toFixed(1) + '%</span>'
-        + '<span>W ' + (b.w * 100).toFixed(1) + '% · H ' + (b.h * 100).toFixed(1) + '%</span></div>'
+        + '<label class="sw-lbl" style="font-size:10.5px"><input type="checkbox" class="roi-en-chk" data-si="' + i + '"' + (b.enabled ? ' checked' : '') + '> 启用</label></div>'
         + '</div>';
     }).join('');
 
     var cur = roiEd.draft[roiEd.active];
     if (cur) {
-      $('roi-active-read').textContent = '当前选中：焦点 0' + (roiEd.active + 1) + ' (' + Math.round(cur.w * 1440) + '×' + Math.round(cur.h * 900) + 'px)';
+      $('roi-active-read').textContent = '当前选中：' + roiKindTitle(cur, roiEd.active) + ' (' + Math.round(cur.w * 1440) + '×' + Math.round(cur.h * 900) + 'px)';
     }
 
     Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-slot'), function (sl) {
-      sl.addEventListener('click', function () {
+      sl.addEventListener('click', function (e) {
+        if (e.target.closest('select,button,input')) return;
         var idx = parseInt(sl.getAttribute('data-si'), 10);
         if (roiEd.active !== idx) { roiEd.active = idx; renderRoiEditor(); }
+      });
+    });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-kind-sel'), function (sel) {
+      sel.addEventListener('click', function (e) { e.stopPropagation(); });
+      sel.addEventListener('change', function () {
+        var idx = parseInt(sel.getAttribute('data-si'), 10);
+        roiEd.draft[idx].kind = sel.value;
+        if (sel.value === 'mask') roiEd.draft[idx].label = '隐私遮罩';
+        else if (sel.value === 'blur') roiEd.draft[idx].label = '模糊打码';
+        else if (!roiEd.draft[idx].label || roiEd.draft[idx].label === '隐私遮罩' || roiEd.draft[idx].label === '模糊打码') {
+          roiEd.draft[idx].label = 'FOCUS 0' + (idx + 1);
+        }
+        renderRoiEditor();
+      });
+    });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-dup-btn'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (roiEd.draft.length >= 10) { toast('最多添加 10 个网页区域标识'); return; }
+        var idx = parseInt(btn.getAttribute('data-si'), 10);
+        var src = roiEd.draft[idx];
+        var nb = Object.assign({}, src, {
+          id: 'roi-' + Date.now().toString(36) + '-' + roiEd.draft.length,
+          x: +Math.min(0.92, src.x + 0.03).toFixed(4),
+          y: +Math.min(0.88, src.y + 0.05).toFixed(4),
+        });
+        roiEd.draft.push(nb);
+        roiEd.active = roiEd.draft.length - 1;
+        renderRoiEditor();
+      });
+    });
+    Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-del-btn'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (roiEd.draft.length <= 1) { toast('至少保留 1 个区域框'); return; }
+        var idx = parseInt(btn.getAttribute('data-si'), 10);
+        roiEd.draft.splice(idx, 1);
+        roiEd.active = Math.max(0, Math.min(roiEd.active, roiEd.draft.length - 1));
+        renderRoiEditor();
       });
     });
     Array.prototype.forEach.call(slotsEl.querySelectorAll('.roi-lbl-in'), function (inp) {
@@ -3703,8 +4025,92 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   });
   $('hl-cancel-btn').addEventListener('click', function () { $('roi-mask').classList.remove('on'); });
 
+  function bakeWebMasksAsync(origSrc, masks) {
+    return new Promise(function (resolve) {
+      if (!origSrc || !masks || !masks.length) { resolve(origSrc); return; }
+      var im = new Image();
+      im.onload = function () {
+        var W = im.naturalWidth || 1440, H = im.naturalHeight || 900;
+        var cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        var ctx = cv.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(im, 0, 0, W, H);
+        var blurs = masks.filter(function (m) { return m.kind === 'blur'; });
+        if (blurs.length) {
+          var bCv = document.createElement('canvas');
+          bCv.width = W; bCv.height = H;
+          var bCtx = bCv.getContext('2d');
+          bCtx.filter = 'blur(' + Math.max(12, Math.round(W * 0.015)) + 'px)';
+          bCtx.drawImage(im, 0, 0, W, H);
+          blurs.forEach(function (m) {
+            var rx = Math.max(0, Math.floor(m.x * W)), ry = Math.max(0, Math.floor(m.y * H));
+            var rw = Math.max(4, Math.min(W - rx, Math.ceil(m.w * W))), rh = Math.max(4, Math.min(H - ry, Math.ceil(m.h * H)));
+            ctx.drawImage(bCv, rx, ry, rw, rh, rx, ry, rw, rh);
+          });
+        }
+        var solids = masks.filter(function (m) { return m.kind === 'mask'; });
+        if (solids.length) {
+          var fd = ctx.getImageData(0, 0, W, H), px = fd.data;
+          var sampleAt = function (sx, sy) {
+            sx = Math.max(0, Math.min(W - 1, sx)); sy = Math.max(0, Math.min(H - 1, sy));
+            var p = (sy * W + sx) * 4;
+            return [px[p], px[p + 1], px[p + 2]];
+          };
+          solids.forEach(function (m) {
+            var rx = Math.max(2, Math.floor(m.x * W)), ry = Math.max(2, Math.floor(m.y * H));
+            var rw = Math.max(4, Math.min(W - rx - 2, Math.ceil(m.w * W))), rh = Math.max(4, Math.min(H - ry - 2, Math.ceil(m.h * H)));
+            for (var yy = 0; yy < rh; yy++) {
+              var fy = yy / Math.max(1, rh - 1);
+              var sl = sampleAt(rx - 2, ry + yy), sr = sampleAt(rx + rw + 1, ry + yy);
+              for (var xx = 0; xx < rw; xx++) {
+                var fx = xx / Math.max(1, rw - 1);
+                var st = sampleAt(rx + xx, ry - 2), sb = sampleAt(rx + xx, ry + rh + 1);
+                var po = ((ry + yy) * W + (rx + xx)) * 4;
+                for (var c = 0; c < 3; c++) {
+                  px[po + c] = Math.round(((st[c] * (1 - fy) + sb[c] * fy) + (sl[c] * (1 - fx) + sr[c] * fx)) * 0.5);
+                }
+              }
+            }
+          });
+          ctx.putImageData(fd, 0, 0);
+        }
+        resolve(cv.toDataURL('image/png'));
+      };
+      im.onerror = function () { resolve(origSrc); };
+      im.src = origSrc;
+    });
+  }
+
+  if ($('roi-addbar')) {
+    Array.prototype.forEach.call($('roi-addbar').querySelectorAll('[data-add-roi]'), function (btn) {
+      btn.addEventListener('click', function () {
+        if (roiEd.draft.length >= 10) { toast('最多添加 10 个网页区域标识'); return; }
+        var kind = btn.getAttribute('data-add-roi') || 'focus';
+        var shift = (roiEd.draft.length % 4) * 0.04;
+        var item = {
+          id: 'roi-' + Date.now().toString(36) + '-' + roiEd.draft.length,
+          kind: kind,
+          label: kind === 'mask' ? '隐私遮罩' : (kind === 'blur' ? '模糊打码' : ('FOCUS 0' + (roiEd.draft.length + 1))),
+          enabled: true,
+          x: +(0.24 + shift).toFixed(4),
+          y: +(0.22 + shift).toFixed(4),
+          w: kind === 'focus' ? 0.30 : 0.18,
+          h: kind === 'focus' ? 0.18 : 0.10,
+        };
+        roiEd.draft.push(item);
+        roiEd.active = roiEd.draft.length - 1;
+        renderRoiEditor();
+        toast('已添加：' + item.label + '（拖拽定位即可）');
+      });
+    });
+  }
+
   function openRoiEditor(defaultTab) {
-    roiEd.draft = JSON.parse(JSON.stringify(Engine.getFocusBoxes(CURRENT_PAGE)));
+    var focusItems = JSON.parse(JSON.stringify(Engine.getFocusBoxes(CURRENT_PAGE)));
+    var existingMasks = (Array.isArray(CURRENT_PAGE.rois) ? CURRENT_PAGE.rois : []).filter(function (r) {
+      return r && (r.kind === 'mask' || r.kind === 'blur');
+    });
+    roiEd.draft = focusItems.concat(JSON.parse(JSON.stringify(existingMasks)));
     roiEd.active = 0;
     roiEd.snapOn = false;
     var curHl = Engine.getHighlight(CURRENT_PAGE);
@@ -3722,7 +4128,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     $('hl-auto-chk').checked = getAutoOpenHlPref();
     renderHlJumps();
 
-    $('roi-img').src = CURRENT_PAGE.images.desktopHero;
+    $('roi-img').src = CURRENT_PAGE._origDesktopHero || CURRENT_PAGE.images.desktopHero;
     $('roi-snap-layer').classList.remove('on');
     $('roi-snap-toggle').textContent = '🧲 DOM 吸附：关';
     renderRoiSnapLayer();
@@ -3738,16 +4144,36 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   function applyCustomRois(rois, silent) {
     CURRENT_PAGE.rois = JSON.parse(JSON.stringify(rois));
     try { localStorage.setItem(roiStorageKey(CURRENT_PAGE.slug), JSON.stringify(CURRENT_PAGE.rois)); } catch (e) {}
-    mountHero(state.activeIdx, false);
-    buildCards();
-    if (state.serverOnline && CURRENT_PAGE.slug) {
-      fetch('/api/captures/' + encodeURIComponent(CURRENT_PAGE.slug) + '/rois', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rois: CURRENT_PAGE.rois }),
-      }).catch(function () {});
+    if (!CURRENT_PAGE._origDesktopHero && CURRENT_PAGE.images && CURRENT_PAGE.images.desktopHero) {
+      CURRENT_PAGE._origDesktopHero = CURRENT_PAGE.images.desktopHero;
     }
-    if (!silent) toast('已更新聚焦框精准定位与自定义文字（同步 04 / 06 / 09 动效）');
+    var activeMasks = CURRENT_PAGE.rois.filter(function (r) {
+      return r && r.enabled !== false && (r.kind === 'mask' || r.kind === 'blur');
+    });
+    var finishApply = function () {
+      mountHero(state.activeIdx, false);
+      buildCards();
+      if (state.serverOnline && CURRENT_PAGE.slug) {
+        fetch('/api/captures/' + encodeURIComponent(CURRENT_PAGE.slug) + '/rois', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rois: CURRENT_PAGE.rois }),
+        }).catch(function () {});
+      }
+      if (!silent) {
+        toast(activeMasks.length
+          ? ('已更新聚焦框与 ' + activeMasks.length + ' 处隐私遮罩，同步全部 25 式网页动效！')
+          : '已更新聚焦框精准定位与自定义文字（同步 04 / 06 / 09 动效）');
+      }
+    };
+    if (CURRENT_PAGE._origDesktopHero && CURRENT_PAGE.images) {
+      bakeWebMasksAsync(CURRENT_PAGE._origDesktopHero, activeMasks).then(function (maskedUrl) {
+        CURRENT_PAGE.images.desktopHero = maskedUrl;
+        finishApply();
+      });
+    } else {
+      finishApply();
+    }
   }
 
   // 画布鼠标交互：拖拽移动 / 四角缩放 / 空白处直接框选
@@ -3856,6 +4282,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     { v: 'meta', l: '辅助信息 (Meta)' },
     { v: 'hero', l: '核心主视觉 (Hero)' },
     { v: 'phone', l: '前景主体 (Foreground)' },
+    { v: 'mask', l: '🙈 隐私遮罩 / 擦除 (Mask)' },
+    { v: 'blur', l: '🌫 模糊隐私打码 (Blur)' },
   ];
   var ielEd = { draft: [], active: 0, drag: null };
 
@@ -3863,14 +4291,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     var boxesEl = $('iel-boxes-layer');
     var slotsEl = $('iel-slots');
     boxesEl.innerHTML = ielEd.draft.map(function (b, i) {
-      var col = IEL_COLORS[i % IEL_COLORS.length];
+      var col = b.role === 'mask' ? '#e11d48' : (b.role === 'blur' ? '#64748b' : IEL_COLORS[i % IEL_COLORS.length]);
       var act = i === ielEd.active ? ' active' : '';
+      var blurCls = b.role === 'blur' ? ' is-blur' : '';
       var lbl = (b.label || ('元素 ' + (i + 1))).replace(/</g, '&lt;');
       var inside = b.y < 0.065 ? ' inside' : '';
-      return '<div class="roi-box' + act + '" data-ii="' + i + '" style="--rc:' + col
+      var alignR = b.x > 0.72 ? ' align-r' : '';
+      return '<div class="roi-box' + blurCls + act + '" data-ii="' + i + '" style="--rc:' + col
         + ';left:' + (b.x * 100).toFixed(2) + '%;top:' + (b.y * 100).toFixed(2)
         + '%;width:' + (b.w * 100).toFixed(2) + '%;height:' + (b.h * 100).toFixed(2) + '%">'
-        + '<span class="roi-box-tag' + inside + '">' + lbl + '</span>'
+        + '<span class="roi-box-tag' + inside + alignR + '">' + lbl + '</span>'
         + '<i class="roi-hdl" data-dir="nw"></i><i class="roi-hdl" data-dir="ne"></i>'
         + '<i class="roi-hdl" data-dir="sw"></i><i class="roi-hdl" data-dir="se"></i>'
         + '</div>';
@@ -3917,6 +4347,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         var idx = parseInt(sel.getAttribute('data-si'), 10);
         ielEd.draft[idx].role = sel.value;
         ielEd.draft[idx].cutMode = sel.value === 'phone' ? 'rounded' : 'key';
+        renderIelEditor();
       });
     });
   }
@@ -3997,6 +4428,15 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   $('iel-close-x').addEventListener('click', function () { $('iel-mask').classList.remove('on'); });
   $('iel-cancel-btn').addEventListener('click', function () { $('iel-mask').classList.remove('on'); });
   $('iel-mask').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+  if ($('iel-add-mask-btn')) {
+    $('iel-add-mask-btn').addEventListener('click', function () {
+      var cnt = ielEd.draft.filter(function (e) { return e.role === 'mask' || e.role === 'blur'; }).length + 1;
+      ielEd.draft.push({ id: 'mask-' + Date.now().toString(36), role: 'mask', label: '隐藏遮罩 #' + cnt, x: 0.72, y: 0.14 + ((cnt - 1) % 4) * 0.14, w: 0.18, h: 0.10, z: 10, cutMode: 'key', keyTol: 42 });
+      ielEd.active = ielEd.draft.length - 1;
+      renderIelEditor();
+      toast('已新增隐私遮罩 #' + cnt + '（右侧可切换「纯色擦除」或「模糊打码」）');
+    });
+  }
   $('iel-add-btn').addEventListener('click', function () {
     ielEd.draft.push({ id: 'el-' + Date.now().toString(36), role: 'badge', label: '自定义元素 ' + (ielEd.draft.length + 1), x: 0.35, y: 0.35, w: 0.25, h: 0.2, z: 70, cutMode: 'key', keyTol: 42 });
     ielEd.active = ielEd.draft.length - 1;

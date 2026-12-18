@@ -559,9 +559,62 @@
     }
 
     var master = buildEnhancedMaster(img, sharpness);
-    var enhancedSrc = sharpness === 'off' ? media.src : master.canvas.toDataURL('image/png');
-    var cleanBgSrc = buildCleanBackground(master.canvas, elements, bg);
-    var layers = elements.map(function (el) {
+    var maskEls = elements.filter(function (el) { return el.role === 'mask' || el.role === 'blur'; });
+    var visibleEls = elements.filter(function (el) { return el.role !== 'mask' && el.role !== 'blur'; });
+    // 若用户添加了隐私遮罩/模糊打码，直接在母版画布上无痕擦除或柔焦，使全部 24 式图片动效同步隐藏
+    if (maskEls.length) {
+      var mCtx = master.canvas.getContext('2d', { willReadFrequently: true });
+      var MW = master.canvas.width, MH = master.canvas.height;
+      var blurEls = maskEls.filter(function (el) { return el.role === 'blur'; });
+      if (blurEls.length) {
+        var bCv = document.createElement('canvas');
+        bCv.width = MW; bCv.height = MH;
+        var bCtx = bCv.getContext('2d');
+        bCtx.filter = 'blur(' + Math.max(12, Math.round(MW * 0.016)) + 'px)';
+        bCtx.drawImage(master.canvas, 0, 0, MW, MH);
+        blurEls.forEach(function (el) {
+          var rx = Math.max(0, Math.floor(el.x * MW));
+          var ry = Math.max(0, Math.floor(el.y * MH));
+          var rw = Math.max(4, Math.min(MW - rx, Math.ceil(el.w * MW)));
+          var rh = Math.max(4, Math.min(MH - ry, Math.ceil(el.h * MH)));
+          mCtx.drawImage(bCv, rx, ry, rw, rh, rx, ry, rw, rh);
+        });
+      }
+      var solidMasks = maskEls.filter(function (el) { return el.role === 'mask'; });
+      if (solidMasks.length) {
+        // 用局部边界插值擦除主画布上的遮罩区域（纯像素级，无需异步加载）
+        var fd = mCtx.getImageData(0, 0, MW, MH);
+        var px = fd.data;
+        solidMasks.forEach(function (el) {
+          var rx = Math.max(2, Math.floor(el.x * MW));
+          var ry = Math.max(2, Math.floor(el.y * MH));
+          var rw = Math.max(4, Math.min(MW - rx - 2, Math.ceil(el.w * MW)));
+          var rh = Math.max(4, Math.min(MH - ry - 2, Math.ceil(el.h * MH)));
+          var sampleAt = function (sx, sy) {
+            sx = Math.max(0, Math.min(MW - 1, sx));
+            sy = Math.max(0, Math.min(MH - 1, sy));
+            var p = (sy * MW + sx) * 4;
+            return [px[p], px[p + 1], px[p + 2]];
+          };
+          for (var yy = 0; yy < rh; yy++) {
+            var fy = yy / Math.max(1, rh - 1);
+            var sl = sampleAt(rx - 2, ry + yy), sr = sampleAt(rx + rw + 1, ry + yy);
+            for (var xx = 0; xx < rw; xx++) {
+              var fx = xx / Math.max(1, rw - 1);
+              var st = sampleAt(rx + xx, ry - 2), sb = sampleAt(rx + xx, ry + rh + 1);
+              var po = ((ry + yy) * MW + (rx + xx)) * 4;
+              for (var c = 0; c < 3; c++) {
+                px[po + c] = Math.round(((st[c] * (1 - fy) + sb[c] * fy) + (sl[c] * (1 - fx) + sr[c] * fx)) * 0.5);
+              }
+            }
+          }
+        });
+        mCtx.putImageData(fd, 0, 0);
+      }
+    }
+    var enhancedSrc = (sharpness === 'off' && !maskEls.length) ? media.src : master.canvas.toDataURL('image/png');
+    var cleanBgSrc = buildCleanBackground(master.canvas, visibleEls, bg);
+    var layers = visibleEls.map(function (el) {
       var sp = extractElementSprite(master.canvas, el, bg, master.scale);
       return Object.assign({}, el, {
         spriteSrc: sp.spriteSrc,

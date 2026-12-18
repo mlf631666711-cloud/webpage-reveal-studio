@@ -251,14 +251,15 @@ const server = http.createServer(async (req, res) => {
       if (!Array.isArray(body.rois)) {
         return sendJson(res, 400, { error: 'rois 必须为数组' });
       }
-      const cleanRois = body.rois.slice(0, 6).map((r, i) => ({
+      const cleanRois = body.rois.slice(0, 10).map((r, i) => ({
         id: String(r.id || ('focus-' + (i + 1))),
+        kind: ['focus', 'mask', 'blur'].includes(r.kind) ? r.kind : 'focus',
         label: String(r.label ?? '').slice(0, 60),
         enabled: r.enabled !== false,
         x: Math.max(0, Math.min(0.95, Number(r.x) || 0)),
         y: Math.max(0, Math.min(0.95, Number(r.y) || 0)),
-        w: Math.max(0.04, Math.min(1, Number(r.w) || 0.2)),
-        h: Math.max(0.04, Math.min(1, Number(r.h) || 0.12)),
+        w: Math.max(0.03, Math.min(1, Number(r.w) || 0.2)),
+        h: Math.max(0.03, Math.min(1, Number(r.h) || 0.12)),
       }));
       const manifest = JSON.parse(fs.readFileSync(mp, 'utf8'));
       manifest.rois = cleanRois;

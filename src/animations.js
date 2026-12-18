@@ -157,15 +157,17 @@
   function getFocusBoxes(page) {
     var out = [];
     var raw = (page && Array.isArray(page.rois)) ? page.rois : [];
-    for (var i = 0; i < raw.length && out.length < 3; i++) {
+    for (var i = 0; i < raw.length && out.length < 6; i++) {
       var r = raw[i];
       if (!r || typeof r.x !== 'number' || typeof r.y !== 'number') continue;
+      if (r.kind === 'mask' || r.kind === 'blur') continue;
       var x = clamp(r.x, 0, 0.94);
       var y = clamp(r.y, 0, 0.94);
       var w = clamp(r.w || 0.22, 0.04, 1 - x);
       var h = clamp(r.h || 0.12, 0.04, 1 - y);
       out.push({
         id: r.id || ('focus-' + (out.length + 1)),
+        kind: 'focus',
         label: r.label != null ? String(r.label) : ('FOCUS 0' + (out.length + 1)),
         enabled: r.enabled !== false,
         x: x, y: y, w: w, h: h,

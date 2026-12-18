@@ -71,9 +71,38 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* 补齐默认坐标配置，确保任意截图都有合理初始值 */
+  /* 补齐默认坐标与自定义多区域标识配置，确保任意截图都有合理初始值 */
+  function normBox(b, fb) {
+    b = b || fb || { x: 0.1, y: 0.1, w: 0.2, h: 0.1 };
+    var x = clamp(Number(b.x) || 0, 0, 0.96);
+    var y = clamp(Number(b.y) || 0, 0, 0.96);
+    var w = clamp(Number(b.w) || 0.1, 0.02, 1 - x);
+    var h = clamp(Number(b.h) || 0.06, 0.02, 1 - y);
+    return { x: x, y: y, w: w, h: h };
+  }
+  function normMarkerList(arr, fallbackArr) {
+    var src = Array.isArray(arr) ? arr : (fallbackArr || []);
+    return src.filter(function (m) { return m && typeof m.x === 'number' && typeof m.y === 'number'; }).map(function (m, i) {
+      var nb = normBox(m);
+      return {
+        id: String(m.id || ('mk-' + i)),
+        type: String(m.type || 'mask'),
+        label: m.label != null ? String(m.label) : '',
+        color: m.color ? String(m.color) : '',
+        x: nb.x, y: nb.y, w: nb.w, h: nb.h,
+      };
+    });
+  }
   function normCfg(oa) {
     oa = oa || {};
+    var defAv = normBox(oa.avatarBox, { x: 0.8955, y: 0.5160, w: 0.0910, h: 0.0720 });
+    var defSent = normBox(oa.sentBox, { x: 0.6250, y: 0.5120, w: 0.2750, h: 0.0820 });
+    var defReply = normBox(oa.replyBox, { x: 0.0120, y: 0.6020, w: 0.7350, h: 0.1960 });
+    var defaultMarkers2 = [
+      { id: 'm2-av1',    type: 'avatar', label: '隐藏头像 #1', x: defAv.x,    y: defAv.y,    w: defAv.w,    h: defAv.h },
+      { id: 'm2-sent1',  type: 'sent',   label: '发送气泡 #1', x: defSent.x,  y: defSent.y,  w: defSent.w,  h: defSent.h },
+      { id: 'm2-reply1', type: 'reply',  label: '回复高光 #1', x: defReply.x, y: defReply.y, w: defReply.w, h: defReply.h },
+    ];
     return {
       img1: oa.img1 || '',
       img1W: Number(oa.img1W) || 532,
@@ -88,12 +117,14 @@
       hideAvatar: oa.hideAvatar !== false,
       chatBg: oa.chatBg || '#1e1e1f',
       accent: oa.accent || '#28d2a0',
-      dmBox: oa.dmBox || { x: 0.2575, y: 0.2930, w: 0.1767, h: 0.0443 },
-      avatarBox: oa.avatarBox || { x: 0.8955, y: 0.5160, w: 0.0910, h: 0.0720 },
-      sentBox: oa.sentBox || { x: 0.6250, y: 0.5120, w: 0.2750, h: 0.0820 },
-      replyBox: oa.replyBox || { x: 0.0120, y: 0.6020, w: 0.7350, h: 0.1960 },
-      inputBox: oa.inputBox || { x: 0.0340, y: 0.8240, w: 0.8000, h: 0.0920 },
-      sendBtnBox: oa.sendBtnBox || { x: 0.8820, y: 0.9380, w: 0.0865, h: 0.0450 },
+      dmBox: normBox(oa.dmBox, { x: 0.2575, y: 0.2930, w: 0.1767, h: 0.0443 }),
+      avatarBox: defAv,
+      sentBox: defSent,
+      replyBox: defReply,
+      inputBox: normBox(oa.inputBox, { x: 0.0340, y: 0.8240, w: 0.8000, h: 0.0920 }),
+      sendBtnBox: normBox(oa.sendBtnBox, { x: 0.8820, y: 0.9380, w: 0.0865, h: 0.0450 }),
+      markers1: normMarkerList(oa.markers1, []),
+      markers2: normMarkerList(oa.markers2, defaultMarkers2),
     };
   }
 
@@ -193,33 +224,73 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) > 148;
   }
 
-  /* 共用图 2 内部交互层（隐藏头像 + 发送前遮罩 + 实时打字 + 微信绿发送键，全部动态读取自定义框坐标） */
+  /* 共用图 1 自定义区域标识层（隐私遮罩 / 模糊打码 / 额外重点高光，同步全部 10 套模板） */
+  function img1OverlaysHtml(cfg) {
+    if (!cfg.markers1 || !cfg.markers1.length) return '';
+    return cfg.markers1.map(function (m) {
+      if (m.type === 'blur') {
+        return '<div class="oa-hide-av oa-blur-mask" style="' + boxStyle(m) + '"></div>';
+      }
+      if (m.type === 'highlight') {
+        var hc = m.color || '#38bdf8';
+        var lbl = (m.label && m.label.indexOf('重点标注') !== 0) ? '<span class="oa-hl-cap" style="background:' + hc + '">' + esc(m.label) + '</span>' : '';
+        return '<div class="oa-extra-hl" style="' + boxStyle(m) + ';border-color:' + hc + ';box-shadow:0 0 18px ' + hc + '66">' + lbl + '</div>';
+      }
+      return '<div class="oa-hide-av oa-static-mask" style="' + boxStyle(m) + ';background:' + (m.color || cfg.chatBg || '#1e1e1f') + '"></div>';
+    }).join('');
+  }
+
+  /* 共用图 2 内部交互层（支持任意数量隐藏头像/遮罩/模糊打码/多条弹显气泡/多条回复高光/常亮高光，全部动态读取自定义框坐标） */
   function chatOverlaysHtml(cfg, cardW) {
     var fontSize = Math.max(10, Math.round(cardW * 0.0275));
     var btnFont = Math.max(8.5, Math.round(cardW * 0.0205));
     var caretH = Math.round(fontSize * 1.18);
-    var avHtml = cfg.hideAvatar
-      ? '<div class="oa-hide-av" style="' + boxStyle(cfg.avatarBox) + ';background:' + cfg.chatBg + '"></div>'
-      : '';
     var sendCx = (cfg.sendBtnBox.x + cfg.sendBtnBox.w * 0.5) * 100;
     var sendCy = (cfg.sendBtnBox.y + cfg.sendBtnBox.h * 0.5) * 100;
     var inFocus = inputFocusBox(cfg);
     var typeCol = isLightHex(cfg.chatBg) ? '#111827' : '#f3f4f6';
-    var glowBox = (cfg.replyBox.x < 0.025 && cfg.replyBox.w > 0.65)
-      ? { x: cfg.replyBox.x + 0.092, y: cfg.replyBox.y + 0.008, w: Math.max(0.08, cfg.replyBox.w - 0.125), h: Math.max(0.04, cfg.replyBox.h - 0.016) }
-      : { x: cfg.replyBox.x + 0.004, y: cfg.replyBox.y + 0.004, w: Math.max(0.06, cfg.replyBox.w - 0.008), h: Math.max(0.04, cfg.replyBox.h - 0.008) };
+
+    var masksHtml = '';
+    var sentsHtml = '';
+    var repliesHtml = '';
+    var extrasHtml = '';
+    (cfg.markers2 || []).forEach(function (m) {
+      var bg = m.color || cfg.chatBg;
+      if (m.type === 'avatar') {
+        if (cfg.hideAvatar) {
+          masksHtml += '<div class="oa-hide-av" style="' + boxStyle(m) + ';background:' + bg + '"></div>';
+        }
+      } else if (m.type === 'mask') {
+        masksHtml += '<div class="oa-hide-av oa-static-mask" style="' + boxStyle(m) + ';background:' + bg + '"></div>';
+      } else if (m.type === 'blur') {
+        masksHtml += '<div class="oa-hide-av oa-blur-mask" style="' + boxStyle(m) + '"></div>';
+      } else if (m.type === 'sent') {
+        sentsHtml += '<div class="oa-mask-sent" style="' + boxStyle(m) + ';background:' + bg + '"></div>';
+      } else if (m.type === 'reply') {
+        var glowBox = (m.x < 0.025 && m.w > 0.65)
+          ? { x: m.x + 0.092, y: m.y + 0.008, w: Math.max(0.08, m.w - 0.125), h: Math.max(0.04, m.h - 0.016) }
+          : { x: m.x + 0.004, y: m.y + 0.004, w: Math.max(0.06, m.w - 0.008), h: Math.max(0.04, m.h - 0.008) };
+        repliesHtml += '<div class="oa-mask-reply" style="' + boxStyle(m) + ';background:' + bg + '"></div>'
+          + '<div class="oa-reply-glow" style="' + boxStyle(glowBox) + '"></div>';
+      } else if (m.type === 'highlight') {
+        var hc = m.color || '#38bdf8';
+        var lbl = (m.label && m.label.indexOf('重点标注') !== 0) ? '<span class="oa-hl-cap" style="background:' + hc + '">' + esc(m.label) + '</span>' : '';
+        extrasHtml += '<div class="oa-extra-hl" style="' + boxStyle(m) + ';border-color:' + hc + ';box-shadow:0 0 18px ' + hc + '66">' + lbl + '</div>';
+      }
+    });
+
     return ''
-      + avHtml
-      + '<div class="oa-mask-sent" style="' + boxStyle(cfg.sentBox) + ';background:' + cfg.chatBg + '"></div>'
-      + '<div class="oa-mask-reply" style="' + boxStyle(cfg.replyBox) + ';background:' + cfg.chatBg + '"></div>'
-      + '<div class="oa-reply-glow" style="' + boxStyle(glowBox) + '"></div>'
+      + masksHtml
+      + sentsHtml
+      + repliesHtml
+      + extrasHtml
       + '<div class="oa-in-focus" style="' + boxStyle(inFocus) + '"></div>'
       + '<div class="oa-typing" style="' + boxStyle(cfg.inputBox) + ';font-size:' + fontSize + 'px;color:' + typeCol + '"><span class="oa-typed"></span><i class="oa-caret" style="height:' + caretH + 'px"></i></div>'
       + '<div class="oa-send-rip" style="left:' + sendCx.toFixed(2) + '%;top:' + sendCy.toFixed(2) + '%"></div>'
       + '<div class="oa-send-btn" style="' + boxStyle(cfg.sendBtnBox) + ';font-size:' + btnFont + 'px">发送</div>';
   }
 
-  /* 驱动图 2 聊天打字 + 发送 + 气泡与回复弹出（所有 5 式共用纯函数） */
+  /* 驱动图 2 聊天打字 + 发送 + 多条气泡与多条回复同步弹出（全部 10 式共用纯函数） */
   function tickChatSequence(r, cfg, t, tTypeStart, tTypeEnd, tSend) {
     var kw = cfg.keyword || 'Halo2026';
     var typeP = inv(t, tTypeStart, tTypeEnd);
@@ -247,9 +318,13 @@
 
     var sentPop = seg(t, tSend + 0.02, tSend + 0.36, E.outQuart);
     var replyPop = seg(t, tSend + 0.38, tSend + 0.86, E.outQuart);
-    if (r._maskSent) r._maskSent.style.opacity = (1 - sentPop).toFixed(3);
-    if (r._maskReply) r._maskReply.style.opacity = (1 - replyPop).toFixed(3);
-    if (r._replyGlow) r._replyGlow.style.opacity = (Math.sin(inv(t, tSend + 0.44, tSend + 1.32) * Math.PI) * 0.84).toFixed(3);
+    var sentOp = (1 - sentPop).toFixed(3);
+    var repOp = (1 - replyPop).toFixed(3);
+    var glowOp = (Math.sin(inv(t, tSend + 0.44, tSend + 1.32) * Math.PI) * 0.84).toFixed(3);
+    var i;
+    if (r._maskSents) { for (i = 0; i < r._maskSents.length; i++) r._maskSents[i].style.opacity = sentOp; }
+    if (r._maskReplies) { for (i = 0; i < r._maskReplies.length; i++) r._maskReplies[i].style.opacity = repOp; }
+    if (r._replyGlows) { for (i = 0; i < r._replyGlows.length; i++) r._replyGlows[i].style.opacity = glowOp; }
   }
 
   function cacheChat(r) {
@@ -258,9 +333,9 @@
     r._inFocus = r.querySelector('.oa-in-focus');
     r._sendBtn = r.querySelector('.oa-send-btn');
     r._sendRip = r.querySelector('.oa-send-rip');
-    r._maskSent = r.querySelector('.oa-mask-sent');
-    r._maskReply = r.querySelector('.oa-mask-reply');
-    r._replyGlow = r.querySelector('.oa-reply-glow');
+    r._maskSents = r.querySelectorAll('.oa-mask-sent');
+    r._maskReplies = r.querySelectorAll('.oa-mask-reply');
+    r._replyGlows = r.querySelectorAll('.oa-reply-glow');
   }
 
   /* 共用基础样式 */
@@ -286,7 +361,10 @@
     '.oa-rip1{width:220px;height:220px;margin:-110px 0 0 -110px;border:2.5px solid #3ce6b8;box-shadow:0 0 24px rgba(60,230,184,.65)}',
     '.oa-rip2{width:150px;height:150px;margin:-75px 0 0 -75px;border:1.5px solid rgba(255,255,255,.9)}',
     '.oa-cur{position:absolute;width:22px;height:22px;z-index:22;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.68));transform-origin:18% 12%}',
-    '.oa-hide-av{position:absolute;z-index:18;pointer-events:none}',
+    '.oa-hide-av{position:absolute;z-index:18;pointer-events:none;border-radius:4px}',
+    '.oa-blur-mask{-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);background:rgba(20,24,28,.24);border-radius:6px}',
+    '.oa-extra-hl{position:absolute;z-index:15;pointer-events:none;border-radius:8px;border:1.8px solid #38bdf8;background:rgba(56,189,248,.07)}',
+    '.oa-hl-cap{position:absolute;left:6px;top:-17px;padding:2px 6px;border-radius:4px;color:#fff;font-size:9px;font-weight:700;line-height:1.15;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.35)}',
     '.oa-mask-sent,.oa-mask-reply{position:absolute;z-index:12;pointer-events:none}',
     '.oa-reply-glow{position:absolute;border-radius:8px;border:1.5px solid rgba(56,226,184,.76);box-shadow:0 0 22px rgba(56,226,184,.38);pointer-events:none;z-index:14;opacity:0}',
     '.oa-in-focus{position:absolute;border-radius:8px;border:1.5px solid rgba(45,212,191,.58);box-shadow:0 0 20px rgba(45,212,191,.2),inset 0 0 12px rgba(45,212,191,.08);pointer-events:none;z-index:15;opacity:0}',
@@ -353,7 +431,7 @@
         + '          <rect class="wf-e" x="33" y="442" width="192" height="256" rx="10" fill="rgba(255,255,255,.03)" stroke="rgba(140,242,222,.68)" stroke-width="1.3"/>'
         + '          <rect class="wf-e" x="233" y="442" width="192" height="256" rx="10" fill="rgba(255,255,255,.03)" stroke="rgba(140,242,222,.68)" stroke-width="1.3"/>'
         + '        </svg>'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        <div class="oa-rip2" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa01-cur')
@@ -533,7 +611,7 @@
         + '      <div class="oa02-blk" style="position:absolute;inset:0;border-radius:14px;background:' + pal.accent + ';z-index:26;pointer-events:none"></div>'
         + '      <div class="oa-face">'
         + '        <img src="' + cfg.img1 + '" alt="">'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa02-cur')
         + '      </div>'
@@ -695,7 +773,7 @@
         + '    <div class="oa-card oa03-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '      <div class="oa-face">'
         + '        <img src="' + cfg.img1 + '" alt="">'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa03-cur')
         + '        ' + sheenHtml('oa03-sh1')
@@ -843,7 +921,7 @@
         + '    <div class="oa-card oa04-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '      <div class="oa-face">'
         + '        <img src="' + cfg.img1 + '" alt="">'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa04-cur')
         + '      </div>'
@@ -981,7 +1059,7 @@
         + '    <div class="oa-card oa05-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '      <div class="oa-face">'
         + '        <img src="' + cfg.img1 + '" alt="">'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa05-cur')
         + '      </div>'
@@ -1157,7 +1235,7 @@
         + '    <div class="oa-card oa06-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '      <div class="oa-face" style="box-shadow:0 22px 56px rgba(0,0,0,.55),0 0 0 2px rgba(45,212,191,.32)">'
         + '        <img src="' + cfg.img1 + '" alt="">'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa06-cur')
         + '      </div>'
@@ -1357,7 +1435,7 @@
         + '      <div class="oa-card oa07-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '        <div class="oa-face">'
         + '          <img src="' + cfg.img1 + '" alt="">'
-        + '          <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '          <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '          <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '          ' + cursorSvg('oa07-cur')
         + '        </div>'
@@ -1526,7 +1604,7 @@
         + '    <div class="oa-card oa08-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px;transform-origin:50% 82%;z-index:16">'
         + '      <div class="oa-face" style="border:2.5px solid #f8fafc;box-shadow:0 24px 56px rgba(0,0,0,.55)">'
         + '        <img src="' + cfg.img1 + '" alt="">'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa08-cur')
         + '      </div>'
@@ -1714,7 +1792,7 @@
         + '        <div class="oa09-p1" style="position:absolute;inset:0;background:' + cfg.chatBg + '">'
         + '          <div style="position:absolute;left:' + f1Left + 'px;top:' + f1Top + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '            <img src="' + cfg.img1 + '" alt="" style="display:block;width:100%;height:100%;object-fit:fill">'
-        + '            <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '            <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '            <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '            ' + cursorSvg('oa09-cur')
         + '          </div>'
@@ -1874,7 +1952,7 @@
         + '    <div class="oa-card oa10-c1" style="left:' + l1 + 'px;top:' + t1 + 'px;width:' + f1.w + 'px;height:' + f1.h + 'px">'
         + '      <div class="oa-face" style="box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14)">'
         + '        <img src="' + cfg.img1 + '" alt="">'
-        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>'
+        + '        <div class="oa-dm-hot" style="' + boxStyle(cfg.dmBox) + '"></div>' + img1OverlaysHtml(cfg) + ''
         + '        <div class="oa-rip1" style="left:' + dmCx + '%;top:' + dmCy + '%"></div>'
         + '        ' + cursorSvg('oa10-cur')
         + '      </div>'
