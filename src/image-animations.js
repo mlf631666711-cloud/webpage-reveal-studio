@@ -210,6 +210,12 @@
     el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,' + tz.toFixed(1) + 'px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
   }
 
+  function applyEl(el, tx, ty, tz, rx, ry, rz, sc, op) {
+    if (!el) return;
+    applyCam(el, tx || 0, ty || 0, tz || 0, rx || 0, ry || 0, rz || 0, sc == null ? 1 : sc);
+    if (op != null) el.style.opacity = clamp(op, 0, 1).toFixed(3);
+  }
+
   /* 构建标准分层海报舞台 HTML（干净底图 + N 个独立去底精灵层 + 可选前景覆盖层） */
   function buildSceneHtml(media, pal, opts) {
     opts = opts || {};
@@ -2117,23 +2123,360 @@
     },
   };
 
-  /* 精选 15 式图片转动画（MG 05 + 玻璃线框 05 + 叙事质感 05，剔除 9 个重复/过时战术赛博套路） */
+  /* =========================================================================
+     GROUP F · 创意精选 (im-creative) · 16–20  全新 5 式高质感艺术/光学/实体创意动画
+     ========================================================================= */
+
+  /* 16 · 拍立得相册 · 逐层贴纸显影 */
+  var img25 = {
+    id: 'img-cr-polaroid-stack',
+    index: '16',
+    group: 'im-creative',
+    name: '拍立得相册 · 逐层贴纸显影',
+    en: 'Polaroid Sticker Develop',
+    tag: '拍立得贴纸',
+    dur: 6.8,
+    rest: 5.2,
+    summary: '实体拍立得白边相框配半透明和纸胶带落于桌面，底图如相纸曝光般由暖白渐显，随后拆解出的文字与视觉主体如立体贴纸逐一啪嗒贴合，质感温润讨喜！',
+    refs: ['拍立得白边画框', '和纸胶带装饰', '相纸曝光显影', '立体贴纸啪嗒贴合'],
+    beats: [
+      { t: 0.0, label: '拍立得相纸轻落桌面' },
+      { t: 0.9, label: '相纸暖白显影底图' },
+      { t: 2.0, label: '拆解元素贴纸逐层落位' },
+      { t: 4.9, label: '回正全幅定格展示' },
+    ],
+    html: function (media, pal) {
+      var fit = fitPoster(media);
+      var frame = '<div class="ic25-mat" style="position:absolute;left:-16px;right:-16px;top:-16px;bottom:-48px;background:#fffdf8;border-radius:8px;box-shadow:0 28px 64px rgba(45,32,16,.22),0 3px 10px rgba(0,0,0,.08);z-index:-1;pointer-events:none">'
+        + '<div style="position:absolute;left:50%;top:-12px;width:92px;height:24px;margin-left:-46px;background:rgba(245,158,11,.36);border:1px solid rgba(217,119,6,.22);transform:rotate(-2.2deg)"></div>'
+        + '<div style="position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;color:#4a3b2c"><span>' + esc((media.title || media.name || 'INSTANT PRINT').slice(0, 26)) + '</span><span class="im-mono" style="font-size:10px;opacity:.55">POLAROID · 2×</span></div>'
+        + '</div>'
+        + '<div class="ic25-dev" style="position:absolute;inset:0;background:#fff9ef;z-index:45;pointer-events:none"></div>';
+      return buildSceneHtml(media, pal, { withShadow: true, camExtraHtml: frame });
+    },
+    setup: function (r, ctx) {
+      cacheScene(r, ctx.media);
+      r._dev = r.querySelector('.ic25-dev');
+    },
+    tick: function (r, t) {
+      var drop = seg(t, 0.0, 0.95, E.outBack);
+      var flat = seg(t, 4.6, 5.8, E.inOutQuart);
+      var rotZ = lerp(-7.5, -2.2, clamp(drop, 0, 1)) * (1 - flat);
+      var ty = lerp(-90, -10, clamp(drop, 0, 1.05)) + lerp(0, 10, flat);
+      var sc = lerp(0.84, 0.88, clamp(drop, 0, 1)) + lerp(0, 0.04, flat);
+      applyCam(r._cam, 0, ty, 0, 0, 0, rotZ, sc);
+
+      r._plate.style.opacity = seg(t, 0.2, 0.9, E.outCubic).toFixed(3);
+      r._dev.style.opacity = (1 - seg(t, 0.55, 1.85, E.outCubic)).toFixed(3);
+
+      for (var i = 0; i < r._els.length; i++) {
+        var st = 1.65 + i * 0.24;
+        var p = seg(t, st, st + 0.58, E.outBack);
+        var op = seg(t, st, st + 0.24, E.outCubic);
+        var zLift = lerp(46, 0, clamp(p, 0, 1));
+        var s = lerp(1.16, 1.0, clamp(p, 0, 1.04));
+        var rz = lerp((i % 2 === 0 ? -4 : 4), 0, clamp(p, 0, 1));
+        applyEl(r._ins[i], 0, lerp(-14, 0, clamp(p, 0, 1)), zLift, 0, 0, rz, s, op);
+        if (r._shs[i]) r._shs[i].style.opacity = (op * 0.42 * (1 - flat * 0.4)).toFixed(3);
+      }
+      var sp = seg(t, 4.9, 6.2, E.inOutCubic);
+      tickSheen(r._sheen, sp, Math.sin(sp * Math.PI) * 0.72);
+    },
+  };
+
+  /* 17 · 瑞士海报 · 坐标标尺排版 */
+  var img26 = {
+    id: 'img-cr-swiss-grid',
+    index: '17',
+    group: 'im-creative',
+    name: '瑞士海报 · 坐标标尺排版',
+    en: 'Swiss International Grid',
+    tag: '瑞士海报',
+    dur: 6.8,
+    rest: 5.0,
+    summary: '瑞士国际主义平面海报美学：精准细网格标尺与四角定位十字先展开铺底，各拆解图文块沿坐标网格精准错位滑入咬合，伴随极简编号角标呈现杂志级视觉秩序。',
+    refs: ['瑞士平面网格', '四角套准十字', '坐标轨道精准咬合', '杂志秩序美感'],
+    beats: [
+      { t: 0.0, label: '标尺网格与十字展开' },
+      { t: 0.8, label: '底板干脆滑入定锚' },
+      { t: 1.5, label: '图文模块按网格咬合' },
+      { t: 4.8, label: '标尺退隐全画幅定格' },
+    ],
+    html: function (media, pal) {
+      var dk = !!pal.dark;
+      var lc = dk ? 'rgba(255,255,255,.22)' : 'rgba(24,24,27,.22)';
+      var tx = pal.ink || '#18181b';
+      var chrome = '<div class="ic26-grid" style="position:absolute;inset:-24px;pointer-events:none;z-index:42;opacity:0">'
+        + '<div style="position:absolute;left:0;right:0;top:0;height:1px;background:' + lc + '"></div>'
+        + '<div style="position:absolute;left:0;right:0;bottom:0;height:1px;background:' + lc + '"></div>'
+        + '<div style="position:absolute;top:0;bottom:0;left:0;width:1px;background:' + lc + '"></div>'
+        + '<div style="position:absolute;top:0;bottom:0;right:0;width:1px;background:' + lc + '"></div>'
+        + '<div style="position:absolute;left:33.3%;top:0;bottom:0;width:1px;border-left:1px dashed ' + lc + '"></div>'
+        + '<div style="position:absolute;left:66.6%;top:0;bottom:0;width:1px;border-left:1px dashed ' + lc + '"></div>'
+        + '<span class="im-mono" style="position:absolute;left:0;top:-16px;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:' + tx + ';opacity:.68">SWISS GRID // ' + (media.width || 1024) + '×' + (media.height || 768) + '</span>'
+        + '<span class="im-mono" style="position:absolute;right:0;top:-16px;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:' + pal.accent + '">MODULAR LAYOUT</span>'
+        + '<span style="position:absolute;left:-10px;top:-10px;font-size:14px;font-weight:800;color:' + pal.accent + '">+</span>'
+        + '<span style="position:absolute;right:-10px;bottom:-10px;font-size:14px;font-weight:800;color:' + pal.accent + '">+</span>'
+        + '</div>';
+      return buildSceneHtml(media, pal, { withShadow: true, camExtraHtml: chrome });
+    },
+    setup: function (r, ctx) {
+      cacheScene(r, ctx.media);
+      r._grid = r.querySelector('.ic26-grid');
+    },
+    tick: function (r, t) {
+      var intro = seg(t, 0.0, 0.72, E.outQuint);
+      var settle = seg(t, 4.6, 5.8, E.inOutQuart);
+      applyCam(r._cam, 0, 0, 0, 0, 0, 0, lerp(0.90, 0.94, intro) + lerp(0, 0.04, settle));
+      r._grid.style.opacity = (seg(t, 0.05, 0.55, E.outCubic) * (1 - seg(t, 4.8, 5.7, E.outCubic) * 0.78)).toFixed(3);
+      r._plate.style.opacity = seg(t, 0.35, 1.05, E.outQuart).toFixed(3);
+
+      for (var i = 0; i < r._els.length; i++) {
+        var st = 0.95 + i * 0.22;
+        var p = seg(t, st, st + 0.65, E.outQuint);
+        var dir = i % 4;
+        var dx = dir === 0 ? -72 : (dir === 1 ? 72 : 0);
+        var dy = dir === 2 ? -54 : (dir === 3 ? 54 : 0);
+        applyEl(r._ins[i], lerp(dx, 0, p), lerp(dy, 0, p), 0, 0, 0, 0, lerp(0.94, 1.0, p), seg(t, st, st + 0.28, E.outCubic));
+      }
+      var sp = seg(t, 4.7, 6.0, E.inOutCubic);
+      tickSheen(r._sheen, sp, Math.sin(sp * Math.PI) * 0.75);
+    },
+  };
+
+  /* 18 · 折纸展屏 · 三折立体翻开 */
+  var img27 = {
+    id: 'img-cr-origami-fold',
+    index: '18',
+    group: 'im-creative',
+    name: '折纸展屏 · 三折立体翻开',
+    en: 'Tri-Fold Brochure Unfold',
+    tag: '折纸三折',
+    dur: 7.0,
+    rest: 5.2,
+    summary: '物理三折宣传册展开动效：画面如精装三折页般从左右向中心折叠合拢，随即在 3D 透视中优雅翻开展平，随后拆解出的文字与前景元素轻盈浮起呈现立体浮雕感！',
+    refs: ['三折页物理展开', '3D 铰链折痕光影', '立体浮雕层级', '暖阳棚拍质感'],
+    beats: [
+      { t: 0.0, label: '三折画册立体入场' },
+      { t: 0.8, label: '左右折页 3D 翻开展平' },
+      { t: 2.6, label: '核心图文元素立体浮现' },
+      { t: 5.0, label: '扫光掠过全幅定格' },
+    ],
+    html: function (media, pal) {
+      var fit = fitPoster(media);
+      var compiled = media && media._compiled;
+      var cleanBg = (compiled && compiled.cleanBgSrc) || media.src;
+      var sw = fit.w / 3;
+      var folds = '<div class="ic27-folds" style="position:absolute;inset:0;perspective:1200px;transform-style:preserve-3d;z-index:8;pointer-events:none">'
+        + '<div class="ic27-fl" style="position:absolute;left:0;top:0;width:' + (sw + 1).toFixed(1) + 'px;height:100%;overflow:hidden;transform-origin:100% 50%;backface-visibility:hidden;border-radius:14px 0 0 14px">'
+        + '  <img src="' + cleanBg + '" alt="" style="position:absolute;left:0;top:0;width:' + fit.w + 'px;height:' + fit.h + 'px;object-fit:fill">'
+        + '  <div class="ic27-shl" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.38),transparent);opacity:1"></div>'
+        + '</div>'
+        + '<div class="ic27-fc" style="position:absolute;left:' + sw.toFixed(1) + 'px;top:0;width:' + (sw + 1).toFixed(1) + 'px;height:100%;overflow:hidden">'
+        + '  <img src="' + cleanBg + '" alt="" style="position:absolute;left:' + (-sw).toFixed(1) + 'px;top:0;width:' + fit.w + 'px;height:' + fit.h + 'px;object-fit:fill">'
+        + '</div>'
+        + '<div class="ic27-fr" style="position:absolute;left:' + (sw * 2).toFixed(1) + 'px;top:0;width:' + (sw + 1).toFixed(1) + 'px;height:100%;overflow:hidden;transform-origin:0% 50%;backface-visibility:hidden;border-radius:0 14px 14px 0">'
+        + '  <img src="' + cleanBg + '" alt="" style="position:absolute;left:' + (-sw * 2).toFixed(1) + 'px;top:0;width:' + fit.w + 'px;height:' + fit.h + 'px;object-fit:fill">'
+        + '  <div class="ic27-shr" style="position:absolute;inset:0;background:linear-gradient(-90deg,rgba(0,0,0,.38),transparent);opacity:1"></div>'
+        + '</div>'
+        + '</div>';
+      return buildSceneHtml(media, pal, { withShadow: true, camExtraHtml: folds });
+    },
+    setup: function (r, ctx) {
+      cacheScene(r, ctx.media);
+      r._folds = r.querySelector('.ic27-folds');
+      r._fl = r.querySelector('.ic27-fl');
+      r._fr = r.querySelector('.ic27-fr');
+      r._shl = r.querySelector('.ic27-shl');
+      r._shr = r.querySelector('.ic27-shr');
+    },
+    tick: function (r, t) {
+      var enter = seg(t, 0.0, 0.85, E.outQuint);
+      var unfold = seg(t, 0.72, 2.38, E.inOutQuart);
+      var level = seg(t, 4.5, 5.8, E.inOutCubic);
+
+      var rx = lerp(16, 6, unfold) * (1 - level);
+      var ry = lerp(-12, 0, unfold);
+      applyCam(r._cam, 0, lerp(36, 0, enter), 0, rx, ry, 0, lerp(0.86, 0.96, unfold) + lerp(0, 0.03, level));
+
+      r._fl.style.transform = 'rotateY(' + lerp(84, 0, unfold).toFixed(2) + 'deg)';
+      r._fr.style.transform = 'rotateY(' + lerp(-84, 0, unfold).toFixed(2) + 'deg)';
+      r._shl.style.opacity = (1 - unfold).toFixed(3);
+      r._shr.style.opacity = (1 - unfold).toFixed(3);
+
+      var swapFlat = seg(t, 2.32, 2.52, E.linear);
+      r._plate.style.opacity = swapFlat.toFixed(3);
+      r._folds.style.opacity = (1 - swapFlat).toFixed(3);
+
+      for (var i = 0; i < r._els.length; i++) {
+        var st = 2.25 + i * 0.18;
+        var p = seg(t, st, st + 0.68, E.outBack);
+        var op = seg(t, st, st + 0.30, E.outCubic);
+        var zL = lerp(0, 22, clamp(p, 0, 1)) * (1 - level);
+        applyEl(r._ins[i], 0, lerp(18, 0, clamp(p, 0, 1)), zL, 0, 0, 0, lerp(0.88, 1.0, clamp(p, 0, 1.04)), op);
+        if (r._shs[i]) r._shs[i].style.opacity = (op * 0.45 * (1 - level * 0.6)).toFixed(3);
+      }
+      var sp = seg(t, 4.9, 6.2, E.inOutCubic);
+      tickSheen(r._sheen, sp, Math.sin(sp * Math.PI) * 0.8);
+    },
+  };
+
+  /* 19 · 棱镜漫游 · 光学放大巡展 */
+  var img28 = {
+    id: 'img-cr-prism-loupe',
+    index: '19',
+    group: 'im-creative',
+    name: '棱镜漫游 · 光学放大巡展',
+    en: 'Optical Glass Loupe Tour',
+    tag: '棱镜巡展',
+    dur: 7.4,
+    rest: 3.4,
+    summary: '高级光学放大镜巡展：高清海报优雅落位后，一枚带折射光环的圆形光学晶镜丝滑游走于画面 3 个核心拆解元素之上，逐一精准标注并柔焦提亮，尾段收镜呈现极致清晰全图！',
+    refs: ['光学玻璃放大镜', '核心元素自动巡航', '折射边缘光环', '优雅极简标注'],
+    beats: [
+      { t: 0.0, label: '高清画面舒展入场' },
+      { t: 1.3, label: '光学晶镜聚焦核心 01' },
+      { t: 3.1, label: '平滑游走巡检核心 02' },
+      { t: 5.5, label: '晶镜淡出全幅定格' },
+    ],
+    html: function (media, pal) {
+      var fit = fitPoster(media);
+      var compiled = media && media._compiled;
+      var hiSrc = (compiled && compiled.enhancedSrc) || media.src;
+      var loupe = '<div class="ic28-loupe" style="position:absolute;left:0;top:0;width:196px;height:196px;margin:-98px 0 0 -98px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.92);box-shadow:0 22px 54px rgba(15,23,42,.36),0 0 0 2px ' + pal.accent + '66,inset 0 2px 12px rgba(255,255,255,.65);z-index:50;opacity:0;pointer-events:none;background:#111">'
+        + '<img class="ic28-limg" src="' + hiSrc + '" alt="" style="position:absolute;width:' + Math.round(fit.w * 1.48) + 'px;height:' + Math.round(fit.h * 1.48) + 'px;max-width:none;object-fit:fill;pointer-events:none">'
+        + '<div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.32),transparent 52%);pointer-events:none"></div>'
+        + '</div>'
+        + '<div class="ic28-tag im-mono" style="position:absolute;left:0;top:0;padding:5px 12px;border-radius:999px;background:' + pal.accent + ';color:#fff;font-size:11px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.22);z-index:52;opacity:0;pointer-events:none;white-space:nowrap">FOCUS 01</div>';
+      return buildSceneHtml(media, pal, { withShadow: false, camExtraHtml: loupe });
+    },
+    setup: function (r, ctx) {
+      cacheScene(r, ctx.media);
+      r._loupe = r.querySelector('.ic28-loupe');
+      r._limg = r.querySelector('.ic28-limg');
+      r._tag = r.querySelector('.ic28-tag');
+      var ls = r._layersData;
+      var picks = ls.slice(0, 3);
+      while (picks.length < 3) picks.push({ x: 0.25 + picks.length * 0.2, y: 0.35, w: 0.25, h: 0.2, label: '细节亮点' });
+      r._stops = picks.map(function (el) {
+        return {
+          x: (el.x + el.w * 0.5) * r._fit.w,
+          y: (el.y + el.h * 0.5) * r._fit.h,
+          lbl: el.label || el.role || '核心细节',
+        };
+      });
+    },
+    tick: function (r, t) {
+      var enter = seg(t, 0.0, 0.92, E.outQuint);
+      applyCam(r._cam, 0, lerp(28, 0, enter), 0, lerp(8, 0, enter), 0, 0, lerp(0.92, 0.96, enter));
+      r._plate.style.opacity = seg(t, 0.05, 0.65, E.outCubic).toFixed(3);
+      for (var i = 0; i < r._els.length; i++) {
+        applyEl(r._ins[i], 0, 0, 0, 0, 0, 0, 1, seg(t, 0.2 + i * 0.06, 0.72 + i * 0.06, E.outCubic));
+      }
+
+      var s0 = r._stops[0], s1 = r._stops[1], s2 = r._stops[2];
+      var m01 = seg(t, 2.35, 3.35, E.inOutQuart);
+      var m12 = seg(t, 4.15, 5.10, E.inOutQuart);
+      var lx = lerp(lerp(s0.x, s1.x, m01), s2.x, m12);
+      var ly = lerp(lerp(s0.y, s1.y, m01), s2.y, m12);
+      var lOp = seg(t, 1.05, 1.48, E.outBack) * (1 - seg(t, 5.75, 6.35, E.inCubic));
+      var lSc = lerp(0.65, 1.0, seg(t, 1.05, 1.52, E.outBack));
+
+      r._loupe.style.opacity = clamp(lOp, 0, 1).toFixed(3);
+      r._loupe.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0) scale(' + clamp(lSc, 0.5, 1.06).toFixed(3) + ')';
+      r._limg.style.left = (98 - lx * 1.48).toFixed(1) + 'px';
+      r._limg.style.top = (98 - ly * 1.48).toFixed(1) + 'px';
+
+      var curStop = t < 2.85 ? s0 : (t < 4.6 ? s1 : s2);
+      var curNum = t < 2.85 ? '01' : (t < 4.6 ? '02' : '03');
+      r._tag.textContent = curNum + ' · ' + curStop.lbl;
+      r._tag.style.opacity = clamp(lOp, 0, 1).toFixed(3);
+      r._tag.style.transform = 'translate3d(' + (lx - 42).toFixed(1) + 'px,' + (ly + 108).toFixed(1) + 'px,0)';
+
+      var sp = seg(t, 6.1, 7.2, E.inOutCubic);
+      tickSheen(r._sheen, sp, Math.sin(sp * Math.PI) * 0.72);
+    },
+  };
+
+  /* 20 · 胶片印样 · 逐帧定格展映 */
+  var img29 = {
+    id: 'img-cr-film-contact',
+    index: '20',
+    group: 'im-creative',
+    name: '胶片印样 · 逐帧定格展映',
+    en: 'Cinema Film Contact Sheet',
+    tag: '胶片印样',
+    dur: 7.0,
+    rest: 5.1,
+    summary: '高定暗房胶片印样风格：上下微光胶片齿孔带随时间缓缓滑动，快门微光闪过显影出细腻底图，各拆解元素由柔焦景深逐一拉焦锐化定格，电影感十足！',
+    refs: ['胶片齿孔边框', '快门显影闪光', '拉焦景深锐化', '香槟暖光质感'],
+    beats: [
+      { t: 0.0, label: '胶片齿孔滑入构图' },
+      { t: 0.9, label: '快门闪光底图定影' },
+      { t: 1.7, label: '各视觉元素拉焦锐化' },
+      { t: 5.0, label: '全片锐利高光收尾' },
+    ],
+    html: function (media, pal) {
+      var holes = '';
+      for (var h = 0; h < 22; h++) {
+        holes += '<i style="width:20px;height:12px;border-radius:3px;background:rgba(255,255,255,.16);flex:none"></i>';
+      }
+      var strip = '<div class="ic29-top" style="position:absolute;left:0;right:0;top:0;height:36px;background:rgba(12,11,10,.92);border-bottom:1px solid rgba(251,191,36,.26);display:flex;align-items:center;gap:22px;padding:0 16px;overflow:hidden;z-index:44;pointer-events:none"><div class="ic29-ht" style="display:flex;gap:24px">' + holes + holes + '</div></div>'
+        + '<div class="ic29-bot" style="position:absolute;left:0;right:0;bottom:0;height:36px;background:rgba(12,11,10,.92);border-top:1px solid rgba(251,191,36,.26);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:700 10.5px/1 ui-monospace,monospace;letter-spacing:.16em;color:rgba(251,191,36,.82);z-index:44;pointer-events:none"><span>KODAK 500T // FRAME 24A</span><span>' + esc((media.title || media.name || 'CONTACT SHEET').slice(0, 24)) + '</span><span>60FPS · 2× HD</span></div>'
+        + '<div class="ic29-flash" style="position:absolute;inset:0;background:#fff8eb;opacity:0;z-index:48;pointer-events:none"></div>';
+      return buildSceneHtml(media, pal, { withShadow: true, withDust: true, stageExtraHtml: strip });
+    },
+    setup: function (r, ctx) {
+      cacheScene(r, ctx.media);
+      r._ht = r.querySelector('.ic29-ht');
+      r._flash = r.querySelector('.ic29-flash');
+    },
+    tick: function (r, t) {
+      r._ht.style.transform = 'translateX(' + (-(t * 48) % 440).toFixed(1) + 'px)';
+      var enter = seg(t, 0.0, 0.95, E.outQuint);
+      var push = seg(t, 0.85, 6.2, E.linear);
+      applyCam(r._cam, 0, lerp(24, 0, enter), 0, 0, 0, 0, lerp(0.84, 0.87, enter) + push * 0.025);
+
+      var fl = Math.sin(inv(t, 0.72, 1.15) * Math.PI);
+      r._flash.style.opacity = (fl * 0.62).toFixed(3);
+      r._plate.style.opacity = seg(t, 0.65, 1.35, E.outCubic).toFixed(3);
+
+      for (var i = 0; i < r._els.length; i++) {
+        var st = 1.35 + i * 0.24;
+        var p = seg(t, st, st + 0.72, E.outQuart);
+        var op = seg(t, st, st + 0.35, E.outCubic);
+        var blur = (1 - p) * 7;
+        applyEl(r._ins[i], 0, lerp(16, 0, p), 0, 0, 0, 0, lerp(1.06, 1.0, p), op);
+        r._ins[i].style.filter = blur > 0.15 ? ('blur(' + blur.toFixed(1) + 'px)') : 'none';
+      }
+      var sp = seg(t, 4.9, 6.2, E.inOutCubic);
+      tickSheen(r._sheen, sp, Math.sin(sp * Math.PI) * 0.78);
+      tickDusts(r, t, 0.55);
+    },
+  };
+
+  /* 精选 20 式图片转动画（MG 05 + 玻璃线框 05 + 叙事质感 05 + 创意精选 05） */
   var CURATED_IMG_THEMES = {
-    'img-mg-block-wipe':     'bauhaus',
-    'img-mg-elastic-pop':    'sunset',
-    'img-mg-track-slide':    'cream',
-    'img-mg-circle-iris':    'aurora',
-    'img-mg-kinetic-cards':  'mint',
-    'img-wf-glass-slab':     'studio',
-    'img-wf-laser-sweep':    'aurora',
-    'img-wf-z-explode':      'graphite',
-    'img-wf-xray-lens':      'mint',
-    'img-wf-crystal-bloom':  'cream',
-    'img-director-dolly':    'cream',
-    'img-zdepth-flythrough': 'aurora',
-    'img-editorial-peel':    'bauhaus',
-    'img-zero-gravity':      'studio',
-    'img-stopmotion-pop':    'sunset',
+    'img-mg-block-wipe':      'bauhaus',
+    'img-mg-elastic-pop':     'sunset',
+    'img-mg-track-slide':     'cream',
+    'img-mg-circle-iris':     'aurora',
+    'img-mg-kinetic-cards':   'mint',
+    'img-wf-glass-slab':      'studio',
+    'img-wf-laser-sweep':     'aurora',
+    'img-wf-z-explode':       'graphite',
+    'img-wf-xray-lens':       'mint',
+    'img-wf-crystal-bloom':   'cream',
+    'img-director-dolly':     'cream',
+    'img-zdepth-flythrough':  'aurora',
+    'img-editorial-peel':     'bauhaus',
+    'img-zero-gravity':       'studio',
+    'img-stopmotion-pop':     'sunset',
+    'img-cr-polaroid-stack':  'cream',
+    'img-cr-swiss-grid':      'bauhaus',
+    'img-cr-origami-fold':    'sunset',
+    'img-cr-prism-loupe':     'aurora',
+    'img-cr-film-contact':    'graphite',
   };
   img11.group = 'im-choreo';
   img12.group = 'im-choreo';
@@ -2142,6 +2485,7 @@
     img15, img16, img17, img18, img19,
     img20, img21, img22, img23, img24,
     img01, img02, img11, img12, img13,
+    img25, img26, img27, img28, img29,
   ];
   for (var ii = 0; ii < IMAGE_EFFECTS.length; ii++) {
     IMAGE_EFFECTS[ii].index = (ii + 1 < 10 ? '0' : '') + (ii + 1);

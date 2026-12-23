@@ -1102,16 +1102,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </div>
     </div>
 
-    <!-- 顶层界面分类：网页展示 (16) / 图片转动画 (15) / 公众号回复模板 (08) -->
+    <!-- 顶层界面分类：网页展示 (21) / 图片转动画 (20) / 公众号回复模板 (13) -->
     <div class="ws-switch" id="ws-switch" title="切换工作台界面分类">
       <button type="button" class="ws-btn" data-ws="web">
-        <span>🌐 网页</span><em class="mono">16</em>
+        <span>🌐 网页</span><em class="mono">21</em>
       </button>
       <button type="button" class="ws-btn" data-ws="image">
-        <span>🖼 图片</span><em class="mono">15</em>
+        <span>🖼 图片</span><em class="mono">20</em>
       </button>
       <button type="button" class="ws-btn on ws-full" data-ws="oa">
-        <span>💬 公众号回复模板</span><em class="mono">08</em>
+        <span>💬 公众号回复模板</span><em class="mono">13</em>
       </button>
     </div>
 
@@ -1119,7 +1119,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       <div class="nav-pill" id="nav-pill-web"></div>
       <button type="button" class="nav-item on" data-g="all">
         <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-        <span>全部动效</span><span class="cnt mono">16</span>
+        <span>全部动效</span><span class="cnt mono">21</span>
       </button>
       <button type="button" class="nav-item" data-g="reveal">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 14l3-3 3 3"/></svg>
@@ -1137,6 +1137,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
         <span>创意展示</span><span class="cnt mono">03</span>
       </button>
+      <button type="button" class="nav-item" data-g="editorial">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M9 11h12"/></svg>
+        <span>艺术先锋</span><span class="cnt mono">05</span>
+      </button>
       <button type="button" class="nav-item" data-g="wireframe">
         <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
         <span>线框美学</span><span class="cnt mono">03</span>
@@ -1147,7 +1151,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       <div class="nav-pill" id="nav-pill-img"></div>
       <button type="button" class="nav-item on" data-g="all">
         <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-        <span>全部图片动效</span><span class="cnt mono">15</span>
+        <span>全部图片动效</span><span class="cnt mono">20</span>
       </button>
       <button type="button" class="nav-item" data-g="im-mg">
         <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><polygon points="16.5,4.5 20.5,11.5 12.5,11.5"/><rect x="5" y="14.5" width="14" height="5" rx="2.5"/></svg>
@@ -1161,17 +1165,25 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         <svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="12" rx="3"/><path d="M17 10l4-2.5v9L17 14"/></svg>
         <span>叙事质感</span><span class="cnt mono">05</span>
       </button>
+      <button type="button" class="nav-item" data-g="im-creative">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span>创意精选</span><span class="cnt mono">05</span>
+      </button>
     </nav>
 
     <nav class="rail-nav ws-oa-only" id="rail-nav-oa">
       <div class="nav-pill" id="nav-pill-oa"></div>
       <button type="button" class="nav-item on" data-g="all">
         <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span>全部回复模板</span><span class="cnt mono">08</span>
+        <span>全部回复模板</span><span class="cnt mono">13</span>
       </button>
       <button type="button" class="nav-item" data-g="oa-mg">
         <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><polygon points="16.5,4.5 20.5,11.5 12.5,11.5"/><rect x="5" y="14.5" width="14" height="5" rx="2.5"/></svg>
         <span>MG 展示模板</span><span class="cnt mono">06</span>
+      </button>
+      <button type="button" class="nav-item" data-g="oa-creative">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span>创意风格</span><span class="cnt mono">05</span>
       </button>
       <button type="button" class="nav-item" data-g="oa-tpl">
         <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
@@ -1255,7 +1267,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     <header class="topbar">
       <form class="url-form ws-web-only" id="url-form">
         <svg class="link-ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <input class="url-input" id="url-input" type="text" placeholder="输入任意网页链接，自动拆解组件并生成 16 式精选高清动效…" autocomplete="off">
+        <input class="url-input" id="url-input" type="text" placeholder="输入任意网页链接，自动拆解组件并生成 21 式精选高清动效…" autocomplete="off">
         <select class="pill-sel" id="theme-select" title="网页采集配色">
           <option value="auto">网页原色</option>
           <option value="dark">深色采集</option>
@@ -1281,8 +1293,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       </div>
 
       <div class="oa-bar ws-oa-only" id="oa-bar">
-        <input class="oa-field-in" id="oa-name-in" type="text" value="星辰动效实验室" placeholder="公众号名称" style="width:124px" title="公众号名称（同步至 MG 引导栏与悬浮气泡）">
-        <input class="oa-field-in" id="oa-kw-in" type="text" value="Halo2026" placeholder="私信回复关键词…" style="flex:1 1 160px;min-width:130px" title="输入框逐字敲击的关键词">
+        <input class="oa-field-in" id="oa-name-in" type="text" value="星辰动效实验室" placeholder="你的公众号名（留空不显示）" style="width:152px" title="自定义你的公众号名称（替换截图后自动清空默认演示名，也可留空）">
+        <input class="oa-field-in" id="oa-kw-in" type="text" value="Halo2026" placeholder="私信回复关键词…" style="flex:1 1 150px;min-width:120px" title="输入框逐字敲击的关键词">
         <label class="sw-lbl" style="font-size:11.5px;white-space:nowrap" title="自动遮盖图 2 右侧个人头像，保护隐私"><input type="checkbox" id="oa-hideav-chk" checked> 隐藏右侧头像</label>
         <button class="d-btn" id="oa-up1-btn" type="button" style="height:32px;padding:0 11px;font-size:11.5px">📁 图1主页</button>
         <button class="btn-teal" id="oa-up2-btn" type="button" style="height:32px;padding:0 12px;font-size:11.5px">📁 图2回复</button>
@@ -1322,9 +1334,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
             <span class="en" id="hero-en">Document Typewriter Reveal</span>
           </div>
           <div style="display:flex;gap:6px;flex:none;align-items:center">
-            <button class="d-btn roi-hot ws-web-only" id="roi-edit-btn" type="button" title="自定义全页高光展示部分与聚焦框文字（同步全部 16 式动效）">✨ 自定义高光展示</button>
-            <button class="d-btn roi-hot ws-img-only" id="iel-edit-btn" type="button" title="可视化调整图片内拆解出的文字与画面元素框，实时重编全部 15 式动效">🧩 调整元素拆解</button>
-            <button class="d-btn ws-img-only" id="img-replace-btn" type="button" title="上传或拖拽任意本地图片自动解析元素并生成 15 式动效">📁 换图</button>
+            <button class="d-btn roi-hot ws-web-only" id="roi-edit-btn" type="button" title="自定义全页高光展示部分与聚焦框文字（同步全部 21 式动效）">✨ 自定义高光展示</button>
+            <button class="d-btn roi-hot ws-img-only" id="iel-edit-btn" type="button" title="可视化调整图片内拆解出的文字与画面元素框，实时重编全部 20 式动效">🧩 调整元素拆解</button>
+            <button class="d-btn ws-img-only" id="img-replace-btn" type="button" title="上传或拖拽任意本地图片自动解析元素并生成 20 式动效">📁 换图</button>
             <button class="d-btn roi-hot ws-oa-only" id="oa-cal-btn" type="button" title="自定义图 1 / 图 2 的画面显示区域（裁切）及私信、头像、回复、输入框高光位置">🎯 校准显示与高光</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up1" type="button" title="替换图 1（公众号主页截图）">📁 换图1</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up2" type="button" title="替换图 2（私信自动回复截图）">📁 换图2</button>
@@ -1526,7 +1538,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   <div class="cmd-panel">
     <div class="cmd-in">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="cmdk-input" type="text" placeholder="搜索 39 式精选动效名称 / 编号 / 分类，回车立即跳转…" autocomplete="off">
+      <input id="cmdk-input" type="text" placeholder="搜索 54 式精选动效名称 / 编号 / 分类，回车立即跳转…" autocomplete="off">
       <kbd>ESC</kbd>
     </div>
     <div class="cmd-list" id="cmdk-list"></div>
@@ -1539,7 +1551,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 <!-- 离线采集指引弹层 -->
 <div class="modal-mask" id="modal-mask">
   <div class="glass-modal">
-    <h3>采集任意新网页并生成 25 式高清动效</h3>
+    <h3>采集任意新网页并生成 21 式高清动效</h3>
     <p>当前正以<strong>离线单文件模式</strong>打开。运行以下任意一条命令即可用本地无头 Chrome 自动截取 2× 无损实屏、无字骨架层与 DOM 组件坐标：</p>
     <p><strong>方式 A（推荐）：一条命令采集并自动重建页面</strong></p>
     <div class="cmd-box" id="modal-cmd-a"></div>
@@ -1656,7 +1668,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     <div class="roi-head">
       <div>
         <h3>高光展示部分与聚焦框自定义</h3>
-        <p>在完整网页长卷上自由框选本次最想重点展示的高光区域，告别盲目滚动与随机特写，一键同步全部 25 式动效</p>
+        <p>在完整网页长卷上自由框选本次最想重点展示的高光区域，告别盲目滚动与随机特写，一键同步全部 21 式动效</p>
       </div>
       <div class="roi-head-r">
         <div class="dir-tabs" id="dir-tabs">
@@ -2035,7 +2047,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     if ($('oa-rail-dim1')) $('oa-rail-dim1').textContent = d1;
     if ($('oa-rail-dim2')) $('oa-rail-dim2').textContent = d2;
     if ($('oa-meta-title')) $('oa-meta-title').textContent = (oa.accountName || '公众号') + ' · 留言自动回复演示模板';
-    if ($('oa-meta-sub')) $('oa-meta-sub').textContent = '关键词：' + (oa.keyword || '未设置') + ' · 8 套精选风格（6 套 MG + 2 套线框双屏） · ' + (oa.hideAvatar !== false ? '右侧头像已隐藏' : '右侧头像显示中');
+    if ($('oa-meta-sub')) $('oa-meta-sub').textContent = '关键词：' + (oa.keyword || '未设置') + ' · 13 套精选风格（6 MG + 5 创意 + 2 线框） · ' + (oa.hideAvatar !== false ? '右侧头像已隐藏' : '右侧头像显示中');
     if ($('oa-meta-av')) $('oa-meta-av').textContent = oa.hideAvatar !== false ? '右侧头像：已隐藏' : '右侧头像：显示';
     if ($('ins-oa-av-btn')) $('ins-oa-av-btn').textContent = oa.hideAvatar !== false ? '🙈 头像已隐藏' : '👁 显示头像中';
 
@@ -2043,7 +2055,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var railAv = $('rail-av');
       if (railAv && oa.img1) railAv.innerHTML = '<img src="' + oa.img1 + '" alt="" style="width:100%;height:100%;object-fit:cover">';
       if ($('rail-title')) $('rail-title').textContent = (oa.accountName || '公众号') + ' · 回复模板';
-      if ($('rail-sub')) $('rail-sub').textContent = '8 TEMPLATES · ' + (oa.keyword || 'KEYWORD').slice(0, 14);
+      if ($('rail-sub')) $('rail-sub').textContent = '13 TEMPLATES · ' + (oa.keyword || 'KEYWORD').slice(0, 14);
     }
   }
 
@@ -2152,6 +2164,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         var w = img.naturalWidth || 560;
         var h = img.naturalHeight || 720;
         ensureOAOrig(CURRENT_OA);
+        // 替换自定义截图时，自动清空默认演示公众号名，避免残留「星辰动效实验室」
+        if (CURRENT_OA.accountName === '星辰动效实验室') {
+          CURRENT_OA.accountName = '';
+        }
         if (slot === 1) {
           CURRENT_OA.origImg1 = dataUrl;
           CURRENT_OA.origImg1W = w;
@@ -2229,7 +2245,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var railAv = $('rail-av');
       if (railAv) railAv.innerHTML = '<img src="' + m.src + '" alt="" style="width:100%;height:100%;object-fit:cover">';
       if ($('rail-title')) $('rail-title').textContent = m.name || m.title || '封面素材';
-      if ($('rail-sub')) $('rail-sub').textContent = '拆解 ' + (layers.length || 8) + ' 元素 · 15 PRESETS';
+      if ($('rail-sub')) $('rail-sub').textContent = '拆解 ' + (layers.length || 8) + ' 元素 · 20 PRESETS';
     }
     renderImageList();
   }
@@ -2356,7 +2372,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
             }).catch(function () {});
           }
           var cnt = (item._compiled && item._compiled.layers && item._compiled.layers.length) || 0;
-          toast('已自动拆解「' + cleanName + '」为 ' + cnt + ' 个独立画面元素并同步 15 式动效！');
+          toast('已自动拆解「' + cleanName + '」为 ' + cnt + ' 个独立画面元素并同步 20 式动效！');
         };
         if (window.ImageElementParser) {
           window.ImageElementParser.prepareMediaAsync(item).then(function (compiled) {
@@ -2381,9 +2397,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     Array.prototype.forEach.call($('ws-switch').querySelectorAll('.ws-btn'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-ws') === state.workspace);
     });
-    if ($('brand-mark')) $('brand-mark').textContent = isOAMode() ? '08×' : (isImgMode() ? '15×' : '16×');
+    if ($('brand-mark')) $('brand-mark').textContent = isOAMode() ? '13×' : (isImgMode() ? '20×' : '21×');
     if ($('brand-sub')) $('brand-sub').textContent = isOAMode() ? 'WECHAT OA' : (isImgMode() ? 'IMAGE MOTION' : 'WEB MOTION');
-    if ($('gallery-title')) $('gallery-title').textContent = isOAMode() ? '8 套精选公众号回复模板（6 套 MG + 2 套线框双屏）' : (isImgMode() ? '15 式精选图片动效（MG / 玻璃线框 / 叙事质感）' : '16 式精选网页展示动效');
+    if ($('gallery-title')) $('gallery-title').textContent = isOAMode() ? '13 套精选公众号回复模板（6 MG + 5 创意 + 2 线框）' : (isImgMode() ? '20 式精选图片动效（MG / 玻璃线框 / 叙事 / 创意）' : '21 式精选网页展示动效（含 5 式艺术先锋）');
     if ($('stage-spec')) $('stage-spec').textContent = isOAMode() ? 'WECHAT OA TEMPLATE · 8.0s · 60fps · PRIVACY MASK' : (isImgMode() ? 'IMAGE MOTION · 60fps · ALPHA READY' : '2× PNG · 60fps · DOM DECONSTRUCT');
     if ($('upload-trigger-btn')) $('upload-trigger-btn').textContent = isOAMode() ? '📁 替换图2回复' : '🖼 替换图片';
 
@@ -2660,16 +2676,19 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     grid.innerHTML = list.map(function (ef, i) {
       var hidden = (state.groupFilter !== 'all' && ef.group !== state.groupFilter) ? ' hidden' : '';
       var prefix = ef.group === 'oa-mg' ? 'OA MG '
+        : (ef.group === 'oa-creative' ? 'OA ART '
         : (ef.group === 'oa-tpl' ? 'OA '
         : (ef.group === 'im-mg' ? 'MG '
         : (ef.group === 'im-wire' ? 'GLASS '
         : (ef.group === 'im-choreo' ? 'STORY '
+        : (ef.group === 'im-creative' ? 'ART '
         : (ef.group === 'im-decon' ? 'DECON '
         : (ef.group === 'im-style' ? 'STYLE '
+        : (ef.group === 'editorial' ? 'ART '
         : (ef.group === 'wireframe' ? 'WIRE '
         : (ef.group === 'creative' ? 'CREATIVE '
         : (ef.group === 'story' ? 'DECON '
-        : (ef.group === 'camera' ? 'CAM ' : 'REVEAL '))))))))));
+        : (ef.group === 'camera' ? 'CAM ' : 'REVEAL ')))))))))))));
       return '<article class="ecard' + (i === state.activeIdx ? ' active' : '') + hidden + '" data-i="' + i + '" data-group="' + (ef.group || 'reveal') + '">'
         + '<div class="ecard-in">'
         + '  <div class="ecard-thumb">'
@@ -3589,7 +3608,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       syncOACalBtnBadge();
       refreshOAStage();
       var totalMk = (r1.markers ? r1.markers.length : 0) + (r2.markers ? r2.markers.length : 0);
-      toast('已应用显示区域与 ' + totalMk + ' 个自定义标识，同步全部 10 套模板！');
+      toast('已应用显示区域与 ' + totalMk + ' 个自定义标识，同步全部 13 套模板！');
     });
   });
 
@@ -3601,7 +3620,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       state.playing = true;
       syncPlayBtn();
       setWorkspace(ws, true);
-      toast(ws === 'oa' ? '已进入：公众号留言回复模板（8 套精选 · 含 6 套 MG）' : (ws === 'image' ? '已进入：图片转动画工作台（15 式精选）' : '已进入：网页展示动画工作台（16 式精选）'));
+      toast(ws === 'oa' ? '已进入：公众号留言回复模板（13 套精选 · 含 5 套创意风格）' : (ws === 'image' ? '已进入：图片转动画工作台（20 式精选 · 含 5 式创意精选）' : '已进入：网页展示动画工作台（21 式精选 · 含 5 式艺术先锋）'));
     });
   });
 

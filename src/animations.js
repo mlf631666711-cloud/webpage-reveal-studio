@@ -4285,7 +4285,525 @@
     }
   };
 
-  /* 精选 16 式高质感网页展示动效（剔除 9 个重复/过时深蓝套路，每式分配专属视觉世界） */
+  /* ==========================================================================
+     动效 26 · 画廊装裱 · 艺术展墙推镜 (web-cr-editorial-frame) [艺术先锋]
+     ======================================================================== */
+  var effect26 = {
+    id: 'web-cr-editorial-frame',
+    index: '17',
+    group: 'editorial',
+    name: '画廊装裱 · 艺术展墙推镜',
+    en: 'Gallery Mat Frame & Dolly',
+    tag: '画廊装裱',
+    dur: 6.2,
+    rest: 3.6,
+    refs: ['gallery-mat', 'exhibition-placard', 'smooth-dolly'],
+    summary: '美术馆级双层卡纸装裱画框：网页被装入带暖白卡纸与细边框的展墙画框中，下方配极简展览铭牌，镜头柔光推近并平滑滚屏至高光焦点。',
+    beats: [
+      { t: 0.25, label: '画框升展' },
+      { t: 1.35, label: '铭牌落位' },
+      { t: 2.45, label: '镜面扫光' },
+      { t: 4.10, label: '推镜滚屏' }
+    ],
+    html: function (page, pal) {
+      var title = esc((page.title || page.host || 'Web Exhibition').slice(0, 34));
+      var urlText = esc(formatDisplayUrl(page));
+      var matBg = pal.dark ? 'linear-gradient(155deg,#1d2129,#15181f)' : 'linear-gradient(155deg,#ffffff,#f7f3eb)';
+      var matBd = pal.dark ? 'rgba(255,255,255,.12)' : 'rgba(15,23,42,.10)';
+      var innerBd = pal.dark ? 'rgba(255,255,255,.14)' : 'rgba(15,23,42,.12)';
+      var placardBg = pal.dark ? 'rgba(22,25,33,.92)' : 'rgba(255,255,255,.94)';
+      return ''
+        + '<style>'
+        + '.e26-cam{position:absolute;inset:0;transform-origin:50% 46%;will-change:transform;}'
+        + '.e26-spot{position:absolute;left:50%;top:-120px;width:720px;height:420px;margin-left:-360px;border-radius:50%;'
+        + 'background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,' + (pal.dark ? '.10' : '.55') + '),transparent 70%);pointer-events:none;opacity:0;}'
+        + '.e26-mat{position:absolute;left:108px;top:36px;width:744px;height:452px;padding:24px 26px;box-sizing:border-box;'
+        + 'border-radius:10px;background:' + matBg + ';border:1px solid ' + matBd + ';'
+        + 'box-shadow:' + (pal.dark ? '0 34px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.08)' : '0 30px 72px rgba(24,20,16,.14),0 6px 18px rgba(24,20,16,.06),inset 0 1px 0 #fff') + ';'
+        + 'opacity:0;will-change:transform,opacity;}'
+        + '.e26-bevel{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:var(--wr-page-bg);'
+        + 'border:1px solid ' + innerBd + ';box-shadow:inset 0 2px 10px rgba(0,0,0,' + (pal.dark ? '.45' : '.08') + ');}'
+        + '.e26-scroll{width:690px;position:relative;will-change:transform;}'
+        + '.e26-placard{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;'
+        + 'padding:10px 18px;border-radius:10px;background:' + placardBg + ';border:1px solid ' + matBd + ';'
+        + 'box-shadow:0 12px 30px rgba(0,0,0,' + (pal.dark ? '.40' : '.08') + ');opacity:0;will-change:transform,opacity;}'
+        + '.e26-bar{width:3px;height:26px;border-radius:2px;background:var(--wr-accent);flex:0 0 auto;}'
+        + '.e26-pcol{display:flex;flex-direction:column;gap:3px;}'
+        + '.e26-ptitle{font:700 13px/1.15 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;color:var(--wr-ink);max-width:440px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'
+        + '.e26-purl{font:500 10.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--wr-ink-sub);letter-spacing:.03em;display:flex;align-items:center;gap:6px;}'
+        + '.e26-num{font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--wr-ink-quiet);padding-left:10px;border-left:1px solid ' + matBd + ';}'
+        + '</style>'
+        + '<div class="wr-bg" style="background:' + pal.stageBg + '"></div>'
+        + '<div class="e26-cam">'
+        + '  <div class="e26-spot"></div>'
+        + '  <div class="e26-mat">'
+        + '    <div class="e26-bevel">'
+        + '      <div class="e26-scroll"><img class="wr-img-cover" src="' + page.images.desktopFull + '" alt="">' + highlightPinHtml(page, 690) + '</div>'
+        + '      ' + opticalSweepHtml('e26-opt')
+        + '    </div>'
+        + '  </div>'
+        + '  <div class="e26-placard">'
+        + '    <span class="e26-bar"></span>'
+        + '    ' + faviconHtml(page, 18)
+        + '    <div class="e26-pcol">'
+        + '      <div class="e26-ptitle">' + title + '</div>'
+        + '      <div class="e26-purl">' + urlText + '</div>'
+        + '    </div>'
+        + '    <span class="e26-num">NO. 01</span>'
+        + '  </div>'
+        + '</div>'
+        + '<div class="wr-vignette"></div>';
+    },
+    setup: function (r) {
+      r._cam = r.querySelector('.e26-cam');
+      r._spot = r.querySelector('.e26-spot');
+      r._mat = r.querySelector('.e26-mat');
+      r._scroll = r.querySelector('.e26-scroll');
+      r._placard = r.querySelector('.e26-placard');
+      r._opt = queryOpticalSweep(r, '.e26-opt');
+      r._pin = r.querySelector('.wr-hl-pin');
+    },
+    tick: function (r, t, ctx) {
+      var page = ctx.page;
+      var pMat = seg(t, 0.05, 1.05, E.outExpo);
+      var pPlac = seg(t, 0.85, 1.65, E.outCubic);
+      var pDolly = seg(t, 2.30, 4.60, E.inOutCubic);
+      var pRelax = seg(t, 5.10, 6.05, E.inOutCubic);
+      var pScr = seg(t, 2.75, 4.75, E.inOutCubic);
+
+      r._spot.style.opacity = clamp(pMat * 1.1).toFixed(3);
+      r._mat.style.opacity = clamp(pMat * 1.4).toFixed(3);
+      r._mat.style.transform = 'translateY(' + lerp(36, 0, pMat).toFixed(2) + 'px) scale(' + lerp(0.92, 1, pMat).toFixed(4) + ')';
+
+      r._placard.style.opacity = pPlac.toFixed(3);
+      r._placard.style.transform = 'translate(-50%,' + lerp(16, 0, pPlac).toFixed(2) + 'px)';
+
+      var sc = lerp(1, 1.11, pDolly) - 0.04 * pRelax;
+      var cy = lerp(0, 14, pDolly) - 6 * pRelax;
+      r._cam.style.transform = 'translateY(' + cy.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+
+      var targetScroll = calcHighlightScroll(page, 690, 402, 40);
+      r._scroll.style.transform = 'translateY(' + (-targetScroll * pScr).toFixed(2) + 'px)';
+      if (r._pin) r._pin.style.opacity = seg(t, 4.15, 4.85, E.outCubic).toFixed(3);
+
+      updateOpticalSweep(r._opt, seg(t, 1.85, 3.25, E.inOutCubic), { intensity: 1.0, widthPx: 690, skewDeg: -20, darkPage: page.isDark });
+    }
+  };
+
+  /* ==========================================================================
+     动效 27 · 杂志跨页 · 左标右屏导览 (web-cr-split-magazine) [艺术先锋]
+     ======================================================================== */
+  var effect27 = {
+    id: 'web-cr-split-magazine',
+    index: '18',
+    group: 'editorial',
+    name: '杂志跨页 · 左标右屏导览',
+    en: 'Editorial Magazine Split Showcase',
+    tag: '杂志跨页',
+    dur: 6.4,
+    rest: 3.4,
+    refs: ['editorial-split', 'typography-hero', 'browser-expand'],
+    summary: '先锋杂志跨页版式：左侧大标题排印展示网站名称、域名与高光说明，右侧圆角浏览器窗平滑滑入并巡航滚屏，尾段可顺滑展宽聚焦全貌。',
+    beats: [
+      { t: 0.25, label: '左栏排版' },
+      { t: 1.10, label: '右窗入场' },
+      { t: 2.55, label: '巡航滚屏' },
+      { t: 4.65, label: '展宽全景' }
+    ],
+    html: function (page, pal) {
+      var hl = getHighlight(page);
+      var title = esc(page.title || page.host || 'Web Showcase');
+      var urlText = esc(formatDisplayUrl(page));
+      var noteTitle = esc((hl.title || '核心亮点导览').slice(0, 24));
+      var noteSub = esc((hl.note || '实时网页高光区域平滑定位展示').slice(0, 38));
+      var cardBg = pal.dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.82)';
+      var cardBd = pal.dark ? 'rgba(255,255,255,.12)' : 'rgba(15,23,42,.10)';
+      return ''
+        + '<style>'
+        + '.e27-left{position:absolute;left:42px;top:64px;width:286px;height:472px;display:flex;flex-direction:column;justify-content:center;gap:16px;z-index:4;will-change:transform,opacity;}'
+        + '.e27-kicker{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:5px 11px;border-radius:999px;'
+        + 'background:' + cardBg + ';border:1px solid ' + cardBd + ';font:700 10px/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--wr-accent);}'
+        + '.e27-kdot{width:6px;height:6px;border-radius:50%;background:var(--wr-accent);}'
+        + '.e27-h1{font:800 24px/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;letter-spacing:-.025em;color:var(--wr-ink);margin:0;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}'
+        + '.e27-rule{width:46px;height:4px;border-radius:2px;background:var(--wr-accent);}'
+        + '.e27-url{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:' + cardBg + ';border:1px solid ' + cardBd + ';'
+        + 'font:500 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--wr-ink-sub);overflow:hidden;max-width:100%;box-sizing:border-box;}'
+        + '.e27-url span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
+        + '.e27-note{padding:12px 14px;border-radius:12px;background:' + cardBg + ';border:1px solid ' + cardBd + ';border-left:3px solid var(--wr-accent);}'
+        + '.e27-nt{font:700 12.5px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--wr-ink);margin-bottom:4px;}'
+        + '.e27-ns{font:400 11px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--wr-ink-sub);}'
+        + '.e27-win{position:absolute;left:354px;top:52px;width:566px;height:496px;border-radius:16px;overflow:hidden;z-index:6;'
+        + 'background:var(--wr-chrome-bg);border:1px solid var(--wr-chrome-bd);box-shadow:var(--wr-shadow);opacity:0;will-change:left,width,transform,opacity;}'
+        + '.e27-bar{height:38px;padding:0 14px;display:flex;align-items:center;gap:10px;background:var(--wr-chrome-bg);border-bottom:1px solid var(--wr-chrome-bd);box-sizing:border-box;}'
+        + '.e27-pill{flex:1;height:24px;border-radius:7px;padding:0 10px;display:flex;align-items:center;gap:6px;background:rgba(127,148,184,.12);'
+        + 'font:500 10.5px/1 ui-monospace,monospace;color:var(--wr-chrome-muted);overflow:hidden;white-space:nowrap;}'
+        + '.e27-vp{position:relative;width:100%;height:458px;overflow:hidden;background:var(--wr-page-bg);}'
+        + '.e27-scroll{width:100%;position:relative;will-change:transform;}'
+        + '</style>'
+        + '<div class="wr-bg" style="background:' + pal.stageBg + '"></div>'
+        + '<div class="e27-left">'
+        + '  <div class="e27-kicker"><span class="e27-kdot"></span>WEB FEATURE</div>'
+        + '  <h2 class="e27-h1">' + title + '</h2>'
+        + '  <div class="e27-rule"></div>'
+        + '  <div class="e27-url">' + faviconHtml(page, 15) + '<span>' + urlText + '</span></div>'
+        + '  <div class="e27-note"><div class="e27-nt">' + noteTitle + '</div><div class="e27-ns">' + noteSub + '</div></div>'
+        + '</div>'
+        + '<div class="e27-win">'
+        + '  <div class="e27-bar"><div class="wr-tl"><i></i><i></i><i></i></div><div class="e27-pill">' + LOCK_SVG + '<span>' + urlText + '</span></div></div>'
+        + '  <div class="e27-vp">'
+        + '    <div class="e27-scroll"><img class="wr-img-cover" src="' + page.images.desktopFull + '" alt="">' + highlightPinHtml(page, 566) + '</div>'
+        + '    ' + opticalSweepHtml('e27-opt')
+        + '  </div>'
+        + '</div>'
+        + '<div class="wr-vignette"></div>';
+    },
+    setup: function (r) {
+      r._left = r.querySelector('.e27-left');
+      r._win = r.querySelector('.e27-win');
+      r._scroll = r.querySelector('.e27-scroll');
+      r._opt = queryOpticalSweep(r, '.e27-opt');
+      r._pin = r.querySelector('.wr-hl-pin');
+    },
+    tick: function (r, t, ctx) {
+      var page = ctx.page;
+      var pL = seg(t, 0.05, 0.90, E.outExpo);
+      var pW = seg(t, 0.40, 1.35, E.outExpo);
+      var pScr = seg(t, 2.00, 3.85, E.inOutCubic);
+      var pExp = seg(t, 4.45, 5.55, E.inOutCubic);
+
+      r._left.style.opacity = clamp(pL * (1 - pExp * 1.15)).toFixed(3);
+      r._left.style.transform = 'translateX(' + (lerp(-34, 0, pL) - 48 * pExp).toFixed(2) + 'px)';
+
+      var winL = lerp(354, 72, pExp);
+      var winW = lerp(566, 816, pExp);
+      r._win.style.left = winL.toFixed(1) + 'px';
+      r._win.style.width = winW.toFixed(1) + 'px';
+      r._win.style.opacity = clamp(pW * 1.4).toFixed(3);
+      r._win.style.transform = 'translateX(' + lerp(54, 0, pW).toFixed(2) + 'px) scale(' + lerp(0.95, 1, pW).toFixed(4) + ')';
+
+      var targetScroll = calcHighlightScroll(page, winW, 458, 30);
+      r._scroll.style.transform = 'translateY(' + (-targetScroll * pScr).toFixed(2) + 'px)';
+      if (r._pin) {
+        var scaleRatio = winW / 566;
+        r._pin.style.transformOrigin = '0 0';
+        r._pin.style.transform = 'scale(' + scaleRatio.toFixed(4) + ')';
+        r._pin.style.opacity = seg(t, 3.25, 3.95, E.outCubic).toFixed(3);
+      }
+
+      updateOpticalSweep(r._opt, seg(t, 1.55, 2.95, E.inOutCubic), { intensity: 1.0, widthPx: winW, skewDeg: -22, darkPage: page.isDark });
+    }
+  };
+
+  /* ==========================================================================
+     动效 28 · 多屏叠牌 · 扇形洗牌展屏 (web-cr-card-deck) [艺术先锋]
+     ======================================================================== */
+  var effect28 = {
+    id: 'web-cr-card-deck',
+    index: '19',
+    group: 'editorial',
+    name: '多屏叠牌 · 扇形洗牌展屏',
+    en: 'Multi-Device Card Fan Deal',
+    tag: '扇形叠牌',
+    dur: 6.5,
+    rest: 3.7,
+    refs: ['card-fan', 'desktop-mobile-highlight', 'spring-deal'],
+    summary: '桌面主屏、移动端预览与高光特写三卡如扑克牌般扇形弹性展开，随后副卡收拢归位，主浏览器大屏居中锁定并滚屏呈现细节。',
+    beats: [
+      { t: 0.35, label: '叠牌落位' },
+      { t: 1.35, label: '三卡扇展' },
+      { t: 3.15, label: '主屏居中' },
+      { t: 4.85, label: '高光巡航' }
+    ],
+    html: function (page, pal) {
+      var mobImg = page.images.mobileHero || page.images.desktopHero;
+      var urlText = esc(formatDisplayUrl(page));
+      return ''
+        + '<style>'
+        + '.e28-stage{position:absolute;inset:0;perspective:1300px;}'
+        + '.e28-side{position:absolute;top:116px;border-radius:16px;overflow:hidden;background:var(--wr-chrome-bg);'
+        + 'border:1px solid var(--wr-chrome-bd);box-shadow:var(--wr-shadow);opacity:0;will-change:transform,opacity;}'
+        + '.e28-mob{left:64px;width:214px;height:386px;z-index:4;}'
+        + '.e28-mob-bar{height:24px;display:flex;align-items:center;justify-content:center;background:var(--wr-chrome-bg);border-bottom:1px solid var(--wr-chrome-bd);}'
+        + '.e28-mob-notch{width:46px;height:6px;border-radius:99px;background:rgba(127,148,184,.28);}'
+        + '.e28-mob-vp{width:214px;height:362px;overflow:hidden;background:var(--wr-page-bg);}'
+        + '.e28-det{right:58px;width:274px;height:348px;top:132px;z-index:4;}'
+        + '.e28-det-hd{height:30px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:var(--wr-chrome-bg);'
+        + 'border-bottom:1px solid var(--wr-chrome-bd);font:700 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--wr-accent);}'
+        + '.e28-det-vp{width:274px;height:318px;overflow:hidden;background:var(--wr-page-bg);}'
+        + '.e28-main{position:absolute;left:94px;top:52px;width:772px;height:496px;border-radius:16px;overflow:hidden;z-index:8;'
+        + 'background:var(--wr-chrome-bg);border:1px solid var(--wr-chrome-bd);box-shadow:var(--wr-shadow);opacity:0;will-change:transform,opacity;}'
+        + '.e28-bar{height:38px;padding:0 14px;display:flex;align-items:center;gap:10px;background:var(--wr-chrome-bg);border-bottom:1px solid var(--wr-chrome-bd);box-sizing:border-box;}'
+        + '.e28-url{flex:1;height:24px;border-radius:999px;padding:0 12px;display:flex;align-items:center;gap:6px;background:rgba(127,148,184,.12);'
+        + 'font:500 11px/1 ui-monospace,monospace;color:var(--wr-chrome-muted);overflow:hidden;white-space:nowrap;}'
+        + '.e28-vp{position:relative;width:772px;height:458px;overflow:hidden;background:var(--wr-page-bg);}'
+        + '.e28-scroll{width:772px;position:relative;will-change:transform;}'
+        + '</style>'
+        + '<div class="wr-bg" style="background:' + pal.stageBg + '"></div>'
+        + '<div class="e28-stage">'
+        + '  <div class="e28-side e28-mob">'
+        + '    <div class="e28-mob-bar"><span class="e28-mob-notch"></span></div>'
+        + '    <div class="e28-mob-vp"><img class="wr-img-cover" src="' + mobImg + '" alt=""></div>'
+        + '  </div>'
+        + '  <div class="e28-side e28-det">'
+        + '    <div class="e28-det-hd"><span>HIGHLIGHT ZOOM</span><span>2× HD</span></div>'
+        + '    <div class="e28-det-vp">' + highlightCropHtml(page, 274, 318) + '</div>'
+        + '  </div>'
+        + '  <div class="e28-main">'
+        + '    <div class="e28-bar"><div class="wr-tl"><i></i><i></i><i></i></div><div class="e28-url">' + faviconHtml(page, 13) + '<span>' + urlText + '</span></div></div>'
+        + '    <div class="e28-vp">'
+        + '      <div class="e28-scroll"><img class="wr-img-cover" src="' + page.images.desktopFull + '" alt="">' + highlightPinHtml(page, 772) + '</div>'
+        + '      ' + opticalSweepHtml('e28-opt')
+        + '    </div>'
+        + '  </div>'
+        + '</div>'
+        + '<div class="wr-vignette"></div>';
+    },
+    setup: function (r) {
+      r._mob = r.querySelector('.e28-mob');
+      r._det = r.querySelector('.e28-det');
+      r._main = r.querySelector('.e28-main');
+      r._scroll = r.querySelector('.e28-scroll');
+      r._opt = queryOpticalSweep(r, '.e28-opt');
+      r._pin = r.querySelector('.wr-hl-pin');
+    },
+    tick: function (r, t, ctx) {
+      var page = ctx.page;
+      var pDrop = seg(t, 0.04, 0.85, E.outBack);
+      var pFan = seg(t, 0.72, 1.75, E.outBack);
+      var pTuck = seg(t, 2.75, 3.75, E.inOutCubic);
+      var pScr = seg(t, 3.85, 5.55, E.inOutCubic);
+
+      var fanAmt = pFan * (1 - pTuck);
+      var mainSc = lerp(0.76, 1.0, pTuck) * lerp(0.84, 1.0, clamp(pDrop));
+      var mainY = lerp(50, 0, clamp(pDrop)) + lerp(0, -4, pTuck);
+      r._main.style.opacity = clamp(pDrop * 1.4).toFixed(3);
+      r._main.style.transform = 'translateY(' + mainY.toFixed(2) + 'px) scale(' + mainSc.toFixed(4) + ')';
+
+      r._mob.style.opacity = clamp(pDrop * (1 - pTuck * 0.92)).toFixed(3);
+      r._mob.style.transform = 'translateX(' + lerp(160, -14, fanAmt).toFixed(1) + 'px) translateY(' + lerp(28, 8, fanAmt).toFixed(1) + 'px) rotate(' + lerp(0, -10, fanAmt).toFixed(2) + 'deg) scale(' + lerp(0.82, 0.96, fanAmt).toFixed(4) + ')';
+
+      r._det.style.opacity = clamp(pDrop * (1 - pTuck * 0.92)).toFixed(3);
+      r._det.style.transform = 'translateX(' + lerp(-160, 12, fanAmt).toFixed(1) + 'px) translateY(' + lerp(28, 12, fanAmt).toFixed(1) + 'px) rotate(' + lerp(0, 9.5, fanAmt).toFixed(2) + 'deg) scale(' + lerp(0.82, 0.96, fanAmt).toFixed(4) + ')';
+
+      var targetScroll = calcHighlightScroll(page, 772, 458, 30);
+      r._scroll.style.transform = 'translateY(' + (-targetScroll * pScr).toFixed(2) + 'px)';
+      if (r._pin) r._pin.style.opacity = seg(t, 4.90, 5.55, E.outCubic).toFixed(3);
+
+      updateOpticalSweep(r._opt, seg(t, 3.15, 4.55, E.inOutCubic), { intensity: 1.04, widthPx: 772, skewDeg: -22, darkPage: page.isDark });
+    }
+  };
+
+  /* ==========================================================================
+     动效 29 · 灵动胶囊 · 流体弹性展窗 (web-cr-dynamic-island) [艺术先锋]
+     ======================================================================== */
+  var effect29 = {
+    id: 'web-cr-dynamic-island',
+    index: '20',
+    group: 'editorial',
+    name: '灵动胶囊 · 流体弹性展窗',
+    en: 'Dynamic Island Fluid Unfold',
+    tag: '灵动胶囊',
+    dur: 6.2,
+    rest: 3.4,
+    refs: ['dynamic-island', 'fluid-morph', 'clean-shell'],
+    summary: '顶部悬浮灵动岛胶囊先横向拉伸显露域名状态，随后零残留流体垂展为完整悬浮浏览器大屏，扫光亮面并优雅滚动至高光区。',
+    beats: [
+      { t: 0.25, label: '胶囊浮现' },
+      { t: 1.05, label: '横向延展' },
+      { t: 1.95, label: '流体展屏' },
+      { t: 4.15, label: '高光滚屏' }
+    ],
+    html: function (page, pal) {
+      var host = esc(page.host || 'web.studio');
+      var urlText = esc(formatDisplayUrl(page));
+      return ''
+        + '<style>'
+        + '.e29-shell{position:absolute;left:50%;top:44px;transform:translateX(-50%);overflow:hidden;'
+        + 'background:var(--wr-chrome-bg);border:1px solid var(--wr-chrome-bd);box-shadow:var(--wr-shadow);isolation:isolate;opacity:0;will-change:width,height,border-radius,transform,opacity;}'
+        + '.e29-top{height:44px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;'
+        + 'background:var(--wr-chrome-bg);border-bottom:1px solid transparent;box-sizing:border-box;white-space:nowrap;}'
+        + '.e29-id{display:flex;align-items:center;gap:8px;min-width:0;}'
+        + '.e29-live{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px rgba(16,185,129,.65);flex:0 0 auto;}'
+        + '.e29-host{font:600 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--wr-chrome-tx);overflow:hidden;text-overflow:ellipsis;}'
+        + '.e29-meta{font:600 10.5px/1 ui-monospace,monospace;color:var(--wr-chrome-muted);opacity:0;display:flex;align-items:center;gap:8px;}'
+        + '.e29-vp{position:relative;width:824px;height:466px;overflow:hidden;background:var(--wr-page-bg);opacity:0;will-change:opacity;}'
+        + '.e29-scroll{width:824px;position:relative;will-change:transform;}'
+        + '.e29-chip{position:absolute;right:68px;bottom:24px;opacity:0;}'
+        + '</style>'
+        + '<div class="wr-bg" style="background:' + pal.stageBg + '"></div>'
+        + '<div class="e29-shell">'
+        + '  <div class="e29-top">'
+        + '    <div class="e29-id"><span class="e29-live"></span>' + faviconHtml(page, 16) + '<span class="e29-host">' + host + '</span></div>'
+        + '    <div class="e29-meta"><span>' + urlText + '</span><div class="wr-tl"><i></i><i></i><i></i></div></div>'
+        + '  </div>'
+        + '  <div class="e29-vp">'
+        + '    <div class="e29-scroll"><img class="wr-img-cover" src="' + page.images.desktopFull + '" alt="">' + highlightPinHtml(page, 824) + '</div>'
+        + '    ' + opticalSweepHtml('e29-opt')
+        + '  </div>'
+        + '</div>'
+        + '<div class="wr-badge e29-chip"><span class="dot"></span><span>' + host + '</span></div>'
+        + '<div class="wr-vignette"></div>';
+    },
+    setup: function (r) {
+      r._shell = r.querySelector('.e29-shell');
+      r._top = r.querySelector('.e29-top');
+      r._meta = r.querySelector('.e29-meta');
+      r._vp = r.querySelector('.e29-vp');
+      r._scroll = r.querySelector('.e29-scroll');
+      r._chip = r.querySelector('.e29-chip');
+      r._opt = queryOpticalSweep(r, '.e29-opt');
+      r._pin = r.querySelector('.wr-hl-pin');
+    },
+    tick: function (r, t, ctx) {
+      var page = ctx.page;
+      var pIn = seg(t, 0.04, 0.55, E.outBack);
+      var pWide = seg(t, 0.65, 1.45, E.inOutCubic);
+      var pOpen = seg(t, 1.35, 2.35, E.outExpo);
+      var pScr = seg(t, 3.25, 5.20, E.inOutCubic);
+
+      var w = lerp(230, 824, pWide);
+      var h = lerp(44, 510, pOpen);
+      var rad = lerp(22, 16, pOpen);
+      var topY = lerp(246, 44, pOpen);
+
+      r._shell.style.opacity = clamp(pIn * 1.4).toFixed(3);
+      r._shell.style.width = w.toFixed(1) + 'px';
+      r._shell.style.height = h.toFixed(1) + 'px';
+      r._shell.style.top = topY.toFixed(1) + 'px';
+      r._shell.style.borderRadius = rad.toFixed(1) + 'px';
+      r._shell.style.transform = 'translateX(-50%) scale(' + lerp(0.86, 1, clamp(pIn)).toFixed(4) + ')';
+
+      r._top.style.borderBottomColor = pOpen > 0.15 ? 'var(--wr-chrome-bd)' : 'transparent';
+      r._meta.style.opacity = seg(t, 1.15, 1.70, E.outCubic).toFixed(3);
+      r._vp.style.opacity = seg(t, 1.50, 2.25, E.outCubic).toFixed(3);
+
+      var targetScroll = calcHighlightScroll(page, 824, 466, 28);
+      r._scroll.style.transform = 'translateY(' + (-targetScroll * pScr).toFixed(2) + 'px)';
+      if (r._pin) r._pin.style.opacity = seg(t, 4.45, 5.10, E.outCubic).toFixed(3);
+
+      var pChip = seg(t, 2.35, 2.95, E.outCubic);
+      r._chip.style.opacity = pChip.toFixed(3);
+      r._chip.style.transform = 'translateY(' + lerp(10, 0, pChip).toFixed(1) + 'px)';
+
+      updateOpticalSweep(r._opt, seg(t, 2.25, 3.60, E.inOutCubic), { intensity: 1.02, widthPx: 824, skewDeg: -22, darkPage: page.isDark });
+    }
+  };
+
+  /* ==========================================================================
+     动效 30 · Bento 便当格 · 多视角拼盘 (web-cr-bento-showcase) [艺术先锋]
+     ======================================================================== */
+  var effect30 = {
+    id: 'web-cr-bento-showcase',
+    index: '21',
+    group: 'editorial',
+    name: 'Bento 便当格 · 多视角拼盘',
+    en: 'Bento Grid Multi-View Showcase',
+    tag: 'Bento 拼盘',
+    dur: 6.6,
+    rest: 3.8,
+    refs: ['apple-bento', 'multi-tile', 'highlight-zoom'],
+    summary: '现代苹果风 Bento 便当格四联拼盘：同时呈现桌面实时滚屏、手机端预览、站点品牌卡与高光细节放大窗，错峰弹入层次分明。',
+    beats: [
+      { t: 0.35, label: '主屏弹入' },
+      { t: 1.15, label: '四格聚齐' },
+      { t: 2.55, label: '双屏联动' },
+      { t: 4.65, label: '特写点亮' }
+    ],
+    html: function (page, pal) {
+      var hl = getHighlight(page);
+      var mobImg = page.images.mobileHero || page.images.desktopHero;
+      var title = esc(page.title || page.host || 'Web Studio');
+      var host = esc(page.host || 'web.studio');
+      var hlLabel = esc((hl.title || '局部特写').slice(0, 18));
+      var tileBg = pal.dark ? 'rgba(20,23,31,.92)' : 'rgba(255,255,255,.94)';
+      var tileBd = pal.dark ? 'rgba(255,255,255,.11)' : 'rgba(15,23,42,.09)';
+      return ''
+        + '<style>'
+        + '.e30-tile{position:absolute;border-radius:16px;overflow:hidden;background:' + tileBg + ';border:1px solid ' + tileBd + ';'
+        + 'box-shadow:var(--wr-shadow);opacity:0;will-change:transform,opacity;}'
+        + '.e30-a{left:36px;top:36px;width:596px;height:372px;}'
+        + '.e30-b{right:36px;top:36px;width:276px;height:372px;}'
+        + '.e30-c{left:36px;bottom:36px;width:328px;height:140px;padding:18px 20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;}'
+        + '.e30-d{right:36px;bottom:36px;width:544px;height:140px;}'
+        + '.e30-hd{height:32px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:var(--wr-chrome-bg);border-bottom:1px solid var(--wr-chrome-bd);box-sizing:border-box;}'
+        + '.e30-hlabel{font:700 10px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--wr-chrome-muted);}'
+        + '.e30-avp{position:relative;width:596px;height:340px;overflow:hidden;background:var(--wr-page-bg);}'
+        + '.e30-ascroll{width:596px;position:relative;will-change:transform;}'
+        + '.e30-bvp{position:relative;width:276px;height:340px;overflow:hidden;background:var(--wr-page-bg);}'
+        + '.e30-bscroll{width:276px;position:relative;will-change:transform;}'
+        + '.e30-ctop{display:flex;align-items:center;gap:10px;}'
+        + '.e30-cbadge{margin-left:auto;padding:4px 9px;border-radius:999px;background:rgba(127,148,184,.14);font:700 9.5px/1 ui-monospace,monospace;color:var(--wr-accent);}'
+        + '.e30-ctitle{font:800 19px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;color:var(--wr-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'
+        + '.e30-chost{font:500 11px/1 ui-monospace,monospace;color:var(--wr-ink-sub);}'
+        + '.e30-dvp{position:relative;width:544px;height:140px;overflow:hidden;background:var(--wr-page-bg);}'
+        + '.e30-dtag{position:absolute;left:12px;top:10px;z-index:5;padding:5px 10px;border-radius:999px;background:var(--wr-accent);color:#fff;'
+        + 'font:700 10px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",ui-monospace,sans-serif;letter-spacing:.04em;box-shadow:0 6px 16px rgba(0,0,0,.22);}'
+        + '</style>'
+        + '<div class="wr-bg" style="background:' + pal.stageBg + '"></div>'
+        + '<div class="e30-tile e30-a">'
+        + '  <div class="e30-hd"><div class="wr-tl"><i></i><i></i><i></i></div><span class="e30-hlabel">DESKTOP · LIVE VIEW</span></div>'
+        + '  <div class="e30-avp">'
+        + '    <div class="e30-ascroll"><img class="wr-img-cover" src="' + page.images.desktopFull + '" alt="">' + highlightPinHtml(page, 596) + '</div>'
+        + '    ' + opticalSweepHtml('e30-opt')
+        + '  </div>'
+        + '</div>'
+        + '<div class="e30-tile e30-b">'
+        + '  <div class="e30-hd"><span class="e30-hlabel">MOBILE</span><span class="e30-hlabel" style="color:var(--wr-accent)">● 9:16</span></div>'
+        + '  <div class="e30-bvp"><div class="e30-bscroll"><img class="wr-img-cover" src="' + mobImg + '" alt=""></div></div>'
+        + '</div>'
+        + '<div class="e30-tile e30-c">'
+        + '  <div class="e30-ctop">' + faviconHtml(page, 22) + '<span class="e30-cbadge">BENTO</span></div>'
+        + '  <div><div class="e30-ctitle">' + title + '</div><div class="e30-chost">' + host + '</div></div>'
+        + '</div>'
+        + '<div class="e30-tile e30-d">'
+        + '  <div class="e30-dvp">'
+        + '    <span class="e30-dtag">✦ ' + hlLabel + '</span>'
+        + '    ' + highlightCropHtml(page, 544, 140)
+        + '  </div>'
+        + '</div>'
+        + '<div class="wr-vignette"></div>';
+    },
+    setup: function (r) {
+      r._a = r.querySelector('.e30-a');
+      r._b = r.querySelector('.e30-b');
+      r._c = r.querySelector('.e30-c');
+      r._d = r.querySelector('.e30-d');
+      r._as = r.querySelector('.e30-ascroll');
+      r._bs = r.querySelector('.e30-bscroll');
+      r._opt = queryOpticalSweep(r, '.e30-opt');
+      r._pin = r.querySelector('.wr-hl-pin');
+    },
+    tick: function (r, t, ctx) {
+      var page = ctx.page;
+      var pA = seg(t, 0.05, 0.85, E.outBack);
+      var pB = seg(t, 0.28, 1.08, E.outBack);
+      var pC = seg(t, 0.48, 1.25, E.outBack);
+      var pD = seg(t, 0.68, 1.48, E.outBack);
+      var pScr = seg(t, 2.05, 4.35, E.inOutCubic);
+      var pPopD = Math.sin(seg(t, 4.35, 5.75, E.inOutCubic) * Math.PI);
+
+      r._a.style.opacity = clamp(pA * 1.4).toFixed(3);
+      r._a.style.transform = 'translateY(' + lerp(28, 0, clamp(pA)).toFixed(2) + 'px) scale(' + lerp(0.92, 1, pA).toFixed(4) + ')';
+
+      r._b.style.opacity = clamp(pB * 1.4).toFixed(3);
+      r._b.style.transform = 'translateX(' + lerp(26, 0, clamp(pB)).toFixed(2) + 'px) scale(' + lerp(0.92, 1, pB).toFixed(4) + ')';
+
+      r._c.style.opacity = clamp(pC * 1.4).toFixed(3);
+      r._c.style.transform = 'translateY(' + lerp(24, 0, clamp(pC)).toFixed(2) + 'px) scale(' + lerp(0.92, 1, pC).toFixed(4) + ')';
+
+      r._d.style.opacity = clamp(pD * 1.4).toFixed(3);
+      r._d.style.transform = 'translateY(' + (lerp(24, 0, clamp(pD)) - 5 * pPopD).toFixed(2) + 'px) scale(' + (lerp(0.92, 1, pD) + 0.025 * pPopD).toFixed(4) + ')';
+
+      var targetScroll = calcHighlightScroll(page, 596, 340, 24);
+      r._as.style.transform = 'translateY(' + (-targetScroll * pScr).toFixed(2) + 'px)';
+      r._bs.style.transform = 'translateY(' + (-64 * pScr).toFixed(2) + 'px)';
+      if (r._pin) r._pin.style.opacity = seg(t, 3.65, 4.30, E.outCubic).toFixed(3);
+
+      updateOpticalSweep(r._opt, seg(t, 1.65, 3.10, E.inOutCubic), { intensity: 1.0, widthPx: 596, skewDeg: -20, darkPage: page.isDark });
+    }
+  };
+
+  /* 精选 21 式高质感网页展示动效（每式分配专属视觉世界，新增 5 式艺术先锋创意风格） */
   var CURATED_WEB_THEMES = {
     'url-pill-unfold':          'cream',
     'oblique-rise-flatten':     'studio',
@@ -4300,6 +4818,11 @@
     'creative-origami-unfold':  'cream',
     'creative-macbook-studio':  'studio',
     'creative-liquid-refract':  'aurora',
+    'web-cr-editorial-frame':   'cream',
+    'web-cr-split-magazine':    'bauhaus',
+    'web-cr-card-deck':         'sunset',
+    'web-cr-dynamic-island':    'studio',
+    'web-cr-bento-showcase':    'aurora',
     'willphan-wireframe-reveal':'studio',
     'wireframe-blueprint-wipe': 'aurora',
     'wireframe-exploded-layers':'graphite',
@@ -4309,6 +4832,7 @@
     effect06, effect07, effect09,
     effect12, effect13, effect14,
     effect16, effect19, effect20,
+    effect26, effect27, effect28, effect29, effect30,
     effect21, effect22, effect23
   ];
   for (var ei = 0; ei < EFFECTS.length; ei++) {
