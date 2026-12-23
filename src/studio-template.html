@@ -492,8 +492,58 @@ body.night .orb-btn kbd{background:rgba(255,255,255,.12);color:var(--ink)}
   position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;
   background:#070b11;border:1px solid rgba(255,255,255,.26);
   box-shadow:0 18px 42px rgba(8,26,30,.24), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:box-shadow .18s,border-color .18s;
+}
+.stage-box.text-editing{
+  border-color:rgba(16,185,129,.78);
+  box-shadow:0 0 0 3px rgba(16,185,129,.22), 0 18px 42px rgba(8,26,30,.28);
 }
 #hero-stage{position:absolute;inset:0}
+#hero-stage.te-active [data-te-key]{
+  pointer-events:auto !important;
+  cursor:text !important;
+  user-select:text !important;
+  -webkit-user-select:text !important;
+  outline:1.5px dashed rgba(16,185,129,.82);
+  outline-offset:2px;
+  border-radius:4px;
+  transition:outline-color .14s, background .14s, box-shadow .14s;
+}
+#hero-stage.te-active [data-te-key]:hover{
+  outline:2px solid #10b981;
+  background:rgba(16,185,129,.12);
+}
+#hero-stage.te-active [data-te-key]:focus{
+  outline:2px solid #059669;
+  background:rgba(16,185,129,.18);
+  box-shadow:0 0 0 3px rgba(16,185,129,.24);
+}
+.te-inline-wrap{
+  display:inline;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;
+}
+.stage-text-hud{
+  display:none;align-items:center;gap:8px;padding:7px 10px 7px 14px;border-radius:14px;
+  background:rgba(14,35,40,.92);border:1px solid rgba(94,234,212,.42);color:#eefaf7;
+  box-shadow:0 8px 22px rgba(4,16,20,.18), inset 0 1px 0 rgba(255,255,255,.14);
+  font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;
+}
+.stage-text-hud.on{display:flex;}
+.stage-text-hud #te-hud-status{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.stage-text-hud .te-dot{
+  width:8px;height:8px;border-radius:50%;background:#34d399;
+  box-shadow:0 0 10px rgba(52,211,153,.85);flex:none;
+}
+.stage-text-hud .te-btn{
+  height:26px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.10);color:#eefaf7;font-size:11.5px;font-weight:650;cursor:pointer;
+  transition:background .14s,transform .14s;flex:none;
+}
+.stage-text-hud .te-btn:hover{background:rgba(255,255,255,.20)}
+.stage-text-hud .te-btn.primary{
+  background:linear-gradient(155deg,#18947D,#0B6A5B);border-color:rgba(255,255,255,.28);color:#fff;
+  box-shadow:0 4px 12px rgba(11,106,91,.36);
+}
+.stage-text-hud .te-btn:disabled{opacity:.42;cursor:not-allowed}
 
 /* 浮动液态玻璃播控停靠栏 (VS-10 Dock) */
 .transport{
@@ -1340,6 +1390,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
             <button class="d-btn roi-hot ws-oa-only" id="oa-cal-btn" type="button" title="自定义图 1 / 图 2 的画面显示区域（裁切）及私信、头像、回复、输入框高光位置">🎯 校准显示与高光</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up1" type="button" title="替换图 1（公众号主页截图）">📁 换图1</button>
             <button class="d-btn ws-oa-only" id="oa-stage-up2" type="button" title="替换图 2（私信自动回复截图）">📁 换图2</button>
+            <button class="d-btn" id="text-edit-btn" type="button" title="双击模板画面或点此按钮：暂停动画并直接编辑模板内任意文字">✎ 编辑文字</button>
             <button class="d-btn icon-only" id="prev-btn" type="button" title="上一式 (←)">
               <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
             </button>
@@ -1349,8 +1400,15 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
           </div>
         </div>
 
+        <div class="stage-text-hud" id="stage-text-hud">
+          <span class="te-dot"></span>
+          <span id="te-hud-status">文字编辑中（已暂停）· 点击虚线框文字直接修改</span>
+          <button type="button" class="te-btn" id="te-reset-btn">↺ 恢复默认</button>
+          <button type="button" class="te-btn primary" id="te-done-btn">✓ 完成并播放</button>
+        </div>
+
         <div class="stage-box">
-          <div id="hero-stage"></div>
+          <div id="hero-stage" title="双击模板画面可暂停动画并直接编辑模板内文字"></div>
         </div>
 
         <!-- 液态玻璃浮动停靠播控栏 -->
@@ -1379,6 +1437,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
         <div class="stage-foot">
           <div class="kbs">
+            <span><kbd>双击画面</kbd>暂停改字</span>
             <span><kbd>Space</kbd>播放/暂停</span>
             <span><kbd>←</kbd><kbd>→</kbd>切式</span>
             <span><kbd>R</kbd>重播</span>
@@ -1992,7 +2051,342 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     serverOnline: false,
     night: false,
     cmdIdx: 0,
+    textEditing: false,
   };
+
+  /* ---------- 模板内文字双击直编与跨帧/导出同步引擎 ---------- */
+  var TEXT_OV_KEY = 'halo_text_overrides_v1';
+  var TEXT_OVERRIDES = (function () {
+    try {
+      var raw = localStorage.getItem(TEXT_OV_KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') return obj;
+      }
+    } catch (e) {}
+    return {};
+  })();
+  function saveTextOverrides() {
+    try { localStorage.setItem(TEXT_OV_KEY, JSON.stringify(TEXT_OVERRIDES)); } catch (e) {}
+  }
+  function getEffectTextOv(effectId) {
+    return (effectId && TEXT_OVERRIDES[effectId]) ? TEXT_OVERRIDES[effectId] : null;
+  }
+  function countEffectTextOv(effectId) {
+    var m = getEffectTextOv(effectId);
+    return m ? Object.keys(m).length : 0;
+  }
+  function getDomPath(el, root) {
+    var parts = [];
+    var cur = el;
+    while (cur && cur !== root && cur.parentElement) {
+      var p = cur.parentElement;
+      var idx = Array.prototype.indexOf.call(p.children, cur);
+      if (idx < 0) return '';
+      parts.push(idx);
+      cur = p;
+    }
+    if (cur !== root) return '';
+    return parts.reverse().join('.');
+  }
+  function resolveDomPath(root, key) {
+    if (!root || !key) return null;
+    var hashIdx = key.indexOf('#t');
+    var pathStr = hashIdx >= 0 ? key.slice(0, hashIdx) : key;
+    var textIdx = hashIdx >= 0 ? parseInt(key.slice(hashIdx + 2), 10) : -1;
+    var parts = pathStr ? pathStr.split('.') : [];
+    var cur = root;
+    for (var i = 0; i < parts.length; i++) {
+      var n = parseInt(parts[i], 10);
+      if (!cur.children || isNaN(n) || n < 0 || n >= cur.children.length) return null;
+      cur = cur.children[n];
+    }
+    if (textIdx >= 0) {
+      var tCount = 0;
+      for (var c = 0; c < cur.childNodes.length; c++) {
+        var cn = cur.childNodes[c];
+        if (cn.nodeType === 3) {
+          if (tCount === textIdx) return { mode: 'text', el: cur, node: cn, tIdx: textIdx };
+          tCount++;
+        } else if (cn.nodeType === 1 && cn.classList && cn.classList.contains('te-inline-wrap')) {
+          if (cn.getAttribute('data-te-key') === key) return { mode: 'wrap', el: cn, node: cn, tIdx: textIdx };
+          tCount++;
+        }
+      }
+      return null;
+    }
+    return { mode: 'elem', el: cur };
+  }
+  function applyTextOverrides(root, effectId) {
+    var map = getEffectTextOv(effectId);
+    if (!root || !map) return;
+    var keys = Object.keys(map);
+    if (!keys.length) return;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var val = map[k];
+      if (typeof val !== 'string') continue;
+      var hit = resolveDomPath(root, k);
+      if (!hit) continue;
+      if (hit.mode === 'text') {
+        if (hit.node.nodeValue !== val) hit.node.nodeValue = val;
+      } else if (hit.el) {
+        if (document.activeElement !== hit.el && hit.el.textContent !== val) {
+          hit.el.textContent = val;
+        }
+      }
+    }
+  }
+  function wrapMountTextOv(mount, effectId) {
+    if (!mount || !mount.root) return mount;
+    applyTextOverrides(mount.root, effectId);
+    var origSeek = mount.seek;
+    mount.seek = function (t) {
+      origSeek(t);
+      applyTextOverrides(mount.root, effectId);
+    };
+    return mount;
+  }
+  function isSkippedTextNode(parentEl, root) {
+    var cur = parentEl;
+    while (cur && cur !== root) {
+      var tag = (cur.tagName || '').toUpperCase();
+      if (tag === 'STYLE' || tag === 'SCRIPT' || tag === 'NOSCRIPT' || tag === 'TEMPLATE') return true;
+      if (cur.namespaceURI === 'http://www.w3.org/2000/svg' && tag !== 'TEXT' && tag !== 'TSPAN') return true;
+      if (cur.classList && (cur.classList.contains('oa-typed') || cur.classList.contains('e1-urltxt') || cur.classList.contains('oa-caret') || cur.classList.contains('e1-caret'))) return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+  function collectEditableEntries(root, effectId) {
+    var map = getEffectTextOv(effectId) || {};
+    var entries = [];
+    var seenElem = new Set();
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var tn;
+    while ((tn = walker.nextNode())) {
+      var p = tn.parentElement;
+      if (!p || isSkippedTextNode(p, root)) continue;
+      if (p.children.length === 0) {
+        if (seenElem.has(p)) continue;
+        seenElem.add(p);
+        var key = getDomPath(p, root);
+        if (!key) continue;
+        var txt = p.textContent || '';
+        if (!txt.trim() && !(key in map)) continue;
+        entries.push({ mode: 'elem', key: key, el: p, node: tn });
+      } else {
+        var tIdx = 0;
+        for (var i = 0; i < p.childNodes.length; i++) {
+          if (p.childNodes[i] === tn) break;
+          if (p.childNodes[i].nodeType === 3) tIdx++;
+        }
+        var tKey = getDomPath(p, root) + '#t' + tIdx;
+        if (!tKey || tKey.charAt(0) === '#') continue;
+        var val = tn.nodeValue || '';
+        if (!val.trim() && !(tKey in map)) continue;
+        entries.push({ mode: 'text', key: tKey, el: p, node: tn, tIdx: tIdx });
+      }
+    }
+    return entries;
+  }
+  function isNodeVisiblyRendered(el, root) {
+    var cur = el;
+    while (cur && cur !== root && cur !== document.body) {
+      var cs = getComputedStyle(cur);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0.04) return false;
+      cur = cur.parentElement;
+    }
+    var r = el.getBoundingClientRect();
+    return r.width >= 3 && r.height >= 3;
+  }
+  function syncTextEditBtn() {
+    var btn = $('text-edit-btn');
+    if (!btn) return;
+    var ef = curEffects()[state.activeIdx];
+    var cnt = ef ? countEffectTextOv(ef.id) : 0;
+    var hudReset = $('te-reset-btn');
+    if (hudReset) hudReset.disabled = cnt === 0;
+    if (state.textEditing) {
+      btn.classList.add('roi-locked');
+      btn.textContent = '✓ 完成改字';
+    } else if (cnt > 0) {
+      btn.classList.add('roi-hot');
+      btn.classList.remove('roi-locked');
+      btn.textContent = '✎ 已改文字 (' + cnt + ')';
+    } else {
+      btn.classList.remove('roi-hot', 'roi-locked');
+      btn.textContent = '✎ 编辑文字';
+    }
+  }
+  var activeTextEditCleanup = [];
+  function focusAndSelectEditable(el) {
+    if (!el) return;
+    try {
+      el.focus();
+      var sel = window.getSelection();
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+  function hitTestEditable(targets, clientX, clientY) {
+    if (clientX == null || clientY == null) return null;
+    var best = null, bestArea = Infinity;
+    for (var i = 0; i < targets.length; i++) {
+      var rc = targets[i].getBoundingClientRect();
+      if (clientX >= rc.left - 8 && clientX <= rc.right + 8 && clientY >= rc.top - 8 && clientY <= rc.bottom + 8) {
+        var area = Math.max(1, rc.width * rc.height);
+        if (area < bestArea) { bestArea = area; best = targets[i]; }
+      }
+    }
+    return best;
+  }
+  function exitTextEditMode(resumePlay) {
+    if (!state.textEditing) {
+      if (resumePlay) { state.playing = true; syncPlayBtn(); }
+      return;
+    }
+    state.textEditing = false;
+    for (var i = 0; i < activeTextEditCleanup.length; i++) {
+      try { activeTextEditCleanup[i](); } catch (e) {}
+    }
+    activeTextEditCleanup = [];
+    var stageBox = document.querySelector('.stage-box');
+    if (stageBox) stageBox.classList.remove('text-editing');
+    if ($('hero-stage')) $('hero-stage').classList.remove('te-active');
+    if ($('stage-text-hud')) $('stage-text-hud').classList.remove('on');
+    var ef = curEffects()[state.activeIdx];
+    if (ef && heroMount) {
+      applyTextOverrides(heroMount.root, ef.id);
+      if (cardMounts[state.activeIdx]) applyTextOverrides(cardMounts[state.activeIdx].root, ef.id);
+    }
+    syncTextEditBtn();
+    if (resumePlay) {
+      state.playing = true;
+      syncPlayBtn();
+    }
+  }
+  function enterTextEditMode(clientX, clientY) {
+    if (RENDER_MODE || !heroMount || !heroMount.root) return;
+    var ef = curEffects()[state.activeIdx];
+    if (!ef) return;
+    // 立即暂停动画
+    state.playing = false;
+    syncPlayBtn();
+
+    // 若在公众号模式双击到正在打字的输入框区域，贴心定位到顶栏关键词框
+    if (isOAMode() && clientX != null && clientY != null) {
+      var typedEl = heroMount.root.querySelector('.oa-typed, .oa-in-focus');
+      if (typedEl && isNodeVisiblyRendered(typedEl, heroMount.root)) {
+        var tr = typedEl.getBoundingClientRect();
+        if (clientX >= tr.left - 12 && clientX <= tr.right + 40 && clientY >= tr.top - 10 && clientY <= tr.bottom + 10) {
+          if ($('oa-kw-in')) { $('oa-kw-in').focus(); $('oa-kw-in').select(); }
+          toast('已暂停 · 私信输入关键词可在顶部输入框实时修改');
+          return;
+        }
+      }
+    }
+
+    if (state.textEditing) {
+      var existing = Array.prototype.slice.call(heroMount.root.querySelectorAll('[data-te-key]'));
+      var hitNow = hitTestEditable(existing, clientX, clientY);
+      if (hitNow && document.activeElement !== hitNow) focusAndSelectEditable(hitNow);
+      return;
+    }
+
+    var allEntries = collectEditableEntries(heroMount.root, ef.id);
+    var visible = allEntries.filter(function (ent) {
+      var refEl = ent.mode === 'elem' ? ent.el : ent.el;
+      return isNodeVisiblyRendered(refEl, heroMount.root);
+    });
+    if (!visible.length) {
+      toast(allEntries.length
+        ? '已暂停动画 · 当前帧暂无可见文字，拖动进度条到文字出现处再双击编辑'
+        : '已暂停动画 · 当前模板画面内无独立文字层（可在顶栏修改标题/标注）');
+      return;
+    }
+
+    state.textEditing = true;
+    activeTextEditCleanup = [];
+    var stageBox = document.querySelector('.stage-box');
+    if (stageBox) stageBox.classList.add('text-editing');
+    $('hero-stage').classList.add('te-active');
+
+    var editableEls = [];
+    visible.forEach(function (ent) {
+      var targetEl = null;
+      if (ent.mode === 'elem') {
+        targetEl = ent.el;
+      } else {
+        var wrap = document.createElement('span');
+        wrap.className = 'te-inline-wrap';
+        wrap.textContent = ent.node.nodeValue;
+        if (ent.node.parentNode) ent.node.parentNode.replaceChild(wrap, ent.node);
+        targetEl = wrap;
+      }
+      targetEl.setAttribute('data-te-key', ent.key);
+      try { targetEl.contentEditable = 'plaintext-only'; } catch (e) { targetEl.contentEditable = 'true'; }
+      if (targetEl.contentEditable !== 'plaintext-only' && targetEl.contentEditable !== 'true') {
+        targetEl.setAttribute('contenteditable', 'true');
+      }
+      targetEl.setAttribute('spellcheck', 'false');
+      editableEls.push(targetEl);
+
+      var onInput = function () {
+        if (!TEXT_OVERRIDES[ef.id]) TEXT_OVERRIDES[ef.id] = {};
+        TEXT_OVERRIDES[ef.id][ent.key] = targetEl.textContent;
+        saveTextOverrides();
+        syncTextEditBtn();
+      };
+      var onKeyDown = function (ev) {
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          exitTextEditMode(false);
+        } else if (ev.key === 'Enter' && !ev.shiftKey) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          targetEl.blur();
+        }
+      };
+      var onStop = function (ev) { ev.stopPropagation(); };
+      targetEl.addEventListener('input', onInput);
+      targetEl.addEventListener('keydown', onKeyDown);
+      targetEl.addEventListener('click', onStop);
+      targetEl.addEventListener('mousedown', onStop);
+
+      activeTextEditCleanup.push(function () {
+        targetEl.removeEventListener('input', onInput);
+        targetEl.removeEventListener('keydown', onKeyDown);
+        targetEl.removeEventListener('click', onStop);
+        targetEl.removeEventListener('mousedown', onStop);
+        if (ent.mode === 'text' && targetEl.parentNode) {
+          var freshTxt = document.createTextNode(targetEl.textContent);
+          targetEl.parentNode.replaceChild(freshTxt, targetEl);
+        } else {
+          targetEl.removeAttribute('contenteditable');
+          targetEl.removeAttribute('data-te-key');
+          targetEl.removeAttribute('spellcheck');
+        }
+      });
+    });
+
+    // 先按双击瞬间的原始坐标命中目标元素，再展开顶部提示条，避免布局下移导致坐标偏移
+    var hit = hitTestEditable(editableEls, clientX, clientY);
+    $('stage-text-hud').classList.add('on');
+    if ($('te-hud-status')) {
+      $('te-hud-status').textContent = '已暂停 · 共 ' + editableEls.length + ' 处文字可点击修改（Enter 确认 / Esc 退出）';
+    }
+    syncTextEditBtn();
+
+    if (hit) {
+      focusAndSelectEditable(hit);
+    } else if (editableEls.length) {
+      toast('已暂停并进入文字编辑模式：点击画面中虚线框文字即可直接修改');
+    }
+  }
 
   function isWebMode() { return state.workspace === 'web'; }
   function isImgMode() { return state.workspace === 'image'; }
@@ -2573,6 +2967,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
   /* ---------- 挂载主舞台与深墨绿检视卡 ---------- */
   function mountHero(idx, resetTime) {
+    if (state.textEditing) exitTextEditMode(false);
     var list = curEffects();
     var norm = ((idx % list.length) + list.length) % list.length;
     state.activeIdx = norm;
@@ -2584,12 +2979,13 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     if (heroMount) heroMount.destroy();
     if (resetTime !== false) state.t = 0;
 
-    heroMount = curEngine().mountEffect($('hero-stage'), ef, curPayload(), {
+    heroMount = wrapMountTextOv(curEngine().mountEffect($('hero-stage'), ef, curPayload(), {
       stageMode: state.stageMode,
       initialTime: state.t,
       transparent: !!state.transparent,
-    });
+    }), ef.id);
     if (RENDER_MODE) return;
+    syncTextEditBtn();
 
     $('hero-idx').textContent = (isOAMode() ? 'OA' : (isImgMode() ? 'P' : '')) + ef.index;
     $('hero-name').textContent = ef.name;
@@ -2628,6 +3024,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
     Array.prototype.forEach.call($('ins-beats').querySelectorAll('.beat-btn'), function (btn) {
       btn.addEventListener('click', function () {
+        if (state.textEditing) exitTextEditMode(false);
         state.t = parseFloat(btn.getAttribute('data-bt'));
         state.playing = false;
         syncPlayBtn();
@@ -2707,10 +3104,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
     list.forEach(function (ef, i) {
       cardTimes[i] = ef.rest;
-      var m = eng.mountEffect($('cstage-' + i), ef, payload, {
+      var m = wrapMountTextOv(eng.mountEffect($('cstage-' + i), ef, payload, {
         stageMode: state.stageMode,
         initialTime: ef.rest,
-      });
+      }), ef.id);
       cardMounts.push(m);
       var cardEl = grid.querySelector('.ecard[data-i="' + i + '"]');
       cardEl.addEventListener('mousemove', function (ev) {
@@ -2852,9 +3249,11 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       + (themesScript ? ('<script>' + themesScript + '<\/script>') : '')
       + (parserScript ? ('<script>' + parserScript + '<\/script>') : '')
       + '<script>' + engineScript + '<\/script>'
-      + '<script>var DATA=' + dataJson + ';'
+      + '<script>var DATA=' + dataJson + ';var TEXT_OV=' + JSON.stringify(getEffectTextOv(ef.id) || null) + ';'
+      + 'function applyOv(r,ov){if(!r||!ov)return;Object.keys(ov).forEach(function(k){var v=ov[k];if(typeof v!=="string")return;var hi=k.indexOf("#t"),ps=hi>=0?k.slice(0,hi):k,ti=hi>=0?parseInt(k.slice(hi+2),10):-1,arr=ps?ps.split("."):[],c=r;for(var i=0;i<arr.length;i++){var n=parseInt(arr[i],10);if(!c.children||isNaN(n)||n<0||n>=c.children.length)return;c=c.children[n];}if(ti>=0){var tc=0;for(var j=0;j<c.childNodes.length;j++){if(c.childNodes[j].nodeType===3){if(tc===ti){if(c.childNodes[j].nodeValue!==v)c.childNodes[j].nodeValue=v;return;}tc++;}}}else if(c.textContent!==v){c.textContent=v;}});}'
       + 'var ef=' + engName + '.getById(' + JSON.stringify(ef.id) + ');'
       + 'var m=' + engName + '.mountEffect(document.getElementById("stage"),ef,DATA,{stageMode:' + JSON.stringify(state.stageMode) + ',initialTime:0});'
+      + 'applyOv(m.root,TEXT_OV);var _sk=m.seek;m.seek=function(s){_sk(s);applyOv(m.root,TEXT_OV);};'
       + 'var t=0,play=true,last=performance.now();'
       + 'function loop(n){var dt=Math.min(.05,(n-last)/1000);last=n;if(play){t=(t+dt)%ef.dur;m.seek(t);}requestAnimationFrame(loop);}requestAnimationFrame(loop);'
       + 'document.getElementById("p").onclick=function(){play=!play;this.textContent=play?"暂停":"播放";};'
@@ -3677,17 +4076,49 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
   });
 
   $('play-btn').addEventListener('click', function () {
+    if (state.textEditing) exitTextEditMode(false);
     state.playing = !state.playing;
     var curEf = curEffects()[state.activeIdx];
     if (state.playing && curEf && state.t >= curEf.dur - 0.02) state.t = 0;
     syncPlayBtn();
   });
   $('replay-btn').addEventListener('click', function () {
+    if (state.textEditing) exitTextEditMode(false);
     state.t = 0; state.playing = true; syncPlayBtn(); heroMount.seek(0); syncTimeUI();
   });
   $('scrubber').addEventListener('input', function () {
+    if (state.textEditing) exitTextEditMode(false);
     state.t = parseFloat(this.value); state.playing = false; syncPlayBtn(); heroMount.seek(state.t); syncTimeUI();
   });
+  if ($('hero-stage')) {
+    $('hero-stage').addEventListener('dblclick', function (e) {
+      if (RENDER_MODE) return;
+      if (e.target && e.target.isContentEditable) return;
+      e.preventDefault();
+      enterTextEditMode(e.clientX, e.clientY);
+    });
+  }
+  if ($('text-edit-btn')) {
+    $('text-edit-btn').addEventListener('click', function () {
+      if (state.textEditing) exitTextEditMode(true);
+      else enterTextEditMode();
+    });
+  }
+  if ($('te-done-btn')) {
+    $('te-done-btn').addEventListener('click', function () { exitTextEditMode(true); });
+  }
+  if ($('te-reset-btn')) {
+    $('te-reset-btn').addEventListener('click', function () {
+      var ef = curEffects()[state.activeIdx];
+      if (!ef || !TEXT_OVERRIDES[ef.id]) return;
+      delete TEXT_OVERRIDES[ef.id];
+      saveTextOverrides();
+      exitTextEditMode(false);
+      mountHero(state.activeIdx, false);
+      buildCards();
+      toast('已恢复当前模板默认文字');
+    });
+  }
   $('loop-chk').addEventListener('change', function () { state.loop = this.checked; });
   $('play-all-chk').addEventListener('change', function () {
     state.playAllCards = this.checked;
@@ -4763,6 +5194,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       stageMode: state.stageMode,
       highlight: CURRENT_PAGE.highlight,
       rois: CURRENT_PAGE.rois,
+      textOverrides: getEffectTextOv(ef.id) || null,
     };
     if (isImgMode() && CURRENT_IMAGE) {
       var cleanImgMedia = Object.assign({}, CURRENT_IMAGE);
@@ -4800,12 +5232,13 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
   window.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdk(); return; }
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable)) return;
     if (e.code === 'Space') { e.preventDefault(); $('play-btn').click(); }
     else if (e.key === 'r' || e.key === 'R') { $('replay-btn').click(); }
     else if (e.key === 'ArrowLeft') { $('prev-btn').click(); }
     else if (e.key === 'ArrowRight') { $('next-btn').click(); }
     else if (e.key === 'Escape') {
+      if (state.textEditing) { exitTextEditMode(false); return; }
       if (document.body.classList.contains('cinema')) $('cinema-exit').click();
       $('cmdk-mask').classList.remove('on');
       $('modal-mask').classList.remove('on');
@@ -4919,6 +5352,18 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     getRois: function () { return Engine.getFocusBoxes(CURRENT_PAGE); },
     setHighlight: function (hl) { applyCustomHighlight(hl, true); },
     getHighlight: function () { return Engine.getHighlight(CURRENT_PAGE); },
+    setTextOverrides: function (effectId, map) {
+      if (!effectId) return;
+      if (map && typeof map === 'object' && Object.keys(map).length) TEXT_OVERRIDES[effectId] = map;
+      else delete TEXT_OVERRIDES[effectId];
+      if (!RENDER_MODE) saveTextOverrides();
+      var ef = curEffects()[state.activeIdx];
+      if (ef && ef.id === effectId && heroMount) applyTextOverrides(heroMount.root, effectId);
+      if (!RENDER_MODE) syncTextEditBtn();
+    },
+    getTextOverrides: function (effectId) { return getEffectTextOv(effectId); },
+    enterTextEditMode: enterTextEditMode,
+    exitTextEditMode: exitTextEditMode,
   };
 
   /* 初始化 */

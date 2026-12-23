@@ -407,6 +407,7 @@ const server = http.createServer(async (req, res) => {
         outDir,
         highlight: body.highlight,
         rois: body.rois,
+        textOverrides: body.textOverrides,
         signal: exportAbort.signal,
         onProgress: (p) => {
           exportJob = { ...exportJob, status: 'running', sessionId: sid, ...p };

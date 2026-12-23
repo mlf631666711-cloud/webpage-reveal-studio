@@ -219,6 +219,13 @@ async function openRenderTab(chromeInst, existingWsUrl, cfg) {
       }
       api.setStageMode(${JSON.stringify(cfg.stageMode)});
       api.setCinema(true);
+      if (${cfg.customTextOverridesJson} && api.setTextOverrides) {
+        const listAll = api.getAllEffects ? api.getAllEffects() : null;
+        const targetId = typeof ${JSON.stringify(cfg.effIdx)} === 'string'
+          ? ${JSON.stringify(cfg.effIdx)}
+          : (api.getEffects()[${typeof cfg.effIdx === 'number' ? cfg.effIdx : 0}]?.id || '');
+        if (targetId) api.setTextOverrides(targetId, ${cfg.customTextOverridesJson});
+      }
       api.selectEffect(${JSON.stringify(cfg.effIdx)});
       if (api.setTransparent) {
         api.setTransparent(${cfg.transparent ? 'true' : 'false'});
@@ -256,7 +263,8 @@ export async function renderEffectVideo(opts = {}) {
   const formatKey = FORMAT_PRESETS[opts.format] ? opts.format : 'mp4';
   const fmtPreset = FORMAT_PRESETS[formatKey];
   const transparent = opts.transparent != null ? !!opts.transparent : fmtPreset.alpha;
-  const stageMode = ['auto', 'dark', 'light'].includes(opts.stageMode) ? opts.stageMode : 'auto';
+  const validStageModes = ['auto', 'cream', 'studio', 'sunset', 'mint', 'aurora', 'bauhaus', 'graphite', 'dark', 'light'];
+  const stageMode = validStageModes.includes(opts.stageMode) ? opts.stageMode : 'auto';
 
   const resKey = String(opts.res || '1080p').toLowerCase();
   const resPreset = RES_PRESETS[resKey];
@@ -326,6 +334,7 @@ export async function renderEffectVideo(opts = {}) {
     customRoisJson: opts.rois !== undefined ? JSON.stringify(opts.rois) : 'undefined',
     customImageJson: opts.imageMedia ? JSON.stringify(opts.imageMedia) : 'undefined',
     customOAJson: opts.oaMedia ? JSON.stringify(opts.oaMedia) : 'undefined',
+    customTextOverridesJson: opts.textOverrides ? JSON.stringify(opts.textOverrides) : 'null',
   };
 
   const chromes = [];
