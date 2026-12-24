@@ -786,8 +786,8 @@
     name: '百叶折幕 · 切片拼屏',
     en: '3D Louver Slice Curtain Assemble',
     tag: '切片拼合',
-    dur: 6.2,
-    rest: 3.4,
+    dur: 7.4,
+    rest: 4.0,
     refs: ['curved-filmstrip-flatten', 'crd-mask-reveal', 'assemble-then-type-flyin'],
     summary: '先以精密测绘线框勾勒浏览器画幅，再将真实网页拆分为 7 道立体百叶切片错峰翻折归位；激光焊缝与光学柔光伴行扫过无缝锁死高清全屏，接续平滑巡视。',
     beats: [
@@ -4295,8 +4295,8 @@
     name: '画廊装裱 · 艺术展墙推镜',
     en: 'Gallery Mat Frame & Dolly',
     tag: '画廊装裱',
-    dur: 6.2,
-    rest: 3.6,
+    dur: 7.4,
+    rest: 4.2,
     refs: ['gallery-mat', 'exhibition-placard', 'smooth-dolly'],
     summary: '美术馆级双层卡纸装裱画框：网页被装入带暖白卡纸与细边框的展墙画框中，下方配极简展览铭牌，镜头柔光推近并平滑滚屏至高光焦点。',
     beats: [
@@ -4400,8 +4400,8 @@
     name: '杂志跨页 · 左标右屏导览',
     en: 'Editorial Magazine Split Showcase',
     tag: '杂志跨页',
-    dur: 6.4,
-    rest: 3.4,
+    dur: 7.6,
+    rest: 3.8,
     refs: ['editorial-split', 'typography-hero', 'browser-expand'],
     summary: '先锋杂志跨页版式：左侧大标题排印展示网站名称、域名与高光说明，右侧圆角浏览器窗平滑滑入并巡航滚屏，尾段可顺滑展宽聚焦全貌。',
     beats: [
@@ -4466,10 +4466,10 @@
     },
     tick: function (r, t, ctx) {
       var page = ctx.page;
-      var pL = seg(t, 0.05, 0.90, E.outExpo);
-      var pW = seg(t, 0.40, 1.35, E.outExpo);
-      var pScr = seg(t, 2.00, 3.85, E.inOutCubic);
-      var pExp = seg(t, 4.45, 5.55, E.inOutCubic);
+      var pL = seg(t, 0.05, 1.05, E.outExpo);
+      var pW = seg(t, 0.45, 1.50, E.outExpo);
+      var pScr = seg(t, 2.20, 4.35, E.inOutCubic);
+      var pExp = seg(t, 4.85, 6.15, E.inOutCubic);
 
       r._left.style.opacity = clamp(pL * (1 - pExp * 1.15)).toFixed(3);
       r._left.style.transform = 'translateX(' + (lerp(-34, 0, pL) - 48 * pExp).toFixed(2) + 'px)';
@@ -4504,8 +4504,8 @@
     name: '多屏叠牌 · 扇形洗牌展屏',
     en: 'Multi-Device Card Fan Deal',
     tag: '扇形叠牌',
-    dur: 6.5,
-    rest: 3.7,
+    dur: 7.6,
+    rest: 4.2,
     refs: ['card-fan', 'desktop-mobile-highlight', 'spring-deal'],
     summary: '桌面主屏、移动端预览与高光特写三卡如扑克牌般扇形弹性展开，随后副卡收拢归位，主浏览器大屏居中锁定并滚屏呈现细节。',
     beats: [
@@ -4568,10 +4568,10 @@
     },
     tick: function (r, t, ctx) {
       var page = ctx.page;
-      var pDrop = seg(t, 0.04, 0.85, E.outBack);
-      var pFan = seg(t, 0.72, 1.75, E.outBack);
-      var pTuck = seg(t, 2.75, 3.75, E.inOutCubic);
-      var pScr = seg(t, 3.85, 5.55, E.inOutCubic);
+      var pDrop = seg(t, 0.04, 1.00, E.outBack);
+      var pFan = seg(t, 0.85, 2.05, E.outBack);
+      var pTuck = seg(t, 3.30, 4.45, E.inOutCubic);
+      var pScr = seg(t, 4.55, 6.45, E.inOutCubic);
 
       var fanAmt = pFan * (1 - pTuck);
       var mainSc = lerp(0.76, 1.0, pTuck) * lerp(0.84, 1.0, clamp(pDrop));
@@ -4603,8 +4603,8 @@
     name: '灵动胶囊 · 流体弹性展窗',
     en: 'Dynamic Island Fluid Unfold',
     tag: '灵动胶囊',
-    dur: 6.2,
-    rest: 3.4,
+    dur: 7.4,
+    rest: 4.0,
     refs: ['dynamic-island', 'fluid-morph', 'clean-shell'],
     summary: '顶部悬浮灵动岛胶囊先横向拉伸显露域名状态，随后零残留流体垂展为完整悬浮浏览器大屏，扫光亮面并优雅滚动至高光区。',
     beats: [
@@ -4656,10 +4656,10 @@
     },
     tick: function (r, t, ctx) {
       var page = ctx.page;
-      var pIn = seg(t, 0.04, 0.55, E.outBack);
-      var pWide = seg(t, 0.65, 1.45, E.inOutCubic);
-      var pOpen = seg(t, 1.35, 2.35, E.outExpo);
-      var pScr = seg(t, 3.25, 5.20, E.inOutCubic);
+      var pIn = seg(t, 0.04, 0.68, E.outBack);
+      var pWide = seg(t, 0.78, 1.75, E.inOutCubic);
+      var pOpen = seg(t, 1.65, 2.85, E.outExpo);
+      var pScr = seg(t, 3.70, 5.95, E.inOutCubic);
 
       var w = lerp(230, 824, pWide);
       var h = lerp(44, 510, pOpen);
@@ -4699,8 +4699,8 @@
     name: 'Bento 便当格 · 多视角拼盘',
     en: 'Bento Grid Multi-View Showcase',
     tag: 'Bento 拼盘',
-    dur: 6.6,
-    rest: 3.8,
+    dur: 7.6,
+    rest: 4.2,
     refs: ['apple-bento', 'multi-tile', 'highlight-zoom'],
     summary: '现代苹果风 Bento 便当格四联拼盘：同时呈现桌面实时滚屏、手机端预览、站点品牌卡与高光细节放大窗，错峰弹入层次分明。',
     beats: [

@@ -1374,8 +1374,8 @@
     name: '色块推幕 · 经典 MG 弹入',
     en: 'MG Color-Block Wipe',
     tag: 'MG 色块推幕',
-    dur: 6.8,
-    rest: 2.35,
+    dur: 7.6,
+    rest: 2.8,
     summary: '最经典的商业 MG 展示手法：为画内每个文字块与主体自动生成鲜明青白几何色块幕布，色块左进右退瞬间揭开清晰内容，搭配轻快弹性位移与矢量几何符号点缀。',
     refs: ['经典色块推幕', '弹性滑入', '扁平几何点缀', '轻快 MG 节奏'],
     beats: [
@@ -1404,11 +1404,11 @@
       applyCam(r._cam, lerp(-16, 0, seg(t, 0.0, 4.8, E.outCubic)), 0, 0, 0, 0, 0, zoom);
 
       for (var i = 0; i < r._els.length; i++) {
-        var st = 0.22 + i * 0.34;
-        var coverP = seg(t, st, st + 0.36, E.outExpo);
-        var uncoverP = seg(t, st + 0.36, st + 0.78, E.inOutQuart);
+        var st = 0.25 + i * 0.38;
+        var coverP = seg(t, st, st + 0.48, E.outQuart);
+        var uncoverP = seg(t, st + 0.48, st + 1.02, E.inOutQuart);
         var blk = r._blks[i];
-        if (t < st + 0.36) {
+        if (t < st + 0.48) {
           blk.style.transformOrigin = '0% 50%';
           blk.style.transform = 'scaleX(' + coverP.toFixed(4) + ')';
           blk.style.opacity = coverP > 0.01 ? '1' : '0';
@@ -1417,7 +1417,7 @@
           blk.style.transformOrigin = '100% 50%';
           blk.style.transform = 'scaleX(' + Math.max(0, 1 - uncoverP).toFixed(4) + ')';
           blk.style.opacity = uncoverP < 0.99 ? '1' : '0';
-          var elP = seg(t, st + 0.36, st + 0.92, E.outBack);
+          var elP = seg(t, st + 0.48, st + 1.10, E.outBack);
           r._els[i].style.opacity = '1';
           r._els[i].style.transform = 'translate3d(' + lerp(-22, 0, clamp(elP, 0, 1.06)).toFixed(1) + 'px,0,0) scale(' + lerp(0.94, 1.0, clamp(elP, 0, 1.05)).toFixed(4) + ')';
         }
@@ -2437,8 +2437,8 @@
       var push = seg(t, 0.85, 6.2, E.linear);
       applyCam(r._cam, 0, lerp(24, 0, enter), 0, 0, 0, 0, lerp(0.84, 0.87, enter) + push * 0.025);
 
-      var fl = Math.sin(inv(t, 0.72, 1.15) * Math.PI);
-      r._flash.style.opacity = (fl * 0.62).toFixed(3);
+      var fl = Math.sin(inv(t, 0.72, 1.38) * Math.PI);
+      r._flash.style.opacity = (fl * 0.32).toFixed(3);
       r._plate.style.opacity = seg(t, 0.65, 1.35, E.outCubic).toFixed(3);
 
       for (var i = 0; i < r._els.length; i++) {

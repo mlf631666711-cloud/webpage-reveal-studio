@@ -1257,7 +1257,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
 
     <div class="rail-sec-lbl ws-oa-only">
       <span>双图槽位</span>
-      <span class="mono" style="font-size:10px;color:var(--teal)">8.0s · 60fps</span>
+      <span class="mono" style="font-size:10px;color:var(--teal)">10.0s · 60fps</span>
     </div>
     <div class="site-list ws-oa-only" id="oa-slot-list">
       <div class="site-row on">
@@ -2938,8 +2938,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '百叶折幕 · 切片拼屏',
     en: '3D Louver Slice Curtain Assemble',
     tag: '切片拼合',
-    dur: 6.2,
-    rest: 3.4,
+    dur: 7.4,
+    rest: 4.0,
     refs: ['curved-filmstrip-flatten', 'crd-mask-reveal', 'assemble-then-type-flyin'],
     summary: '先以精密测绘线框勾勒浏览器画幅，再将真实网页拆分为 7 道立体百叶切片错峰翻折归位；激光焊缝与光学柔光伴行扫过无缝锁死高清全屏，接续平滑巡视。',
     beats: [
@@ -6447,8 +6447,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '画廊装裱 · 艺术展墙推镜',
     en: 'Gallery Mat Frame & Dolly',
     tag: '画廊装裱',
-    dur: 6.2,
-    rest: 3.6,
+    dur: 7.4,
+    rest: 4.2,
     refs: ['gallery-mat', 'exhibition-placard', 'smooth-dolly'],
     summary: '美术馆级双层卡纸装裱画框：网页被装入带暖白卡纸与细边框的展墙画框中，下方配极简展览铭牌，镜头柔光推近并平滑滚屏至高光焦点。',
     beats: [
@@ -6552,8 +6552,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '杂志跨页 · 左标右屏导览',
     en: 'Editorial Magazine Split Showcase',
     tag: '杂志跨页',
-    dur: 6.4,
-    rest: 3.4,
+    dur: 7.6,
+    rest: 3.8,
     refs: ['editorial-split', 'typography-hero', 'browser-expand'],
     summary: '先锋杂志跨页版式：左侧大标题排印展示网站名称、域名与高光说明，右侧圆角浏览器窗平滑滑入并巡航滚屏，尾段可顺滑展宽聚焦全貌。',
     beats: [
@@ -6618,10 +6618,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     tick: function (r, t, ctx) {
       var page = ctx.page;
-      var pL = seg(t, 0.05, 0.90, E.outExpo);
-      var pW = seg(t, 0.40, 1.35, E.outExpo);
-      var pScr = seg(t, 2.00, 3.85, E.inOutCubic);
-      var pExp = seg(t, 4.45, 5.55, E.inOutCubic);
+      var pL = seg(t, 0.05, 1.05, E.outExpo);
+      var pW = seg(t, 0.45, 1.50, E.outExpo);
+      var pScr = seg(t, 2.20, 4.35, E.inOutCubic);
+      var pExp = seg(t, 4.85, 6.15, E.inOutCubic);
 
       r._left.style.opacity = clamp(pL * (1 - pExp * 1.15)).toFixed(3);
       r._left.style.transform = 'translateX(' + (lerp(-34, 0, pL) - 48 * pExp).toFixed(2) + 'px)';
@@ -6656,8 +6656,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '多屏叠牌 · 扇形洗牌展屏',
     en: 'Multi-Device Card Fan Deal',
     tag: '扇形叠牌',
-    dur: 6.5,
-    rest: 3.7,
+    dur: 7.6,
+    rest: 4.2,
     refs: ['card-fan', 'desktop-mobile-highlight', 'spring-deal'],
     summary: '桌面主屏、移动端预览与高光特写三卡如扑克牌般扇形弹性展开，随后副卡收拢归位，主浏览器大屏居中锁定并滚屏呈现细节。',
     beats: [
@@ -6720,10 +6720,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     tick: function (r, t, ctx) {
       var page = ctx.page;
-      var pDrop = seg(t, 0.04, 0.85, E.outBack);
-      var pFan = seg(t, 0.72, 1.75, E.outBack);
-      var pTuck = seg(t, 2.75, 3.75, E.inOutCubic);
-      var pScr = seg(t, 3.85, 5.55, E.inOutCubic);
+      var pDrop = seg(t, 0.04, 1.00, E.outBack);
+      var pFan = seg(t, 0.85, 2.05, E.outBack);
+      var pTuck = seg(t, 3.30, 4.45, E.inOutCubic);
+      var pScr = seg(t, 4.55, 6.45, E.inOutCubic);
 
       var fanAmt = pFan * (1 - pTuck);
       var mainSc = lerp(0.76, 1.0, pTuck) * lerp(0.84, 1.0, clamp(pDrop));
@@ -6755,8 +6755,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '灵动胶囊 · 流体弹性展窗',
     en: 'Dynamic Island Fluid Unfold',
     tag: '灵动胶囊',
-    dur: 6.2,
-    rest: 3.4,
+    dur: 7.4,
+    rest: 4.0,
     refs: ['dynamic-island', 'fluid-morph', 'clean-shell'],
     summary: '顶部悬浮灵动岛胶囊先横向拉伸显露域名状态，随后零残留流体垂展为完整悬浮浏览器大屏，扫光亮面并优雅滚动至高光区。',
     beats: [
@@ -6808,10 +6808,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     tick: function (r, t, ctx) {
       var page = ctx.page;
-      var pIn = seg(t, 0.04, 0.55, E.outBack);
-      var pWide = seg(t, 0.65, 1.45, E.inOutCubic);
-      var pOpen = seg(t, 1.35, 2.35, E.outExpo);
-      var pScr = seg(t, 3.25, 5.20, E.inOutCubic);
+      var pIn = seg(t, 0.04, 0.68, E.outBack);
+      var pWide = seg(t, 0.78, 1.75, E.inOutCubic);
+      var pOpen = seg(t, 1.65, 2.85, E.outExpo);
+      var pScr = seg(t, 3.70, 5.95, E.inOutCubic);
 
       var w = lerp(230, 824, pWide);
       var h = lerp(44, 510, pOpen);
@@ -6851,8 +6851,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: 'Bento 便当格 · 多视角拼盘',
     en: 'Bento Grid Multi-View Showcase',
     tag: 'Bento 拼盘',
-    dur: 6.6,
-    rest: 3.8,
+    dur: 7.6,
+    rest: 4.2,
     refs: ['apple-bento', 'multi-tile', 'highlight-zoom'],
     summary: '现代苹果风 Bento 便当格四联拼盘：同时呈现桌面实时滚屏、手机端预览、站点品牌卡与高光细节放大窗，错峰弹入层次分明。',
     beats: [
@@ -9144,8 +9144,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '色块推幕 · 经典 MG 弹入',
     en: 'MG Color-Block Wipe',
     tag: 'MG 色块推幕',
-    dur: 6.8,
-    rest: 2.35,
+    dur: 7.6,
+    rest: 2.8,
     summary: '最经典的商业 MG 展示手法：为画内每个文字块与主体自动生成鲜明青白几何色块幕布，色块左进右退瞬间揭开清晰内容，搭配轻快弹性位移与矢量几何符号点缀。',
     refs: ['经典色块推幕', '弹性滑入', '扁平几何点缀', '轻快 MG 节奏'],
     beats: [
@@ -9174,11 +9174,11 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       applyCam(r._cam, lerp(-16, 0, seg(t, 0.0, 4.8, E.outCubic)), 0, 0, 0, 0, 0, zoom);
 
       for (var i = 0; i < r._els.length; i++) {
-        var st = 0.22 + i * 0.34;
-        var coverP = seg(t, st, st + 0.36, E.outExpo);
-        var uncoverP = seg(t, st + 0.36, st + 0.78, E.inOutQuart);
+        var st = 0.25 + i * 0.38;
+        var coverP = seg(t, st, st + 0.48, E.outQuart);
+        var uncoverP = seg(t, st + 0.48, st + 1.02, E.inOutQuart);
         var blk = r._blks[i];
-        if (t < st + 0.36) {
+        if (t < st + 0.48) {
           blk.style.transformOrigin = '0% 50%';
           blk.style.transform = 'scaleX(' + coverP.toFixed(4) + ')';
           blk.style.opacity = coverP > 0.01 ? '1' : '0';
@@ -9187,7 +9187,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
           blk.style.transformOrigin = '100% 50%';
           blk.style.transform = 'scaleX(' + Math.max(0, 1 - uncoverP).toFixed(4) + ')';
           blk.style.opacity = uncoverP < 0.99 ? '1' : '0';
-          var elP = seg(t, st + 0.36, st + 0.92, E.outBack);
+          var elP = seg(t, st + 0.48, st + 1.10, E.outBack);
           r._els[i].style.opacity = '1';
           r._els[i].style.transform = 'translate3d(' + lerp(-22, 0, clamp(elP, 0, 1.06)).toFixed(1) + 'px,0,0) scale(' + lerp(0.94, 1.0, clamp(elP, 0, 1.05)).toFixed(4) + ')';
         }
@@ -10207,8 +10207,8 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var push = seg(t, 0.85, 6.2, E.linear);
       applyCam(r._cam, 0, lerp(24, 0, enter), 0, 0, 0, 0, lerp(0.84, 0.87, enter) + push * 0.025);
 
-      var fl = Math.sin(inv(t, 0.72, 1.15) * Math.PI);
-      r._flash.style.opacity = (fl * 0.62).toFixed(3);
+      var fl = Math.sin(inv(t, 0.72, 1.38) * Math.PI);
+      r._flash.style.opacity = (fl * 0.32).toFixed(3);
       r._plate.style.opacity = seg(t, 0.65, 1.35, E.outCubic).toFixed(3);
 
       for (var i = 0; i < r._els.length; i++) {
@@ -10771,15 +10771,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '玻璃线框 · 经典私信全流程',
     en: 'Glass Wireframe DM Flow',
     tag: '玻璃线框',
-    dur: 8.0,
-    rest: 4.45,
-    summary: '前 5 秒图 1 以 3D 厚壁玻璃线框自绘出场并回正，镜头推近「私信」按键鼠标点击；5 秒切入图 2 输入框逐字键入关键词发送，拉出完整画面并无缝隐藏右侧头像。',
-    refs: ['3D 玻璃线框出场', '推镜点击私信', '输入框逐字键入', '隐藏右侧头像'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '全屏高清线框玻璃美学：开场自动绘制公众号主页矢量蓝图线框并从容显影，镜头平稳推近至「私信」按键精准点击，丝滑过渡切入对话页完整键入关键词，随后优雅拉出呈现自动回复。',
+    refs: ['矢量蓝图自绘', '丝滑推镜点击', '防裁切关键词输入', '隐私头像遮罩'],
     beats: [
       { t: 0.0, label: '图1 · 玻璃线框自绘显影' },
-      { t: 2.35, label: '推镜聚焦「私信」按键' },
-      { t: 4.35, label: '光标点击并切入图2' },
-      { t: 5.15, label: '键入关键词并拉出全画面' },
+      { t: 2.4, label: '从容推镜聚焦「私信」' },
+      { t: 4.8, label: '丝滑切入图2对话页' },
+      { t: 6.1, label: '完整键入回复关键词' },
+      { t: 8.6, label: '拉出全览回复定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -10873,16 +10874,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     tick: function (r, t) {
       tickDusts(r, t, 0.58);
-      var s1Exit = seg(t, 4.72, 5.08, E.inOutCubic);
-      var s1On = t <= 5.15;
+      var s1Exit = seg(t, 4.75, 5.65, E.inOutCubic);
+      var s1On = t <= 5.72;
       r._cam1.style.display = s1On ? 'block' : 'none';
 
       if (s1On) {
-        var drawP = seg(t, 0.0, 1.35, E.inOutCubic);
-        var veilIn = seg(t, 0.75, 1.55, E.outCubic);
-        var imgRev = seg(t, 1.10, 2.10, E.inOutCubic);
-        var wfFade = 1 - seg(t, 1.55, 2.30, E.outCubic);
-        var level = seg(t, 1.20, 2.45, E.outQuart);
+        var drawP = seg(t, 0.0, 1.50, E.inOutCubic);
+        var veilIn = seg(t, 0.85, 1.70, E.outCubic);
+        var imgRev = seg(t, 1.15, 2.25, E.inOutCubic);
+        var wfFade = 1 - seg(t, 1.70, 2.50, E.outCubic);
+        var level = seg(t, 1.30, 2.60, E.outQuart);
 
         r._wfO.style.strokeDashoffset = (Number(r._wfO.dataset.len) * (1 - clamp(drawP * 1.12, 0, 1))).toFixed(1);
         for (var i = 0; i < r._wfE.length; i++) {
@@ -10890,51 +10891,51 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
           r._wfE[i].style.strokeDashoffset = (Number(r._wfE[i].dataset.len) * (1 - E.outCubic(ep))).toFixed(1);
         }
         r._wf.style.opacity = wfFade.toFixed(3);
-        r._veil.style.opacity = (veilIn * (1 - seg(t, 1.75, 2.45, E.outCubic)) * 0.9).toFixed(3);
+        r._veil.style.opacity = (veilIn * (1 - seg(t, 1.85, 2.55, E.outCubic)) * 0.9).toFixed(3);
         r._img1.style.opacity = imgRev.toFixed(3);
-        r._marks.style.opacity = (seg(t, 0.25, 0.95, E.outCubic) * (1 - seg(t, 2.05, 2.65, E.outCubic))).toFixed(3);
+        r._marks.style.opacity = (seg(t, 0.25, 0.95, E.outCubic) * (1 - seg(t, 2.15, 2.80, E.outCubic))).toFixed(3);
 
-        r._c1.style.opacity = seg(t, 0.0, 0.45, E.outCubic).toFixed(3);
-        r._c1.style.transform = 'translate3d(0,' + lerp(42, 0, seg(t, 0.0, 1.6, E.outQuint)).toFixed(1) + 'px,0) rotateX(' + lerp(28, 0, level).toFixed(2) + 'deg) rotateY(' + lerp(-22, 0, level).toFixed(2) + 'deg) rotateZ(' + lerp(3.2, 0, level).toFixed(2) + 'deg) scale(' + lerp(0.85, 1.0, seg(t, 0.0, 2.1, E.outQuart)).toFixed(4) + ')';
+        r._c1.style.opacity = seg(t, 0.0, 0.55, E.outCubic).toFixed(3);
+        r._c1.style.transform = 'translate3d(0,' + lerp(42, 0, seg(t, 0.0, 1.7, E.outQuint)).toFixed(1) + 'px,0) rotateX(' + lerp(28, 0, level).toFixed(2) + 'deg) rotateY(' + lerp(-22, 0, level).toFixed(2) + 'deg) rotateZ(' + lerp(3.2, 0, level).toFixed(2) + 'deg) scale(' + lerp(0.85, 1.0, seg(t, 0.0, 2.2, E.outQuart)).toFixed(4) + ')';
 
-        var dolly = seg(t, 2.30, 3.75, E.inOutQuart);
-        var z1 = lerp(1.0, 2.75, dolly) + s1Exit * 0.65;
+        var dolly = seg(t, 2.40, 3.85, E.inOutQuart);
+        var z1 = lerp(1.0, 2.50, dolly) + s1Exit * 0.30;
         var tx1 = (W * 0.5 - r._dmX) * (z1 - 1) * dolly;
         var ty1 = (H * 0.5 - r._dmY) * (z1 - 1) * dolly;
-        r._cam1.style.transform = 'translate3d(' + tx1.toFixed(1) + 'px,' + ty1.toFixed(1) + 'px,0) rotateY(' + (Math.sin(dolly * Math.PI) * -5.5).toFixed(2) + 'deg) scale(' + z1.toFixed(4) + ')';
+        r._cam1.style.transform = 'translate3d(' + tx1.toFixed(1) + 'px,' + ty1.toFixed(1) + 'px,0) rotateY(' + (Math.sin(dolly * Math.PI) * -4.5).toFixed(2) + 'deg) scale(' + z1.toFixed(4) + ')';
         r._cam1.style.opacity = (1 - s1Exit).toFixed(3);
 
-        var hov = seg(t, 3.95, 4.25, E.outCubic);
-        var dip = Math.sin(inv(t, 4.30, 4.62) * Math.PI);
+        var hov = seg(t, 3.95, 4.30, E.outCubic);
+        var dip = Math.sin(inv(t, 4.32, 4.68) * Math.PI);
         r._dmHot.style.opacity = (seg(t, 3.15, 3.85, E.outCubic) * (1 - s1Exit) * (0.55 + hov * 0.45)).toFixed(3);
         r._dmHot.style.transform = 'scale(' + (1 - dip * 0.075).toFixed(4) + ')';
 
-        var cm = seg(t, 3.55, 4.26, E.outQuart);
-        r._cur.style.opacity = (seg(t, 3.50, 3.78, E.outCubic) * (1 - s1Exit)).toFixed(3);
+        var cm = seg(t, 3.55, 4.28, E.outQuart);
+        r._cur.style.opacity = (seg(t, 3.50, 3.85, E.outCubic) * (1 - s1Exit)).toFixed(3);
         r._cur.style.transform = 'translate3d(' + lerp(80, 0, cm).toFixed(1) + 'px,' + lerp(68, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.22).toFixed(3) + ')';
 
-        var r1 = inv(t, 4.38, 5.02), r2 = inv(t, 4.46, 5.02);
+        var r1 = inv(t, 4.40, 5.12), r2 = inv(t, 4.50, 5.18);
         r._rip1.style.opacity = (Math.sin(r1 * Math.PI) * 0.95).toFixed(3);
         r._rip1.style.transform = 'scale(' + lerp(0.06, 1.08, E.outQuart(r1)).toFixed(3) + ')';
         r._rip2.style.opacity = (Math.sin(r2 * Math.PI) * 0.72).toFixed(3);
         r._rip2.style.transform = 'scale(' + lerp(0.06, 0.96, E.outCubic(r2)).toFixed(3) + ')';
 
-        var sh1 = inv(t, 1.75, 2.85);
+        var sh1 = inv(t, 1.80, 2.95);
         tickSheen(r._sh1, sh1, Math.sin(sh1 * Math.PI) * 0.85);
       }
 
-      var s2On = t >= 4.78;
+      var s2On = t >= 4.95;
       r._cam2.style.display = s2On ? 'block' : 'none';
       if (s2On) {
-        var s2In = seg(t, 4.82, 5.14, E.outCubic);
-        var pull = seg(t, 6.30, 7.45, E.inOutQuart);
-        var z2 = lerp(2.15, 1.0, pull) * lerp(0.92, 1.0, s2In);
+        var s2In = seg(t, 4.98, 5.78, E.outCubic);
+        var pull = seg(t, 7.55, 8.75, E.inOutQuart);
+        var z2 = lerp(1.66, 1.0, pull) * lerp(0.94, 1.0, s2In);
         var tx2 = (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull);
-        var ty2 = (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull);
-        r._cam2.style.transform = 'translate3d(' + tx2.toFixed(1) + 'px,' + ty2.toFixed(1) + 'px,0) rotateX(' + (Math.sin(pull * Math.PI) * 4.5).toFixed(2) + 'deg) scale(' + z2.toFixed(4) + ')';
+        var ty2 = (H * 0.52 - r._inY) * (z2 - 1) * (1 - pull);
+        r._cam2.style.transform = 'translate3d(' + tx2.toFixed(1) + 'px,' + ty2.toFixed(1) + 'px,0) rotateX(' + (Math.sin(pull * Math.PI) * 3.5).toFixed(2) + 'deg) scale(' + z2.toFixed(4) + ')';
         r._c2.style.opacity = s2In.toFixed(3);
-        tickChatSequence(r, r._cfg, t, 5.12, 6.02, 6.24);
-        var sh2 = inv(t, 7.05, 7.90);
+        tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
+        var sh2 = inv(t, 8.40, 9.55);
         tickSheen(r._sh2, sh2, Math.sin(sh2 * Math.PI) * 0.72);
       }
     },
@@ -10950,15 +10951,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '清爽 MG · 三步引导卡片',
     en: 'MG 3-Step Kinetic Guide',
     tag: 'MG 三步引导',
-    dur: 8.0,
-    rest: 5.75,
-    summary: '轻快高留存 MG 教程风！顶栏配备「01 找公众号 → 02 点击私信 → 03 回复关键词」实时动态进度条，配灵动几何符号、悬浮关键词气泡与「资料已送达」弹跳印章。',
-    refs: ['顶部三步进度条', 'MG 色块弹入', '悬浮关键词胶囊', '资料送达印章'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '轻快高留存 MG 教程风！顶栏配备三步动态进度条，柔和色块推幕亮相，从容滑屏切入图 2 完整无裁切输入回复关键词，尾段弹出「资料已送达」印章全景定格。',
+    refs: ['顶部三步进度条', '柔和色块推幕', '防裁切关键词输入', '资料送达印章'],
     beats: [
       { t: 0.0, label: '01 · 色块推幕弹出主页' },
-      { t: 2.5, label: '02 · 推镜指引点击私信' },
-      { t: 4.9, label: '03 · 关键词胶囊注入输入' },
-      { t: 6.4, label: '拉出全图与送达印章' },
+      { t: 2.4, label: '02 · 从容推镜点击私信' },
+      { t: 4.9, label: '柔和滑屏切入图2对话' },
+      { t: 6.1, label: '03 · 完整输入回复关键词' },
+      { t: 8.6, label: '拉出全图与送达印章' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -11038,7 +11040,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     tick: function (r, t) {
       // 顶部 3 步胶囊高亮切换
-      var activeStep = t < 2.35 ? 0 : (t < 4.95 ? 1 : 2);
+      var activeStep = t < 2.35 ? 0 : (t < 5.20 ? 1 : 2);
       for (var s = 0; s < r._sts.length; s++) {
         var on = s === activeStep;
         r._sts[s].style.background = on ? 'linear-gradient(135deg,#12947d,#0b6a5b)' : 'transparent';
@@ -11048,64 +11050,63 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var dPos = [[116,162],[846,158],[124,492],[838,488]];
       for (var d = 0; d < r._decs.length; d++) {
         var dp = dPos[d];
-        r._decs[d].setAttribute('transform', 'translate(' + dp[0] + ',' + (dp[1] + Math.sin(t * 2.6 + d) * 9).toFixed(1) + ') rotate(' + (t * (d % 2 ? -45 : 50)).toFixed(1) + ')');
+        r._decs[d].setAttribute('transform', 'translate(' + dp[0] + ',' + (dp[1] + Math.sin(t * 2.2 + d) * 8).toFixed(1) + ') rotate(' + (t * (d % 2 ? -35 : 40)).toFixed(1) + ')');
       }
 
-      // 图 1：MG 色块推幕入场 → 弹性推镜至私信点击 → 向左滑出
-      var slideOut = seg(t, 4.72, 5.10, E.inOutQuart);
-      r._cam1.style.display = t <= 5.15 ? 'block' : 'none';
-      if (t <= 5.15) {
-        var blkIn = seg(t, 0.0, 0.45, E.outExpo);
-        var blkOut = seg(t, 0.45, 0.95, E.inOutQuart);
-        if (t < 0.45) {
+      // 图 1：MG 色块推幕入场 → 从容推镜至私信点击 → 0.90s 柔和左滑退场
+      var slideOut = seg(t, 4.78, 5.68, E.inOutQuart);
+      r._cam1.style.display = t <= 5.74 ? 'block' : 'none';
+      if (t <= 5.74) {
+        var blkIn = seg(t, 0.0, 0.55, E.outExpo);
+        var blkOut = seg(t, 0.55, 1.15, E.inOutQuart);
+        if (t < 0.55) {
           r._blk.style.transformOrigin = '0% 50%'; r._blk.style.transform = 'scaleX(' + blkIn.toFixed(4) + ')'; r._blk.style.opacity = '1';
           r._c1.querySelector('.oa-face').style.opacity = '0';
         } else {
           r._blk.style.transformOrigin = '100% 50%'; r._blk.style.transform = 'scaleX(' + Math.max(0, 1 - blkOut).toFixed(4) + ')'; r._blk.style.opacity = blkOut < 0.99 ? '1' : '0';
           r._c1.querySelector('.oa-face').style.opacity = '1';
         }
-        var pop1 = seg(t, 0.45, 1.15, E.outBack);
+        var pop1 = seg(t, 0.55, 1.30, E.outBack);
         r._c1.style.transform = 'translate3d(0,' + lerp(28, 0, clamp(pop1, 0, 1.06)).toFixed(1) + 'px,0) scale(' + lerp(0.92, 1.0, clamp(pop1, 0, 1.05)).toFixed(4) + ')';
 
-        var dolly = seg(t, 2.35, 3.65, E.outQuart);
-        var z1 = lerp(1.0, 2.55, dolly);
+        var dolly = seg(t, 2.35, 3.65, E.inOutQuart);
+        var z1 = lerp(1.0, 2.40, dolly);
         var tx1 = (W * 0.5 - r._dmX) * (z1 - 1) * dolly - slideOut * 520;
         var ty1 = (H * 0.52 - r._dmY) * (z1 - 1) * dolly;
         r._cam1.style.transform = 'translate3d(' + tx1.toFixed(1) + 'px,' + ty1.toFixed(1) + 'px,0) scale(' + z1.toFixed(4) + ')';
         r._cam1.style.opacity = (1 - slideOut).toFixed(3);
 
-        var dip = Math.sin(inv(t, 4.28, 4.60) * Math.PI);
-        r._dmHot.style.opacity = (seg(t, 2.9, 3.5, E.outCubic) * (1 - slideOut)).toFixed(3);
+        var dip = Math.sin(inv(t, 4.30, 4.66) * Math.PI);
+        r._dmHot.style.opacity = (seg(t, 2.95, 3.55, E.outCubic) * (1 - slideOut)).toFixed(3);
         r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
-        var cm = seg(t, 3.55, 4.22, E.outBack);
-        r._cur.style.opacity = (seg(t, 3.45, 3.72, E.outCubic) * (1 - slideOut)).toFixed(3);
+        var cm = seg(t, 3.55, 4.24, E.outQuart);
+        r._cur.style.opacity = (seg(t, 3.45, 3.78, E.outCubic) * (1 - slideOut)).toFixed(3);
         r._cur.style.transform = 'translate3d(' + lerp(76, 0, clamp(cm, 0, 1.05)).toFixed(1) + 'px,' + lerp(58, 0, clamp(cm, 0, 1.05)).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.22).toFixed(3) + ')';
-        var rp = inv(t, 4.35, 4.95);
+        var rp = inv(t, 4.38, 5.05);
         r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
         r._rip1.style.transform = 'scale(' + lerp(0.08, 1.12, E.outQuart(rp)).toFixed(3) + ')';
       }
 
-      // 图 2：从右滑入并特写输入框 → 关键词胶囊呼应输入 → 弹性拉出全图 + 送达印章
-      r._cam2.style.display = t >= 4.72 ? 'block' : 'none';
-      if (t >= 4.72) {
-        var slideIn = seg(t, 4.76, 5.18, E.outQuint);
-        var pull = seg(t, 6.32, 7.38, E.outBack);
-        var pullClamped = clamp(pull, 0, 1.02);
-        var z2 = lerp(2.05, 1.0, clamp(pull, 0, 1));
-        var tx2 = (W * 0.5 - r._inX) * (z2 - 1) * (1 - clamp(pull, 0, 1)) + lerp(480, 0, slideIn);
-        var ty2 = (H * 0.54 - r._inY) * (z2 - 1) * (1 - clamp(pull, 0, 1));
+      // 图 2：从右从容滑入并安全缩放聚焦输入框（z2 <= 1.66，零裁切）→ 完整输入关键词 → 平稳拉出全图
+      r._cam2.style.display = t >= 4.82 ? 'block' : 'none';
+      if (t >= 4.82) {
+        var slideIn = seg(t, 4.86, 5.76, E.outQuart);
+        var pull = seg(t, 7.55, 8.70, E.inOutQuart);
+        var z2 = lerp(1.64, 1.0, clamp(pull, 0, 1));
+        var tx2 = (W * 0.5 - r._inX) * (z2 - 1) * (1 - clamp(pull, 0, 1)) + lerp(440, 0, slideIn);
+        var ty2 = (H * 0.50 - r._inY) * (z2 - 1) * (1 - clamp(pull, 0, 1));
         r._cam2.style.transform = 'translate3d(' + tx2.toFixed(1) + 'px,' + ty2.toFixed(1) + 'px,0) scale(' + z2.toFixed(4) + ')';
         r._c2.style.opacity = slideIn.toFixed(3);
-        tickChatSequence(r, r._cfg, t, 5.12, 6.02, 6.24);
+        tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
 
-        var kpIn = seg(t, 5.02, 5.42, E.outBack);
-        var kpOut = seg(t, 6.18, 6.52, E.inCubic);
-        r._kwPill.style.opacity = (seg(t, 5.0, 5.25, E.outCubic) * (1 - kpOut)).toFixed(3);
-        r._kwPill.style.transform = 'translateX(-50%) translateY(' + (lerp(-28, 0, clamp(kpIn, 0, 1.06)) + kpOut * 40).toFixed(1) + 'px) scale(' + lerp(0.8, 1.0, clamp(kpIn, 0, 1.06)).toFixed(3) + ')';
+        var kpIn = seg(t, 5.65, 6.12, E.outBack);
+        var kpOut = seg(t, 7.42, 7.82, E.inCubic);
+        r._kwPill.style.opacity = (seg(t, 5.62, 5.92, E.outCubic) * (1 - kpOut)).toFixed(3);
+        r._kwPill.style.transform = 'translateX(-50%) translateY(' + (lerp(-24, 0, clamp(kpIn, 0, 1.06)) + kpOut * 36).toFixed(1) + 'px) scale(' + lerp(0.84, 1.0, clamp(kpIn, 0, 1.06)).toFixed(3) + ')';
 
-        var stPop = seg(t, 6.92, 7.45, E.outBack);
-        r._stamp.style.opacity = seg(t, 6.90, 7.15, E.outCubic).toFixed(3);
-        r._stamp.style.transform = 'rotate(-4deg) scale(' + lerp(0.4, 1.0, clamp(stPop, 0, 1.08)).toFixed(3) + ')';
+        var stPop = seg(t, 8.45, 9.00, E.outBack);
+        r._stamp.style.opacity = seg(t, 8.42, 8.72, E.outCubic).toFixed(3);
+        r._stamp.style.transform = 'rotate(-4deg) scale(' + lerp(0.45, 1.0, clamp(stPop, 0, 1.08)).toFixed(3) + ')';
       }
     },
   };
@@ -11120,15 +11121,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '双屏同框 · 联动同步演示',
     en: 'Dual-Screen Side-by-Side Sync',
     tag: '双屏联动',
-    dur: 8.0,
-    rest: 6.95,
-    summary: '高转化双窗口同台展示！左侧呈现公众号主页，点击「私信」瞬间发射青光弧线在右侧唤醒聊天窗口，键入关键词发送后镜头拉回双屏同框，观众一眼看清公众号与回复词！',
-    refs: ['左右双屏同台', '点击发射青光弧', '右屏实时打字', '双图同框高转化'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '高转化双窗口同台展示！左侧呈现公众号主页，点击「私信」发射光弧唤醒右侧聊天窗，镜头居中平移至输入框完整键入关键词（零裁切），最后拉远双屏同框定格！',
+    refs: ['左右双屏同台', '点击发射青光弧', '居中防裁切输入', '双图同框高转化'],
     beats: [
-      { t: 0.0, label: '左屏公众号主页 3D 登场' },
-      { t: 2.3, label: '光标点击私信发射光弧' },
-      { t: 3.7, label: '右屏唤醒并键入关键词' },
-      { t: 6.3, label: '拉远双屏同框完整呈现' },
+      { t: 0.0, label: '左屏主页从容登场' },
+      { t: 2.3, label: '点击私信发射光弧' },
+      { t: 4.4, label: '平稳平移聚焦右屏' },
+      { t: 6.0, label: '居中完整键入关键词' },
+      { t: 8.6, label: '双屏同框全景定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -11209,24 +11211,23 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     tick: function (r, t) {
       tickDusts(r, t, 0.55);
 
-      // 左屏入场 + 微微面向中心 3D 侧角
-      var c1In = seg(t, 0.0, 1.15, E.outQuint);
-      var c2In = seg(t, 3.25, 4.30, E.outBack);
-      var dualSettle = seg(t, 6.25, 7.45, E.outQuart);
+      // 左屏入场 + 微微面向中心 3D 侧角（聚焦输入阶段自动回正 0°，避免 3D 透视裁切）
+      var c1In = seg(t, 0.0, 1.25, E.outQuint);
+      var c2In = seg(t, 3.85, 4.95, E.outBack);
+      var zLeft = seg(t, 1.45, 2.75, E.inOutCubic);
+      var toRight = seg(t, 4.25, 5.65, E.inOutQuart);
+      var toWide = seg(t, 7.55, 8.85, E.inOutQuart);
+      var flat2 = toRight * (1 - toWide);
 
-      r._c1.style.opacity = seg(t, 0.0, 0.45, E.outCubic).toFixed(3);
-      r._c1.style.transform = 'translate3d(' + lerp(-80, 0, c1In).toFixed(1) + 'px,' + lerp(36, 0, c1In).toFixed(1) + 'px,0) rotateY(' + lerp(22, 8, c1In).toFixed(2) + 'deg)';
+      r._c1.style.opacity = seg(t, 0.0, 0.55, E.outCubic).toFixed(3);
+      r._c1.style.transform = 'translate3d(' + lerp(-80, 0, c1In).toFixed(1) + 'px,' + lerp(36, 0, c1In).toFixed(1) + 'px,0) rotateY(' + lerp(20, 6, c1In).toFixed(2) + 'deg)';
 
-      r._c2.style.opacity = seg(t, 3.25, 3.70, E.outCubic).toFixed(3);
-      r._c2.style.transform = 'translate3d(' + lerp(90, 0, clamp(c2In, 0, 1.05)).toFixed(1) + 'px,' + lerp(30, 0, clamp(c2In, 0, 1.05)).toFixed(1) + 'px,0) rotateY(' + lerp(-24, -8, clamp(c2In, 0, 1.04)).toFixed(2) + 'deg) scale(' + lerp(0.86, 1.0, clamp(c2In, 0, 1.04)).toFixed(4) + ')';
+      r._c2.style.opacity = seg(t, 3.85, 4.45, E.outCubic).toFixed(3);
+      r._c2.style.transform = 'translate3d(' + lerp(80, 0, clamp(c2In, 0, 1.04)).toFixed(1) + 'px,' + lerp(28, 0, clamp(c2In, 0, 1.04)).toFixed(1) + 'px,0) rotateY(' + (lerp(-20, -6, clamp(c2In, 0, 1.04)) * (1 - flat2)).toFixed(2) + 'deg) scale(' + lerp(0.88, 1.0, clamp(c2In, 0, 1.04)).toFixed(4) + ')';
 
-      // 摄影机三段平滑运镜：左屏私信特写 → 右屏输入框特写 → 双屏同框全景
-      var zLeft = seg(t, 1.25, 2.35, E.inOutCubic);
-      var toRight = seg(t, 3.35, 4.65, E.inOutQuart);
-      var toWide = seg(t, 6.20, 7.40, E.inOutQuart);
-
-      var z = lerp(1.0, 1.92, zLeft);
-      z = lerp(z, 1.98, toRight);
+      // 摄影机三段平滑运镜（水平居中 + 温和纵移，确保图 2 输入框与关键词 100% 清晰可见）
+      var z = lerp(1.0, 1.72, zLeft);
+      z = lerp(z, 1.48, toRight);
       z = lerp(z, 1.0, toWide);
       var focusX = lerp(W * 0.5, r._dmX, zLeft);
       focusX = lerp(focusX, r._inX, toRight);
@@ -11235,32 +11236,32 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       focusY = lerp(focusY, r._inY, toRight);
       focusY = lerp(focusY, H * 0.5, toWide);
 
-      var tx = (W * 0.5 - focusX) * (z - 1) * (1 - toWide);
-      var ty = (H * 0.5 - focusY) * (z - 1) * (1 - toWide);
-      r._cam.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + z.toFixed(4) + ')';
+      var tx = (W * 0.5 - focusX) * z * (1 - toWide);
+      var ty = (H * 0.54 - focusY) * (z - 1) * (1 - toWide);
+      setMgCam(r._cam, tx, ty, z);
 
       // 点击私信 + 发射青光弧线唤醒右屏
-      var dip = Math.sin(inv(t, 2.75, 3.08) * Math.PI);
-      r._dmHot.style.opacity = (seg(t, 1.85, 2.45, E.outCubic) * (1 - seg(t, 3.6, 4.1, E.outCubic))).toFixed(3);
+      var dip = Math.sin(inv(t, 3.25, 3.62) * Math.PI);
+      r._dmHot.style.opacity = (seg(t, 2.20, 2.85, E.outCubic) * (1 - seg(t, 4.35, 4.90, E.outCubic))).toFixed(3);
       r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
-      var cm = seg(t, 2.15, 2.72, E.outQuart);
-      r._cur.style.opacity = (seg(t, 2.05, 2.35, E.outCubic) * (1 - seg(t, 3.45, 3.85, E.outCubic))).toFixed(3);
+      var cm = seg(t, 2.55, 3.22, E.outQuart);
+      r._cur.style.opacity = (seg(t, 2.45, 2.80, E.outCubic) * (1 - seg(t, 4.20, 4.65, E.outCubic))).toFixed(3);
       r._cur.style.transform = 'translate3d(' + lerp(72, 0, cm).toFixed(1) + 'px,' + lerp(55, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.22).toFixed(3) + ')';
-      var rp = inv(t, 2.85, 3.45);
+      var rp = inv(t, 3.35, 4.05);
       r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
       r._rip1.style.transform = 'scale(' + lerp(0.08, 1.05, E.outQuart(rp)).toFixed(3) + ')';
 
-      var bp = seg(t, 2.95, 3.65, E.outQuart);
-      var bFade = 1 - seg(t, 4.15, 4.95, E.outCubic);
+      var bp = seg(t, 3.45, 4.25, E.outQuart);
+      var bFade = 1 - seg(t, 5.05, 5.85, E.outCubic);
       var blen = Number(r._beam.dataset.len) || 320;
       r._beam.style.strokeDashoffset = (blen * (1 - bp)).toFixed(1);
       r._beam.style.opacity = (bp * bFade).toFixed(3);
-      r._bdot.style.opacity = (seg(t, 3.45, 3.70, E.outCubic) * bFade).toFixed(3);
+      r._bdot.style.opacity = (seg(t, 4.05, 4.35, E.outCubic) * bFade).toFixed(3);
 
-      // 右屏打字 + 发送 + 气泡回复弹出（4.65s – 6.10s）
-      tickChatSequence(r, r._cfg, t, 4.68, 5.72, 6.02);
+      // 右屏打字 + 停顿看清关键词 + 发送回复（5.85s – 7.45s）
+      tickChatSequence(r, r._cfg, t, 5.85, 7.10, 7.45);
 
-      var sh = inv(t, 6.9, 7.85);
+      var sh = inv(t, 8.4, 9.65);
       tickSheen(r._sh1, sh, Math.sin(sh * Math.PI) * 0.55);
       tickSheen(r._sh2, sh, Math.sin(sh * Math.PI) * 0.72);
     },
@@ -11580,15 +11581,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: 'MG 圆形虹膜 · 波普几何切镜',
     en: 'Pop Circle Iris MG Wipe',
     tag: 'MG 圆形虹膜',
-    dur: 8.0,
-    rest: 6.85,
-    summary: '明快波普几何 MG 风格：中心圆环虹膜炸开弹出图 1，动态波普箭头指引点击「私信」，点击瞬间双层青蓝圆环虹膜径向切镜进入图 2 键入关键词，尾段回正并弹出圆标角框。',
-    refs: ['圆形虹膜开合', '波普指向箭头', '双环径向切镜', 'MG 角框定格'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '明快波普几何 MG 风格：中心圆环柔和展开图 1，动态波普箭头指引点击「私信」，随后 1.0s 双层圆环虹膜优雅漫延切换至图 2 完整键入关键词，尾段回正全景定格。',
+    refs: ['柔和圆形虹膜', '波普指向箭头', '1.0s 丝滑转场', '防裁切全景收尾'],
     beats: [
-      { t: 0.0, label: '圆形虹膜炸开弹出主页' },
-      { t: 2.3, label: '波普箭头指引点击私信' },
-      { t: 4.7, label: '双环虹膜径向切入图2' },
-      { t: 6.4, label: '拉出全图与波普角框' },
+      { t: 0.0, label: '圆形虹膜柔和入场' },
+      { t: 2.4, label: '波普箭头指引私信' },
+      { t: 4.8, label: '1.0s 双环虹膜丝滑切镜' },
+      { t: 6.1, label: '完整键入回复关键词' },
+      { t: 8.6, label: '拉出全图与角框定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -11677,72 +11679,72 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._ring1.setAttribute('transform', 'rotate(' + (t * 14).toFixed(1) + ' 480 300)');
       r._ring2.setAttribute('transform', 'rotate(' + (-t * 9).toFixed(1) + ' 480 300)');
 
-      if (t < 4.75) {
-        r._step.textContent = t < 2.2 ? ('STEP 01 · ' + accStepText(r._cfg)) : 'STEP 02 · 点击「私信」';
-        r._step.style.background = t < 2.2 ? '#10b981' : '#fbbf24';
+      if (t < 5.20) {
+        r._step.textContent = t < 2.3 ? ('STEP 01 · ' + accStepText(r._cfg)) : 'STEP 02 · 点击「私信」';
+        r._step.style.background = t < 2.3 ? '#10b981' : '#fbbf24';
       } else {
         r._step.textContent = 'STEP 03 · 回复「' + r._cfg.keyword + '」';
         r._step.style.background = '#38bdf8';
       }
-      var stIn = seg(t, 0.08, 0.52, E.outBack);
+      var stIn = seg(t, 0.08, 0.62, E.outBack);
       r._step.style.transform = 'scale(' + clamp(stIn, 0.01, 1.06).toFixed(3) + ')';
 
-      // 双环圆形虹膜转场（4.52s – 5.18s）
-      var irIn = seg(t, 4.50, 4.82, E.inOutQuart);
-      var irOut = seg(t, 4.84, 5.20, E.outQuart);
-      if (t >= 4.48 && t <= 5.24) {
+      // 双环圆形虹膜转场（1.00s 丝滑过渡：4.75s – 5.75s，彻底告别 0.24s 快切）
+      var irIn = seg(t, 4.75, 5.25, E.inOutCubic);
+      var irOut = seg(t, 5.25, 5.75, E.outQuart);
+      if (t >= 4.72 && t <= 5.80) {
         r._irisO.style.opacity = (1 - irOut).toFixed(3);
         r._irisO.style.transform = 'scale(' + lerp(0.01, 1.15, irIn).toFixed(4) + ')';
-        r._irisI.style.opacity = (Math.sin(inv(t, 4.52, 5.18) * Math.PI) * 0.95).toFixed(3);
-        r._irisI.style.transform = 'scale(' + lerp(0.02, 1.22, inv(t, 4.52, 5.18)).toFixed(4) + ')';
+        r._irisI.style.opacity = (Math.sin(inv(t, 4.78, 5.72) * Math.PI) * 0.92).toFixed(3);
+        r._irisI.style.transform = 'scale(' + lerp(0.02, 1.22, inv(t, 4.78, 5.72)).toFixed(4) + ')';
       } else {
         r._irisO.style.opacity = '0';
         r._irisI.style.opacity = '0';
       }
 
-      var show1 = t < 4.84;
+      var show1 = t < 5.26;
       r._cam1.style.display = show1 ? 'block' : 'none';
       if (show1) {
-        var openR = seg(t, 0.0, 0.92, E.outQuint) * 92;
+        var openR = seg(t, 0.0, 1.05, E.outQuint) * 92;
         r._cam1.style.clipPath = openR < 88 ? ('circle(' + openR.toFixed(1) + '% at 50% 50%)') : 'none';
-        var pop1 = seg(t, 0.06, 0.86, E.outBack);
-        r._c1.style.transform = 'scale(' + lerp(0.76, 1.0, clamp(pop1, 0, 1.06)).toFixed(4) + ')';
+        var pop1 = seg(t, 0.08, 0.98, E.outBack);
+        r._c1.style.transform = 'scale(' + lerp(0.78, 1.0, clamp(pop1, 0, 1.06)).toFixed(4) + ')';
 
-        var dolly = seg(t, 2.25, 3.45, E.inOutQuart);
-        var z1 = lerp(1.0, 2.65, dolly);
+        var dolly = seg(t, 2.35, 3.65, E.inOutQuart);
+        var z1 = lerp(1.0, 2.45, dolly);
         setMgCam(r._cam1, (W * 0.5 - r._dmX) * (z1 - 1) * dolly, (H * 0.5 - r._dmY) * (z1 - 1) * dolly, z1);
 
-        var dip = Math.sin(inv(t, 4.10, 4.42) * Math.PI);
-        r._dmHot.style.opacity = seg(t, 2.9, 3.4, E.outCubic).toFixed(3);
+        var dip = Math.sin(inv(t, 4.25, 4.62) * Math.PI);
+        r._dmHot.style.opacity = seg(t, 2.95, 3.55, E.outCubic).toFixed(3);
         r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
-        var cm = seg(t, 3.4, 4.05, E.outQuart);
-        r._cur.style.opacity = seg(t, 3.3, 3.6, E.outCubic).toFixed(3);
+        var cm = seg(t, 3.50, 4.20, E.outQuart);
+        r._cur.style.opacity = seg(t, 3.40, 3.75, E.outCubic).toFixed(3);
         r._cur.style.transform = 'translate3d(' + lerp(76, 0, cm).toFixed(1) + 'px,' + lerp(58, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-        var rp = inv(t, 4.18, 4.78);
+        var rp = inv(t, 4.32, 4.98);
         r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
         r._rip1.style.transform = 'scale(' + lerp(0.08, 1.15, E.outQuart(rp)).toFixed(3) + ')';
 
-        var cPop = seg(t, 3.15, 3.62, E.outBack);
-        var cOut = seg(t, 4.35, 4.65, E.inCubic);
-        r._call.style.opacity = (seg(t, 3.1, 3.35, E.outCubic) * (1 - cOut)).toFixed(3);
-        r._call.style.transform = 'translateX(' + (Math.sin(t * 9) * 5).toFixed(1) + 'px) scale(' + clamp(cPop, 0.01, 1.06).toFixed(3) + ')';
+        var cPop = seg(t, 3.25, 3.78, E.outBack);
+        var cOut = seg(t, 4.65, 5.05, E.inCubic);
+        r._call.style.opacity = (seg(t, 3.20, 3.50, E.outCubic) * (1 - cOut)).toFixed(3);
+        r._call.style.transform = 'translateX(' + (Math.sin(t * 7) * 4).toFixed(1) + 'px) scale(' + clamp(cPop, 0.01, 1.06).toFixed(3) + ')';
       } else {
         r._call.style.opacity = '0';
       }
 
-      var show2 = t >= 4.82;
+      var show2 = t >= 5.22;
       r._cam2.style.display = show2 ? 'block' : 'none';
       if (show2) {
-        var pull = seg(t, 6.28, 7.38, E.inOutQuart);
-        var z2 = lerp(2.14, 1.0, pull);
-        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull), z2);
-        tickChatSequence(r, r._cfg, t, 5.10, 6.02, 6.22);
+        var pull = seg(t, 7.55, 8.75, E.inOutQuart);
+        var z2 = lerp(1.66, 1.0, pull);
+        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.52 - r._inY) * (z2 - 1) * (1 - pull), z2);
+        tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
 
-        var brkP = seg(t, 6.95, 7.55, E.outBack);
-        r._brk.style.opacity = seg(t, 6.95, 7.25, E.outCubic).toFixed(3);
+        var brkP = seg(t, 8.45, 9.10, E.outBack);
+        r._brk.style.opacity = seg(t, 8.42, 8.75, E.outCubic).toFixed(3);
         r._brk.style.transform = 'scale(' + lerp(1.09, 1.0, clamp(brkP, 0, 1.05)).toFixed(4) + ')';
-        var dnP = seg(t, 6.85, 7.45, E.outBack);
-        r._done.style.opacity = seg(t, 6.85, 7.15, E.outCubic).toFixed(3);
+        var dnP = seg(t, 8.35, 9.00, E.outBack);
+        r._done.style.opacity = seg(t, 8.32, 8.68, E.outCubic).toFixed(3);
         r._done.style.transform = 'translateY(' + lerp(28, 0, clamp(dnP, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.84, 1.0, clamp(dnP, 0, 1.06)).toFixed(3) + ')';
       } else {
         r._brk.style.opacity = '0';
@@ -11761,20 +11763,21 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: 'MG 杂志拼贴 · 左文右图教学卡',
     en: 'MG Editorial Split Guide',
     tag: 'MG 左文右图',
-    dur: 8.0,
-    rest: 6.95,
-    summary: '知识科普/B 站高留存 MG 排版：左侧大字标题 + 三步实时打钩清单（搜索公众号 → 点击私信 → 发送关键词），右侧高清窗口同步演练点击与打字，信息传递零障碍！',
-    refs: ['左文右图 MG 排版', '三步实时打钩清单', '视窗滑切转场', '关键词大字强调'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '知识科普/B 站高留存 MG 排版：左侧大字标题 + 三步实时打钩清单，右侧高清视窗完整无裁切演练点击私信与键入关键词，从容柔滑切换零遮挡！',
+    refs: ['左文右图 MG 排版', '三步实时打钩清单', '零裁切完整对话窗', '柔和滑窗转场'],
     beats: [
       { t: 0.0, label: '左侧大字与清单弹入' },
-      { t: 2.2, label: '右侧聚焦点击「私信」' },
-      { t: 4.8, label: '右侧滑切图2并高亮词' },
-      { t: 6.4, label: '三步全部打钩全景定格' },
+      { t: 2.4, label: '右侧聚焦点击「私信」' },
+      { t: 4.8, label: '0.95s 柔滑切入图2' },
+      { t: 6.1, label: '完整无裁切键入关键词' },
+      { t: 8.6, label: '三步打钩全景定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
-      var f1 = fitBox(cfg.img1W, cfg.img1H, 340, 488);
-      var f2 = fitBox(cfg.img2W, cfg.img2H, 434, 488);
+      var f1 = fitBox(cfg.img1W, cfg.img1H, 340, 476);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 420, 468);
       var dmCx = ((cfg.dmBox.x + cfg.dmBox.w * 0.5) * 100).toFixed(2);
       var dmCy = ((cfg.dmBox.y + cfg.dmBox.h * 0.5) * 100).toFixed(2);
 
@@ -11881,10 +11884,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._vp.style.transform = 'translateY(' + lerp(40, 0, clamp(vpIn, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.92, 1.0, clamp(vpIn, 0, 1.04)).toFixed(4) + ')';
 
       // 三步状态机（实时打钩，自适应深浅多风格主题）
-      var activeStep = t < 2.15 ? 0 : (t < 4.75 ? 1 : (t < 6.5 ? 2 : 3));
+      var activeStep = t < 2.25 ? 0 : (t < 5.20 ? 1 : (t < 7.80 ? 2 : 3));
       for (var i = 0; i < r._rows.length; i++) {
-        var rp = seg(t, 0.30 + i * 0.16, 0.78 + i * 0.16, E.outBack);
-        r._rows[i].style.opacity = seg(t, 0.28 + i * 0.16, 0.55 + i * 0.16, E.outCubic).toFixed(3);
+        var rp = seg(t, 0.30 + i * 0.18, 0.85 + i * 0.18, E.outBack);
+        r._rows[i].style.opacity = seg(t, 0.28 + i * 0.18, 0.60 + i * 0.18, E.outCubic).toFixed(3);
         var done = i < activeStep;
         var cur = i === activeStep;
         r._rows[i].style.transform = 'translateX(' + (lerp(-28, 0, clamp(rp, 0, 1.05)) + (cur ? 6 : 0)).toFixed(1) + 'px)';
@@ -11896,40 +11899,40 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         r._chks[i].style.color = (done || cur) ? '#ffffff' : (dk7 ? '#94a3b8' : '#64748b');
       }
 
-      // 关键词高光底卡（4.8s 随图 2 弹入）
-      var kwIn = seg(t, 4.78, 5.38, E.outBack);
-      r._kwbox.style.opacity = seg(t, 4.75, 5.05, E.outCubic).toFixed(3);
+      // 关键词高光底卡（随图 2 柔滑弹入）
+      var kwIn = seg(t, 5.25, 5.95, E.outBack);
+      r._kwbox.style.opacity = seg(t, 5.20, 5.55, E.outCubic).toFixed(3);
       r._kwbox.style.transform = 'translateY(' + lerp(24, 0, clamp(kwIn, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.88, 1.0, clamp(kwIn, 0, 1.06)).toFixed(3) + ')';
 
-      // 右侧视窗：图 1 推近点击 → 上滑切入图 2 打字 → 回正全景
-      var swap = seg(t, 4.58, 5.04, E.inOutQuart);
-      r._cam1.style.display = t <= 5.06 ? 'block' : 'none';
-      if (t <= 5.06) {
-        var dolly = seg(t, 2.15, 3.35, E.inOutQuart);
-        var z1 = lerp(1.0, 2.25, dolly);
+      // 右侧视窗：图 1 推近点击 → 0.95s 柔滑上切图 2 → 安全防裁切完整展示打字（z2 <= 1.05）→ 平稳定格
+      var swap = seg(t, 4.75, 5.70, E.inOutQuart);
+      r._cam1.style.display = t <= 5.74 ? 'block' : 'none';
+      if (t <= 5.74) {
+        var dolly = seg(t, 2.25, 3.55, E.inOutQuart);
+        var z1 = lerp(1.0, 2.05, dolly);
         var tx1 = (r._vw * 0.5 - r._dmX) * (z1 - 1) * dolly;
         var ty1 = (r._vh * 0.5 - r._dmY) * (z1 - 1) * dolly - swap * r._vh;
         setMgCam(r._cam1, tx1, ty1, z1);
 
-        var dip = Math.sin(inv(t, 4.02, 4.35) * Math.PI);
-        r._dmHot.style.opacity = (seg(t, 2.75, 3.25, E.outCubic) * (1 - swap)).toFixed(3);
+        var dip = Math.sin(inv(t, 4.22, 4.58) * Math.PI);
+        r._dmHot.style.opacity = (seg(t, 2.85, 3.45, E.outCubic) * (1 - swap)).toFixed(3);
         r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
-        var cm = seg(t, 3.30, 3.96, E.outQuart);
-        r._cur.style.opacity = (seg(t, 3.20, 3.50, E.outCubic) * (1 - swap)).toFixed(3);
+        var cm = seg(t, 3.45, 4.18, E.outQuart);
+        r._cur.style.opacity = (seg(t, 3.35, 3.70, E.outCubic) * (1 - swap)).toFixed(3);
         r._cur.style.transform = 'translate3d(' + lerp(68, 0, cm).toFixed(1) + 'px,' + lerp(52, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.22).toFixed(3) + ')';
-        var rp1 = inv(t, 4.10, 4.66);
+        var rp1 = inv(t, 4.30, 4.96);
         r._rip1.style.opacity = (Math.sin(rp1 * Math.PI) * 0.95).toFixed(3);
         r._rip1.style.transform = 'scale(' + lerp(0.08, 1.05, E.outQuart(rp1)).toFixed(3) + ')';
       }
 
-      r._cam2.style.display = t >= 4.56 ? 'block' : 'none';
-      if (t >= 4.56) {
-        var pull = seg(t, 6.26, 7.35, E.inOutQuart);
-        var z2 = lerp(1.92, 1.0, pull);
+      r._cam2.style.display = t >= 4.72 ? 'block' : 'none';
+      if (t >= 4.72) {
+        var pull = seg(t, 7.55, 8.60, E.inOutQuart);
+        var z2 = lerp(1.05, 1.0, pull);
         var tx2 = (r._vw * 0.5 - r._inX) * (z2 - 1) * (1 - pull);
-        var ty2 = (r._vh * 0.5 - r._inY) * (z2 - 1) * (1 - pull) + (1 - swap) * r._vh;
+        var ty2 = (r._vh * 0.58 - r._inY) * (z2 - 1) * (1 - pull) + (1 - swap) * r._vh;
         setMgCam(r._cam2, tx2, ty2, z2);
-        tickChatSequence(r, r._cfg, t, 5.10, 6.00, 6.20);
+        tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
       }
     },
   };
@@ -11944,15 +11947,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: 'MG 卡牌聚拢 · 扇形洗牌切镜',
     en: 'Card Fan Gather & Deal MG',
     tag: 'MG 卡牌聚拢',
-    dur: 8.0,
-    rest: 1.55,
-    summary: '生动好玩的卡牌桌游感 MG：开场五张撞色卡牌从四周飞散聚拢、扇形合牌亮出图 1，推镜点击「私信」后图 1 帅气抽牌飞离、图 2 从牌背顺势抽出一记反手落牌并键入关键词，尾段收牌聚拢定格！',
-    refs: ['五卡飞散聚拢', '扇形微晃牌堆', '抽牌甩卡切镜', '收牌贴纸定格'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '生动好玩的卡牌桌游感 MG：开场五张撞色卡牌从容飞散聚拢亮出图 1，点击「私信」后图 1 优雅抽牌离场、图 2 反手落牌完整键入关键词，尾段收牌聚拢全景定格！',
+    refs: ['五卡飞散聚拢', '扇形微晃牌堆', '1.0s 抽牌切镜', '收牌贴纸定格'],
     beats: [
-      { t: 0.0, label: '五张卡牌飞散聚拢扇形合牌' },
-      { t: 2.2, label: '弹性推近点击「私信」' },
-      { t: 4.5, label: '图1甩牌飞离 · 图2抽牌落位' },
-      { t: 6.4, label: '拉远收牌聚拢与关键词贴纸' },
+      { t: 0.0, label: '五张卡牌从容聚拢合牌' },
+      { t: 2.4, label: '弹性推近点击「私信」' },
+      { t: 4.8, label: '图1抽离 · 图2柔和落牌' },
+      { t: 6.1, label: '完整无裁切输入关键词' },
+      { t: 8.6, label: '拉远收牌贴纸全景定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -12029,12 +12033,12 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       // 阶段 1 (0.0–1.5s)：五张卡牌从四周飞散聚拢 → 扇形微展开呼吸
       // 阶段 2 (2.2–4.3s)：推镜聚焦私信，牌堆微收集中注意力
       // 阶段 3 (4.42–5.15s)：图 1 向左上甩牌飞离，图 2 从右侧抽牌划弧落回牌顶
-      // 阶段 4 (6.3–8.0s)：镜头拉远，背景 3 张卡牌轻盈扇出再聚拢托住图 2
-      var gather = seg(t, 0.0, 1.05, E.outBack);
-      var focusTuck = seg(t, 2.20, 3.20, E.inOutCubic) * (1 - seg(t, 6.45, 7.35, E.outBack));
-      var dealOut = seg(t, 4.42, 4.98, E.inOutQuart);
-      var dealIn = seg(t, 4.56, 5.22, E.outBack);
-      var breath = Math.sin(t * 2.4) * 1.4;
+      // 阶段 4 (7.5–10.0s)：镜头平稳拉远，背景 3 张卡牌轻盈扇出再聚拢托住图 2
+      var gather = seg(t, 0.0, 1.15, E.outBack);
+      var focusTuck = seg(t, 2.30, 3.35, E.inOutCubic) * (1 - seg(t, 7.65, 8.75, E.outBack));
+      var dealOut = seg(t, 4.72, 5.62, E.inOutQuart);
+      var dealIn = seg(t, 4.86, 5.76, E.outBack);
+      var breath = Math.sin(t * 2.0) * 1.3;
 
       // 3 张装饰牌堆（飞散起点 -> 扇形聚拢位置）
       var startPos = [
@@ -12048,51 +12052,51 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         { x: -16, y: 14, rot: -4.2 },
       ];
       for (var i = 0; i < 3; i++) {
-        var gp = seg(t, i * 0.09, 0.95 + i * 0.11, E.outBack);
+        var gp = seg(t, i * 0.09, 1.05 + i * 0.11, E.outBack);
         var gCl = clamp(gp, 0, 1.08);
         var dx = lerp(startPos[i].x, fanPos[i].x * (1 - focusTuck * 0.72), gCl);
         var dy = lerp(startPos[i].y, fanPos[i].y * (1 - focusTuck * 0.72), gCl);
         var dr = lerp(startPos[i].rot, (fanPos[i].rot + (i === 1 ? breath : -breath * 0.7)) * (1 - focusTuck * 0.78), gCl);
         // 换牌瞬间牌堆轻微抖动呼应洗牌手感
-        var shuf = Math.sin(inv(t, 4.45, 5.10) * Math.PI) * (i === 1 ? 18 : -16);
-        r._dks[i].style.opacity = seg(t, i * 0.08, 0.35 + i * 0.08, E.outCubic).toFixed(3);
-        r._dks[i].style.transform = 'translate(' + (dx + shuf).toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + (dr + shuf * 0.25).toFixed(2) + 'deg) scale(' + lerp(0.72, 0.94, clamp(gp, 0, 1)).toFixed(4) + ')';
+        var shuf = Math.sin(inv(t, 4.75, 5.65) * Math.PI) * (i === 1 ? 16 : -14);
+        r._dks[i].style.opacity = seg(t, i * 0.08, 0.42 + i * 0.08, E.outCubic).toFixed(3);
+        r._dks[i].style.transform = 'translate(' + (dx + shuf).toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + (dr + shuf * 0.22).toFixed(2) + 'deg) scale(' + lerp(0.72, 0.94, clamp(gp, 0, 1)).toFixed(4) + ')';
       }
 
-      // 主卡 1：从右下飞入聚拢 → 4.42s 甩牌向左上飞离
-      var c1In = seg(t, 0.22, 1.15, E.outBack);
+      // 主卡 1：从右下飞入聚拢 → 4.72s 柔和抽牌向左上飞离
+      var c1In = seg(t, 0.22, 1.25, E.outBack);
       var c1x = lerp(260, 0, clamp(c1In, 0, 1.06)) - dealOut * 460;
       var c1y = lerp(-210, 0, clamp(c1In, 0, 1.06)) - dealOut * 160;
-      var c1r = lerp(22, 0, clamp(c1In, 0, 1.04)) - dealOut * 28;
-      var c1Op = seg(t, 0.18, 0.45, E.outCubic) * (1 - seg(t, 4.78, 5.05, E.inCubic));
-      r._c1.style.display = t <= 5.10 ? 'block' : 'none';
+      var c1r = lerp(22, 0, clamp(c1In, 0, 1.04)) - dealOut * 26;
+      var c1Op = seg(t, 0.18, 0.50, E.outCubic) * (1 - seg(t, 5.20, 5.62, E.inCubic));
+      r._c1.style.display = t <= 5.68 ? 'block' : 'none';
       r._c1.style.opacity = c1Op.toFixed(3);
       r._c1.style.transform = 'translate(' + c1x.toFixed(1) + 'px,' + c1y.toFixed(1) + 'px) rotate(' + c1r.toFixed(2) + 'deg) scale(' + lerp(0.78, 1.0, clamp(c1In, 0, 1.04)).toFixed(4) + ')';
 
-      // 主卡 2：前期藏于牌后，4.56s 划弧抽牌落到牌顶
-      var show2 = t >= 4.48;
+      // 主卡 2：前期藏于牌后，4.86s 划弧抽牌落到牌顶
+      var show2 = t >= 4.78;
       r._c2.style.display = show2 ? 'block' : 'none';
       if (show2) {
-        var dCl = clamp(dealIn, 0, 1.06);
-        var arcX = Math.sin(inv(t, 4.56, 5.18) * Math.PI) * 190;
+        var dCl = clamp(dealIn, 0, 1.05);
+        var arcX = Math.sin(inv(t, 4.86, 5.72) * Math.PI) * 180;
         var c2x = lerp(110, 0, dCl) + arcX;
-        var c2y = lerp(55, 0, dCl) - Math.sin(inv(t, 4.56, 5.18) * Math.PI) * 32;
-        var c2r = lerp(16, 0, dCl);
-        r._c2.style.zIndex = t >= 4.78 ? '20' : '10';
-        r._c2.style.opacity = seg(t, 4.50, 4.72, E.outCubic).toFixed(3);
+        var c2y = lerp(55, 0, dCl) - Math.sin(inv(t, 4.86, 5.72) * Math.PI) * 30;
+        var c2r = lerp(14, 0, dCl);
+        r._c2.style.zIndex = t >= 5.18 ? '20' : '10';
+        r._c2.style.opacity = seg(t, 4.80, 5.15, E.outCubic).toFixed(3);
         r._c2.style.transform = 'translate(' + c2x.toFixed(1) + 'px,' + c2y.toFixed(1) + 'px) rotate(' + c2r.toFixed(2) + 'deg) scale(' + lerp(0.84, 1.0, dCl).toFixed(4) + ')';
-        tickChatSequence(r, r._cfg, t, 5.20, 6.04, 6.24);
+        tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
       }
 
-      // 摄像机运镜：聚拢全景 → 推近私信 → 移到图2输入框 → 拉远收牌
-      var zDm = seg(t, 2.25, 3.40, E.inOutQuart);
-      var backMid = seg(t, 4.35, 4.82, E.inOutCubic);
-      var toIn = seg(t, 4.95, 5.42, E.inOutQuart);
-      var toWide = seg(t, 6.32, 7.36, E.inOutQuart);
+      // 摄像机运镜：聚拢全景 → 推近私信 → 安全缩放图2输入框 → 平稳拉远收牌
+      var zDm = seg(t, 2.35, 3.60, E.inOutQuart);
+      var backMid = seg(t, 4.60, 5.30, E.inOutCubic);
+      var toIn = seg(t, 5.40, 6.05, E.inOutQuart);
+      var toWide = seg(t, 7.55, 8.75, E.inOutQuart);
 
-      var z = lerp(1.0, 2.52, zDm);
+      var z = lerp(1.0, 2.40, zDm);
       z = lerp(z, 1.0, backMid);
-      z = lerp(z, 2.08, toIn);
+      z = lerp(z, 1.66, toIn);
       z = lerp(z, 1.0, toWide);
 
       var fx = lerp(W * 0.5, r._dmX, zDm * (1 - backMid));
@@ -12102,24 +12106,24 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       setMgCam(r._cam, (W * 0.5 - fx) * (z - 1), (H * 0.5 - fy) * (z - 1), z);
 
       // 图 1 私信点击交互
-      if (t <= 5.0) {
-        var dip = Math.sin(inv(t, 3.92, 4.24) * Math.PI);
-        r._dmHot.style.opacity = (seg(t, 2.80, 3.30, E.outCubic) * (1 - dealOut)).toFixed(3);
+      if (t <= 5.5) {
+        var dip = Math.sin(inv(t, 4.18, 4.54) * Math.PI);
+        r._dmHot.style.opacity = (seg(t, 2.95, 3.50, E.outCubic) * (1 - dealOut)).toFixed(3);
         r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
-        var cm = seg(t, 3.25, 3.86, E.outQuart);
-        r._cur.style.opacity = (seg(t, 3.15, 3.45, E.outCubic) * (1 - dealOut)).toFixed(3);
+        var cm = seg(t, 3.45, 4.12, E.outQuart);
+        r._cur.style.opacity = (seg(t, 3.35, 3.68, E.outCubic) * (1 - dealOut)).toFixed(3);
         r._cur.style.transform = 'translate3d(' + lerp(74, 0, cm).toFixed(1) + 'px,' + lerp(56, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-        var rp = inv(t, 4.00, 4.55);
+        var rp = inv(t, 4.26, 4.92);
         r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
         r._rip1.style.transform = 'scale(' + lerp(0.08, 1.10, E.outQuart(rp)).toFixed(3) + ')';
       }
 
       // 尾段双贴纸俏皮弹出
-      var stk1 = seg(t, 6.72, 7.30, E.outBack);
-      r._stk.style.opacity = seg(t, 6.70, 7.00, E.outCubic).toFixed(3);
+      var stk1 = seg(t, 8.25, 8.90, E.outBack);
+      r._stk.style.opacity = seg(t, 8.22, 8.58, E.outCubic).toFixed(3);
       r._stk.style.transform = 'rotate(' + lerp(-14, -4, clamp(stk1, 0, 1.06)).toFixed(1) + 'deg) scale(' + lerp(0.55, 1.0, clamp(stk1, 0, 1.08)).toFixed(3) + ')';
-      var stk2 = seg(t, 6.88, 7.45, E.outBack);
-      r._stk2.style.opacity = seg(t, 6.86, 7.15, E.outCubic).toFixed(3);
+      var stk2 = seg(t, 8.45, 9.05, E.outBack);
+      r._stk2.style.opacity = seg(t, 8.42, 8.75, E.outCubic).toFixed(3);
       r._stk2.style.transform = 'translateY(' + lerp(24, 0, clamp(stk2, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.75, 1.0, clamp(stk2, 0, 1.06)).toFixed(3) + ')';
     },
   };
@@ -12134,15 +12138,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: 'MG 扁平手机 · 弹性气泡导览',
     en: 'Flat MG Phone & Bubble Guide',
     tag: 'MG 扁平手机',
-    dur: 8.0,
-    rest: 6.95,
-    summary: '极简矢量扁平手机 MG 演示：顶部灵动岛实时切换状态，点击「私信」后机内画面以微信原生推屏动效左滑切入图 2，左右两侧同步弹入高对比导览对话气泡！',
-    refs: ['矢量扁平手机框', '灵动岛状态胶囊', '原生 App 推屏转场', '左右导览气泡'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '极简矢量扁平手机 MG 演示：顶部灵动岛实时切换状态，点击「私信」后机内画面以 0.95s 微信原生推屏动效优雅滑入图 2，完整键入关键词并弹出双侧导览气泡！',
+    refs: ['矢量扁平手机框', '灵动岛状态胶囊', '0.95s 原生推屏', '左右导览气泡'],
     beats: [
       { t: 0.0, label: '扁平手机弹性升起' },
-      { t: 2.2, label: '左侧气泡指引点私信' },
-      { t: 4.6, label: '机内左右原生推屏切图2' },
-      { t: 6.4, label: '双侧气泡汇总与回复完成' },
+      { t: 2.4, label: '左侧气泡指引点私信' },
+      { t: 4.8, label: '机内柔和原生推屏切图2' },
+      { t: 6.1, label: '完整输入关键词并回复' },
+      { t: 8.6, label: '双侧气泡汇总全景定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -12229,27 +12234,27 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     tick: function (r, t) {
       // 手机弹性升起
-      var rise = seg(t, 0.0, 0.92, E.outBack);
+      var rise = seg(t, 0.0, 1.05, E.outBack);
       r._phone.style.transform = 'translateY(' + lerp(110, 0, clamp(rise, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.86, 1.0, clamp(rise, 0, 1.04)).toFixed(4) + ')';
-      r._phone.style.opacity = seg(t, 0.0, 0.35, E.outCubic).toFixed(3);
+      r._phone.style.opacity = seg(t, 0.0, 0.42, E.outCubic).toFixed(3);
 
       // 灵动岛文案随流程动态切换
-      if (t < 4.7) r._itxt.textContent = accTagText(r._cfg);
-      else if (t < 6.45) r._itxt.textContent = '正在输入：' + r._cfg.keyword;
+      if (t < 5.20) r._itxt.textContent = accTagText(r._cfg);
+      else if (t < 7.60) r._itxt.textContent = '正在输入：' + r._cfg.keyword;
       else r._itxt.textContent = '✓ 已自动回复';
 
-      // 机内原生 App 左右推屏切换（4.55s – 5.05s）
-      var pushP = seg(t, 4.55, 5.05, E.inOutQuart);
+      // 机内原生 App 左右推屏切换（0.95s 柔和推进：4.75s – 5.70s）
+      var pushP = seg(t, 4.75, 5.70, E.inOutQuart);
       r._p1.style.transform = 'translateX(' + (-pushP * r._sw * 0.38).toFixed(1) + 'px)';
       r._p1.style.opacity = (1 - pushP * 0.6).toFixed(3);
       r._p2.style.transform = 'translateX(' + ((1 - pushP) * r._sw).toFixed(1) + 'px)';
 
-      // 摄影机三段平滑运镜：推近私信 → 移至底部输入框 → 拉远居中
-      var zDm = seg(t, 2.25, 3.40, E.inOutQuart);
-      var toIn = seg(t, 4.60, 5.20, E.inOutQuart);
-      var toWide = seg(t, 6.28, 7.36, E.inOutQuart);
-      var z = lerp(1.0, 2.15, zDm);
-      z = lerp(z, 2.12, toIn);
+      // 摄影机三段平滑运镜：推近私信 → 安全缩放至底部输入框 → 拉远居中
+      var zDm = seg(t, 2.35, 3.60, E.inOutQuart);
+      var toIn = seg(t, 4.85, 5.85, E.inOutQuart);
+      var toWide = seg(t, 7.55, 8.75, E.inOutQuart);
+      var z = lerp(1.0, 2.05, zDm);
+      z = lerp(z, 1.85, toIn);
       z = lerp(z, 1.0, toWide);
       var fx = lerp(W * 0.5, r._dmX, zDm);
       fx = lerp(fx, r._inX, toIn);
@@ -12260,27 +12265,27 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       setMgCam(r._cam, (W * 0.5 - fx) * (z - 1) * (1 - toWide), (H * 0.5 - fy) * (z - 1) * (1 - toWide), z);
 
       // 点击私信
-      var dip = Math.sin(inv(t, 4.00, 4.34) * Math.PI);
-      r._dmHot.style.opacity = (seg(t, 2.85, 3.35, E.outCubic) * (1 - pushP)).toFixed(3);
+      var dip = Math.sin(inv(t, 4.20, 4.56) * Math.PI);
+      r._dmHot.style.opacity = (seg(t, 2.95, 3.55, E.outCubic) * (1 - pushP)).toFixed(3);
       r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
-      var cm = seg(t, 3.30, 3.94, E.outQuart);
-      r._cur.style.opacity = (seg(t, 3.20, 3.50, E.outCubic) * (1 - pushP)).toFixed(3);
+      var cm = seg(t, 3.45, 4.14, E.outQuart);
+      r._cur.style.opacity = (seg(t, 3.35, 3.68, E.outCubic) * (1 - pushP)).toFixed(3);
       r._cur.style.transform = 'translate3d(' + lerp(64, 0, cm).toFixed(1) + 'px,' + lerp(48, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.22).toFixed(3) + ')';
-      var rp = inv(t, 4.08, 4.64);
+      var rp = inv(t, 4.28, 4.92);
       r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
       r._rip1.style.transform = 'scale(' + lerp(0.08, 1.0, E.outQuart(rp)).toFixed(3) + ')';
 
       // 打字与回复
-      tickChatSequence(r, r._cfg, t, 5.10, 6.02, 6.22);
+      tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
 
       // 左右两侧 MG 导览气泡（在全景段弹出，推近时优雅让位避免遮挡）
-      var blIn = seg(t, 0.85, 1.45, E.outBack);
-      var blHide = seg(t, 2.30, 2.80, E.inCubic) * (1 - seg(t, 6.75, 7.25, E.outCubic));
-      r._bl.style.opacity = (seg(t, 0.80, 1.15, E.outCubic) * (1 - blHide)).toFixed(3);
+      var blIn = seg(t, 0.95, 1.60, E.outBack);
+      var blHide = seg(t, 2.40, 2.95, E.inCubic) * (1 - seg(t, 8.15, 8.75, E.outCubic));
+      r._bl.style.opacity = (seg(t, 0.90, 1.25, E.outCubic) * (1 - blHide)).toFixed(3);
       r._bl.style.transform = 'translateX(' + lerp(-36, 0, clamp(blIn, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.84, 1.0, clamp(blIn, 0, 1.06)).toFixed(3) + ')';
 
-      var brIn = seg(t, 6.65, 7.30, E.outBack);
-      r._br.style.opacity = seg(t, 6.62, 6.95, E.outCubic).toFixed(3);
+      var brIn = seg(t, 8.15, 8.85, E.outBack);
+      r._br.style.opacity = seg(t, 8.12, 8.48, E.outCubic).toFixed(3);
       r._br.style.transform = 'translateX(' + lerp(36, 0, clamp(brIn, 0, 1.06)).toFixed(1) + 'px) scale(' + lerp(0.84, 1.0, clamp(brIn, 0, 1.06)).toFixed(3) + ')';
     },
   };
@@ -12295,15 +12300,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: 'MG 阶梯波浪 · 极简步骤卡',
     en: 'Staggered 4-Bar Editorial MG',
     tag: 'MG 阶梯波浪',
-    dur: 8.0,
-    rest: 7.35,
-    summary: '清爽去噪扁平 MG：杂志暖色调四柱阶梯波浪开合转场，底部采用克制耐看的极简白底步骤胶囊与细线导轨（告别花哨霓虹进度条），尾段轻盈刻度绽放定格！',
-    refs: ['杂志四柱波浪切镜', '极简白底步骤胶囊', 'MG 旋转十字装饰', '轻盈刻度定格'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '清爽去噪扁平 MG：杂志暖色调四柱阶梯波浪 1.1s 柔和开合转场，底部配备极简白底步骤胶囊与细线导轨，完整无裁切输入回复关键词后轻盈刻度绽放定格！',
+    refs: ['杂志四柱柔和波浪', '极简白底步骤胶囊', '防裁切关键词输入', '轻盈刻度定格'],
     beats: [
       { t: 0.0, label: '四色阶梯波浪揭幕主页' },
-      { t: 2.3, label: '聚焦私信按键弹性点击' },
-      { t: 4.6, label: '四柱色块波浪切入图2' },
-      { t: 6.4, label: '拉出全图与步骤胶囊定格' },
+      { t: 2.4, label: '聚焦私信按键弹性点击' },
+      { t: 4.8, label: '1.1s 四柱波浪丝滑切图2' },
+      { t: 6.1, label: '完整输入关键词并回复' },
+      { t: 8.6, label: '拉出全图与步骤定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -12404,10 +12410,10 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       }
 
       // 极简实体白底胶囊步骤条（当前步纯白高亮，已完成显示清爽小勾，未开始低饱和灰）
-      var curStep = t < 2.25 ? 0 : (t < 4.85 ? 1 : 2);
-      var allDone = t >= 6.55;
-      r._l1.style.width = (seg(t, 1.9, 2.5, E.outCubic) * 100).toFixed(0) + '%';
-      r._l2.style.width = (seg(t, 4.5, 5.1, E.outCubic) * 100).toFixed(0) + '%';
+      var curStep = t < 2.35 ? 0 : (t < 5.20 ? 1 : 2);
+      var allDone = t >= 7.80;
+      r._l1.style.width = (seg(t, 2.0, 2.65, E.outCubic) * 100).toFixed(0) + '%';
+      r._l2.style.width = (seg(t, 4.80, 5.55, E.outCubic) * 100).toFixed(0) + '%';
       var isDkStep = !!(ctx && ctx.palette && ctx.palette.dark);
       for (var si = 0; si < 3; si++) {
         var st = r._sts[si], dt = r._dots[si];
@@ -12440,50 +12446,50 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
         }
       }
 
-      // 四柱色块波浪：0.0–0.85s 揭幕向上退场；4.48–5.22s 波浪落下再向上切入图 2
+      // 四柱色块波浪：0.0–1.05s 揭幕向上退场；4.70–5.80s 柔和波浪落下再向上切入图 2
       for (var i = 0; i < 4; i++) {
         var barY = -640;
-        if (t < 1.15) {
-          var introP = seg(t, 0.05 + i * 0.08, 0.62 + i * 0.08, E.inOutQuart);
+        if (t < 1.25) {
+          var introP = seg(t, 0.05 + i * 0.09, 0.72 + i * 0.09, E.inOutQuart);
           barY = lerp(0, -640, introP);
-        } else if (t >= 4.44 && t <= 5.36) {
-          var dropP = seg(t, 4.46 + i * 0.05, 4.78 + i * 0.05, E.inOutQuart);
-          var liftP = seg(t, 4.86 + i * 0.05, 5.18 + i * 0.05, E.inOutQuart);
-          barY = t < 4.84 + i * 0.05 ? lerp(640, 0, dropP) : lerp(0, -640, liftP);
+        } else if (t >= 4.68 && t <= 5.95) {
+          var dropP = seg(t, 4.70 + i * 0.06, 5.18 + i * 0.06, E.inOutQuart);
+          var liftP = seg(t, 5.26 + i * 0.06, 5.74 + i * 0.06, E.inOutQuart);
+          barY = t < 5.22 + i * 0.06 ? lerp(640, 0, dropP) : lerp(0, -640, liftP);
         }
         r._bars[i].style.transform = 'translateY(' + barY.toFixed(1) + 'px)';
       }
 
-      var show1 = t < 4.86;
+      var show1 = t < 5.26;
       r._cam1.style.display = show1 ? 'block' : 'none';
       if (show1) {
-        var pop1 = seg(t, 0.28, 0.96, E.outBack);
+        var pop1 = seg(t, 0.30, 1.08, E.outBack);
         r._c1.style.transform = 'scale(' + lerp(0.84, 1.0, clamp(pop1, 0, 1.05)).toFixed(4) + ')';
-        var dolly = seg(t, 2.25, 3.45, E.inOutQuart);
-        var z1 = lerp(1.0, 2.58, dolly);
+        var dolly = seg(t, 2.35, 3.65, E.inOutQuart);
+        var z1 = lerp(1.0, 2.45, dolly);
         setMgCam(r._cam1, (W * 0.5 - r._dmX) * (z1 - 1) * dolly, (H * 0.5 - r._dmY) * (z1 - 1) * dolly, z1);
 
-        var dip = Math.sin(inv(t, 4.02, 4.35) * Math.PI);
-        r._dmHot.style.opacity = seg(t, 2.85, 3.35, E.outCubic).toFixed(3);
+        var dip = Math.sin(inv(t, 4.22, 4.58) * Math.PI);
+        r._dmHot.style.opacity = seg(t, 2.95, 3.55, E.outCubic).toFixed(3);
         r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
-        var cm = seg(t, 3.30, 3.96, E.outQuart);
-        r._cur.style.opacity = seg(t, 3.20, 3.52, E.outCubic).toFixed(3);
+        var cm = seg(t, 3.48, 4.18, E.outQuart);
+        r._cur.style.opacity = seg(t, 3.38, 3.72, E.outCubic).toFixed(3);
         r._cur.style.transform = 'translate3d(' + lerp(72, 0, cm).toFixed(1) + 'px,' + lerp(56, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-        var rp = inv(t, 4.10, 4.66);
+        var rp = inv(t, 4.30, 4.96);
         r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.95).toFixed(3);
         r._rip1.style.transform = 'scale(' + lerp(0.08, 1.08, E.outQuart(rp)).toFixed(3) + ')';
       }
 
-      var show2 = t >= 4.84;
+      var show2 = t >= 5.22;
       r._cam2.style.display = show2 ? 'block' : 'none';
       if (show2) {
-        var pull = seg(t, 6.26, 7.34, E.inOutQuart);
-        var z2 = lerp(2.10, 1.0, pull);
-        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull), z2);
-        tickChatSequence(r, r._cfg, t, 5.12, 6.00, 6.20);
+        var pull = seg(t, 7.55, 8.75, E.inOutQuart);
+        var z2 = lerp(1.66, 1.0, pull);
+        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.52 - r._inY) * (z2 - 1) * (1 - pull), z2);
+        tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
 
-        // 尾段 MG 礼花放射刻度（6.95s – 7.85s）
-        var sp = inv(t, 6.95, 7.75);
+        // 尾段 MG 礼花放射刻度（8.45s – 9.55s）
+        var sp = inv(t, 8.45, 9.55);
         var spOp = Math.sin(sp * Math.PI);
         for (var s = 0; s < r._spks.length; s++) {
           var ang = s * 45;
@@ -12507,15 +12513,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '拍立得相纸 · 撕拉翻拍导览',
     en: 'Polaroid Print Desk Guide',
     tag: '拍立得相纸',
-    dur: 8.0,
-    rest: 6.85,
-    summary: '实体拍立得相纸美学：图 1 贴着半透明和纸胶带落于桌面并推镜点击「私信」，随即轻滑至左侧留白，第二张拍立得相纸（图 2）优雅滑入完成打字发送，尾段盖下「✓ 秒回」实体印章。',
-    refs: ['拍立得白边相纸', '和纸胶带贴纸', '双相纸桌面留痕', '实体印章定格'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '实体拍立得相纸美学：图 1 贴着半透明和纸胶带从容落桌并推镜点击「私信」，随后 1.0s 优雅滑至左侧，相纸 2 平稳滑入完整输入关键词，尾段盖下「✓ 秒回」实体印章。',
+    refs: ['拍立得白边相纸', '和纸胶带贴纸', '1.0s 柔和翻拍切换', '实体印章定格'],
     beats: [
       { t: 0.0, label: '相纸 1 贴纸落桌' },
-      { t: 2.2, label: '推镜点击「私信」' },
-      { t: 4.5, label: '相纸 2 滑入翻拍' },
-      { t: 6.4, label: '盖章定格与自动回复' },
+      { t: 2.4, label: '推镜点击「私信」' },
+      { t: 4.8, label: '1.0s 柔和翻拍切图2' },
+      { t: 6.1, label: '完整输入回复关键词' },
+      { t: 8.6, label: '盖章定格与自动回复' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -12584,48 +12591,48 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._inY = p2Top + img2H * ipt.ny;
     },
     tick: function (r, t) {
-      var drop1 = seg(t, 0.0, 0.92, E.outBack);
-      var swap = seg(t, 4.42, 5.18, E.inOutQuart);
-      var pull = seg(t, 6.28, 7.28, E.inOutQuart);
+      var drop1 = seg(t, 0.0, 1.05, E.outBack);
+      var swap = seg(t, 4.72, 5.72, E.inOutQuart);
+      var pull = seg(t, 7.55, 8.75, E.inOutQuart);
 
       var p1X = lerp(0, -255, swap);
       var p1Y = lerp(-120, 0, clamp(drop1, 0, 1.05)) + lerp(0, 18, swap);
       var p1Rot = lerp(-10, -3.2, clamp(drop1, 0, 1)) + lerp(0, -7.5, swap);
       var p1Sc = lerp(1.12, 1.0, clamp(drop1, 0, 1)) * lerp(1.0, 0.80, swap);
-      r._p1.style.opacity = (seg(t, 0.0, 0.35, E.outCubic) * lerp(1, 0.72, swap)).toFixed(3);
+      r._p1.style.opacity = (seg(t, 0.0, 0.42, E.outCubic) * lerp(1, 0.72, swap)).toFixed(3);
       r._p1.style.transform = 'translate3d(' + p1X.toFixed(1) + 'px,' + p1Y.toFixed(1) + 'px,0) rotate(' + p1Rot.toFixed(2) + 'deg) scale(' + p1Sc.toFixed(4) + ')';
 
-      var p2In = seg(t, 4.52, 5.26, E.outBack);
+      var p2In = seg(t, 4.82, 5.82, E.outQuart);
       var p2X = lerp(340, 0, clamp(p2In, 0, 1.04)) + lerp(0, 82, pull);
       var p2Y = lerp(42, 0, clamp(p2In, 0, 1.04));
       var p2Rot = lerp(9, 1.8, clamp(p2In, 0, 1)) * (1 - pull * 0.45);
-      r._p2.style.opacity = seg(t, 4.50, 4.82, E.outCubic).toFixed(3);
+      r._p2.style.opacity = seg(t, 4.80, 5.20, E.outCubic).toFixed(3);
       r._p2.style.transform = 'translate3d(' + p2X.toFixed(1) + 'px,' + p2Y.toFixed(1) + 'px,0) rotate(' + p2Rot.toFixed(2) + 'deg)';
 
-      if (t < 4.58) {
-        var dolly1 = seg(t, 2.15, 3.35, E.inOutQuart) * (1 - seg(t, 4.25, 4.58, E.inCubic));
-        var z1 = lerp(1.0, 2.38, dolly1);
+      if (t < 4.95) {
+        var dolly1 = seg(t, 2.30, 3.55, E.inOutQuart) * (1 - seg(t, 4.50, 4.95, E.inOutCubic));
+        var z1 = lerp(1.0, 2.30, dolly1);
         setMgCam(r._cam, (W * 0.5 - r._dmX) * (z1 - 1) * dolly1, (H * 0.5 - r._dmY) * (z1 - 1) * dolly1, z1);
       } else {
-        var zIn2 = seg(t, 4.78, 5.22, E.outQuart) * (1 - pull);
-        var z2 = lerp(1.0, 2.02, zIn2);
-        setMgCam(r._cam, (W * 0.5 - r._inX) * (z2 - 1) * zIn2, (H * 0.5 - r._inY) * (z2 - 1) * zIn2, z2);
+        var zIn2 = seg(t, 5.35, 5.95, E.inOutCubic) * (1 - pull);
+        var z2 = lerp(1.0, 1.68, zIn2);
+        setMgCam(r._cam, (W * 0.5 - r._inX) * (z2 - 1) * zIn2, (H * 0.52 - r._inY) * (z2 - 1) * zIn2, z2);
       }
 
-      var dip = Math.sin(inv(t, 3.92, 4.28) * Math.PI);
-      r._dmHot.style.opacity = (seg(t, 2.75, 3.25, E.outCubic) * (1 - swap)).toFixed(3);
+      var dip = Math.sin(inv(t, 4.18, 4.54) * Math.PI);
+      r._dmHot.style.opacity = (seg(t, 2.90, 3.45, E.outCubic) * (1 - swap)).toFixed(3);
       r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
-      var cm = seg(t, 3.22, 3.88, E.outQuart);
-      r._cur.style.opacity = (seg(t, 3.12, 3.45, E.outCubic) * (1 - swap)).toFixed(3);
+      var cm = seg(t, 3.42, 4.12, E.outQuart);
+      r._cur.style.opacity = (seg(t, 3.32, 3.68, E.outCubic) * (1 - swap)).toFixed(3);
       r._cur.style.transform = 'translate3d(' + lerp(66, 0, cm).toFixed(1) + 'px,' + lerp(48, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-      var rp = inv(t, 4.02, 4.55);
+      var rp = inv(t, 4.26, 4.86);
       r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.92).toFixed(3);
       r._rip1.style.transform = 'scale(' + lerp(0.08, 1.08, E.outQuart(rp)).toFixed(3) + ')';
 
-      tickChatSequence(r, r._cfg, t, 5.18, 6.02, 6.22);
+      tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
 
-      var stP = seg(t, 6.88, 7.28, E.outBack);
-      r._stamp.style.opacity = seg(t, 6.86, 7.06, E.outCubic).toFixed(3);
+      var stP = seg(t, 8.45, 8.95, E.outBack);
+      r._stamp.style.opacity = seg(t, 8.42, 8.70, E.outCubic).toFixed(3);
       r._stamp.style.transform = 'rotate(-10deg) scale(' + lerp(1.9, 1.0, clamp(stP, 0, 1.05)).toFixed(3) + ')';
     },
   };
@@ -12640,21 +12647,22 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '灵动抽屉 · 上下联动滑窗',
     en: 'Apple Sheet Drawer Flow',
     tag: '灵动抽屉',
-    dur: 8.0,
-    rest: 6.75,
-    summary: 'Apple 极简交互风：顶部灵动胶囊横向伸展并向下拉出图 1 主页，点击「私信」后底部 iOS 抽屉丝滑弹升覆盖切入图 2 打字自动回复，右侧极简竖排圆点实时指示当前进度。',
-    refs: ['Apple 灵动胶囊', 'iOS 抽屉上拉转场', '极简进度点', '丝滑弹性缓动'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: 'Apple 极简交互风：顶部灵动胶囊展开图 1 主页，点击「私信」后底部 iOS 抽屉 0.95s 丝滑上拉切入图 2 完整无裁切键入关键词并自动回复，右侧竖排圆点实时指示进度。',
+    refs: ['Apple 灵动胶囊', '0.95s 抽屉上拉转场', '防裁切完整输入', '丝滑弹性缓动'],
     beats: [
       { t: 0.0, label: '顶栏胶囊向下展开' },
-      { t: 2.3, label: '聚焦「私信」点击' },
-      { t: 4.5, label: '底部抽屉上滑切图2' },
-      { t: 6.3, label: '自动回复完成定格' },
+      { t: 2.4, label: '聚焦「私信」点击' },
+      { t: 4.8, label: '底部抽屉柔滑上拉切图2' },
+      { t: 6.1, label: '完整无裁切输入关键词' },
+      { t: 8.6, label: '自动回复全景定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
       var f1 = fitBox(cfg.img1W, cfg.img1H, 344, 444);
-      var f2 = fitBox(cfg.img2W, cfg.img2H, 434, 444);
-      var vw = Math.max(f1.w, f2.w) + 32, vh = 486;
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 422, 442);
+      var vw = Math.max(f1.w, f2.w) + 44, vh = 486;
       var vl = Math.round((W - vw) / 2), vt = 66;
       var l1 = Math.round((vw - f1.w) / 2), t1 = Math.round((vh - f1.h) / 2);
       var l2 = Math.round((vw - f2.w) / 2), t2 = Math.round((vh - f2.h) / 2);
@@ -12721,34 +12729,34 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     },
     tick: function (r, t, ctx) {
       var acc = (ctx && ctx.palette && ctx.palette.accent) || '#2563EB';
-      var openP = seg(t, 0.05, 0.85, E.outQuint);
-      r._frame.style.opacity = seg(t, 0.02, 0.35, E.outCubic).toFixed(3);
+      var openP = seg(t, 0.05, 1.00, E.outQuint);
+      r._frame.style.opacity = seg(t, 0.02, 0.42, E.outCubic).toFixed(3);
       r._frame.style.transform = 'translateY(' + lerp(-24, 0, openP).toFixed(1) + 'px) scale(' + lerp(0.92, 1.0, openP).toFixed(4) + ')';
 
-      var dolly1 = seg(t, 2.18, 3.38, E.inOutQuart);
-      var z1 = lerp(1.0, 2.48, dolly1);
+      var dolly1 = seg(t, 2.30, 3.60, E.inOutQuart);
+      var z1 = lerp(1.0, 2.20, dolly1);
       setMgCam(r._cam1, (r._vw * 0.5 - r._dmX) * (z1 - 1) * dolly1, (r._vh * 0.5 - r._dmY) * (z1 - 1) * dolly1, z1);
 
-      var dip = Math.sin(inv(t, 3.96, 4.30) * Math.PI);
-      r._dmHot.style.opacity = seg(t, 2.75, 3.25, E.outCubic).toFixed(3);
+      var dip = Math.sin(inv(t, 4.20, 4.56) * Math.PI);
+      r._dmHot.style.opacity = seg(t, 2.90, 3.45, E.outCubic).toFixed(3);
       r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
-      var cm = seg(t, 3.25, 3.92, E.outQuart);
-      r._cur.style.opacity = seg(t, 3.15, 3.48, E.outCubic).toFixed(3);
+      var cm = seg(t, 3.45, 4.14, E.outQuart);
+      r._cur.style.opacity = seg(t, 3.35, 3.70, E.outCubic).toFixed(3);
       r._cur.style.transform = 'translate3d(' + lerp(68, 0, cm).toFixed(1) + 'px,' + lerp(50, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-      var rp = inv(t, 4.06, 4.62);
+      var rp = inv(t, 4.28, 4.92);
       r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.94).toFixed(3);
       r._rip1.style.transform = 'scale(' + lerp(0.08, 1.08, E.outQuart(rp)).toFixed(3) + ')';
 
-      var shP = seg(t, 4.46, 5.18, E.outQuint);
+      var shP = seg(t, 4.75, 5.70, E.inOutQuart);
       r._sheet.style.transform = 'translateY(' + lerp(104, 0, shP).toFixed(2) + '%)';
 
-      var pull = seg(t, 6.26, 7.28, E.inOutQuart);
-      var zIn2 = seg(t, 4.95, 5.32, E.outQuart) * (1 - pull);
-      var z2 = lerp(1.0, 1.24, zIn2);
-      setMgCam(r._cam2, (r._vw * 0.5 - r._inX) * (z2 - 1) * zIn2, (r._vh * 0.62 - r._inY) * (z2 - 1) * zIn2, z2);
-      tickChatSequence(r, r._cfg, t, 5.14, 6.02, 6.22);
+      var pull = seg(t, 7.55, 8.65, E.inOutQuart);
+      var zIn2 = seg(t, 5.45, 5.95, E.inOutCubic) * (1 - pull);
+      var z2 = lerp(1.0, 1.05, zIn2);
+      setMgCam(r._cam2, (r._vw * 0.5 - r._inX) * (z2 - 1) * zIn2, (r._vh * 0.58 - r._inY) * (z2 - 1) * zIn2, z2);
+      tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
 
-      var step = t < 2.2 ? 0 : (t < 4.6 ? 1 : 2);
+      var step = t < 2.3 ? 0 : (t < 5.2 ? 1 : 2);
       for (var i = 0; i < 3; i++) {
         r._dots[i].style.height = (i === step ? 28 : 9) + 'px';
         r._dots[i].style.background = i <= step ? acc : 'rgba(148,163,184,.36)';
@@ -12766,15 +12774,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '阶梯叠窗 · 3D 卡片穿行',
     en: '3D Depth Deck Switch',
     tag: '3D 叠窗穿行',
-    dur: 8.0,
-    rest: 6.85,
-    summary: '纵深阶梯双卡构图：图 1 居前清晰呈现、图 2 隐约透视叠于后方，点击「私信」后前卡丝滑旋转退入后景，后卡向前穿行对焦完成键入关键词与自动回复，收尾双卡优雅对角定格。',
-    refs: ['3D 纵深叠卡', '前后换位穿行', '极光景深层次', '对角双卡收尾'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '纵深阶梯双卡构图：图 1 居前清晰呈现、图 2 透视叠于后方，点击「私信」后前卡 1.05s 优雅退入后景、后卡平稳前移对焦完整键入关键词，收尾双卡对角定格。',
+    refs: ['3D 纵深叠卡', '1.05s 优雅换位穿行', '防裁切关键词输入', '对角双卡收尾'],
     beats: [
       { t: 0.0, label: '双卡纵深阶梯入场' },
-      { t: 2.2, label: '前卡推镜点击私信' },
-      { t: 4.5, label: '前后卡 3D 换位穿行' },
-      { t: 6.4, label: '双卡对角优雅定格' },
+      { t: 2.4, label: '前卡推镜点击私信' },
+      { t: 4.8, label: '前后卡 3D 从容换位' },
+      { t: 6.1, label: '完整输入回复关键词' },
+      { t: 8.6, label: '双卡对角优雅定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -12817,9 +12826,9 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
-      var intro = seg(t, 0.0, 0.95, E.outQuint);
-      var swap = seg(t, 4.42, 5.20, E.inOutQuart);
-      var pull = seg(t, 6.26, 7.28, E.inOutQuart);
+      var intro = seg(t, 0.0, 1.10, E.outQuint);
+      var swap = seg(t, 4.72, 5.78, E.inOutQuart);
+      var pull = seg(t, 7.55, 8.75, E.inOutQuart);
 
       var arc = Math.sin(swap * Math.PI);
       r._c1.style.zIndex = swap < 0.5 ? '16' : '8';
@@ -12828,36 +12837,36 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       var c1x = lerp(-40, 0, intro) + lerp(0, -210, swap) - arc * 95;
       var c1z = lerp(-60, 0, intro) + lerp(0, -140, swap);
       var c1ry = lerp(14, 0, intro) + lerp(0, 18, swap);
-      r._c1.style.opacity = (seg(t, 0.0, 0.4, E.outCubic) * lerp(1, 0.58, swap)).toFixed(3);
+      r._c1.style.opacity = (seg(t, 0.0, 0.48, E.outCubic) * lerp(1, 0.58, swap)).toFixed(3);
       r._c1.style.transform = 'translate3d(' + c1x.toFixed(1) + 'px,0,' + c1z.toFixed(1) + 'px) rotateY(' + c1ry.toFixed(2) + 'deg) scale(' + lerp(1.0, 0.84, swap).toFixed(4) + ')';
 
       var c2x = lerp(220, 150, intro) * (1 - swap) + arc * 90 + lerp(0, 52, pull);
       var c2z = lerp(-150, -110, intro) * (1 - swap);
       var c2ry = lerp(-18, -14, intro) * (1 - swap) + lerp(0, -4, pull);
-      r._c2.style.opacity = (seg(t, 0.25, 0.75, E.outCubic) * lerp(0.54, 1.0, swap)).toFixed(3);
+      r._c2.style.opacity = (seg(t, 0.30, 0.85, E.outCubic) * lerp(0.54, 1.0, swap)).toFixed(3);
       r._c2.style.transform = 'translate3d(' + c2x.toFixed(1) + 'px,0,' + c2z.toFixed(1) + 'px) rotateY(' + c2ry.toFixed(2) + 'deg) scale(' + lerp(0.84, 1.0, swap).toFixed(4) + ')';
 
-      if (t < 4.55) {
-        var d1 = seg(t, 2.15, 3.35, E.inOutQuart) * (1 - seg(t, 4.25, 4.55, E.inCubic));
-        var z1 = lerp(1.0, 2.42, d1);
+      if (t < 4.92) {
+        var d1 = seg(t, 2.30, 3.55, E.inOutQuart) * (1 - seg(t, 4.48, 4.92, E.inOutCubic));
+        var z1 = lerp(1.0, 2.35, d1);
         setMgCam(r._cam, (W * 0.5 - r._dmX) * (z1 - 1) * d1, (H * 0.5 - r._dmY) * (z1 - 1) * d1, z1);
       } else {
-        var zIn2 = seg(t, 4.92, 5.30, E.outQuart) * (1 - pull);
-        var z2 = lerp(1.0, 2.02, zIn2);
-        setMgCam(r._cam, (W * 0.5 - r._inX) * (z2 - 1) * zIn2, (H * 0.5 - r._inY) * (z2 - 1) * zIn2, z2);
+        var zIn2 = seg(t, 5.42, 6.00, E.inOutCubic) * (1 - pull);
+        var z2 = lerp(1.0, 1.66, zIn2);
+        setMgCam(r._cam, (W * 0.5 - r._inX) * (z2 - 1) * zIn2, (H * 0.52 - r._inY) * (z2 - 1) * zIn2, z2);
       }
 
-      var dip = Math.sin(inv(t, 3.92, 4.26) * Math.PI);
-      r._dmHot.style.opacity = (seg(t, 2.75, 3.25, E.outCubic) * (1 - swap)).toFixed(3);
+      var dip = Math.sin(inv(t, 4.18, 4.54) * Math.PI);
+      r._dmHot.style.opacity = (seg(t, 2.90, 3.45, E.outCubic) * (1 - swap)).toFixed(3);
       r._dmHot.style.transform = 'scale(' + (1 - dip * 0.08).toFixed(4) + ')';
-      var cm = seg(t, 3.22, 3.88, E.outQuart);
-      r._cur.style.opacity = (seg(t, 3.12, 3.45, E.outCubic) * (1 - swap)).toFixed(3);
+      var cm = seg(t, 3.42, 4.12, E.outQuart);
+      r._cur.style.opacity = (seg(t, 3.32, 3.68, E.outCubic) * (1 - swap)).toFixed(3);
       r._cur.style.transform = 'translate3d(' + lerp(66, 0, cm).toFixed(1) + 'px,' + lerp(48, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-      var rp = inv(t, 4.02, 4.55);
+      var rp = inv(t, 4.26, 4.86);
       r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.92).toFixed(3);
       r._rip1.style.transform = 'scale(' + lerp(0.08, 1.08, E.outQuart(rp)).toFixed(3) + ')';
 
-      tickChatSequence(r, r._cfg, t, 5.16, 6.02, 6.22);
+      tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
     },
   };
 
@@ -12871,20 +12880,21 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '漫画分镜 · 波普格栅切镜',
     en: 'Graphic Comic 2-Panel Pop',
     tag: '漫画分镜',
-    dur: 8.0,
-    rest: 6.75,
-    summary: '波普漫画双格分镜排版：粗黑描边 + 实心撞色硬阴影，左格弹入图 1 并亮出气泡指引点击「私信」，点击瞬间右侧第二格炸裂展开，现场打字发送并弹出醒目关键词贴纸！',
-    refs: ['漫画双格分镜', '硬阴影粗描边', '波普对话框指引', '高对比视觉冲击'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '波普漫画双格分镜排版：粗黑描边 + 实心撞色硬阴影，左格弹入图 1 点击「私信」，右侧第二格柔滑展开并零裁切完整键入关键词发送，尾段弹出醒目贴纸！',
+    refs: ['漫画双格分镜', '硬阴影粗描边', '防裁切完整输入', '波普视觉冲击'],
     beats: [
-      { t: 0.0, label: '左格 01 弹入主页' },
-      { t: 2.0, label: '漫画气泡指引私信' },
-      { t: 4.3, label: '右格 02 炸裂展开发送' },
-      { t: 6.4, label: '双格分镜完整定格' },
+      { t: 0.0, label: '左格 01 从容弹入主页' },
+      { t: 2.3, label: '左格推近点击「私信」' },
+      { t: 4.8, label: '右格 02 柔和展开对话' },
+      { t: 6.1, label: '完整无裁切输入关键词' },
+      { t: 8.6, label: '双格分镜与贴纸定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
       var f1 = fitBox(cfg.img1W, cfg.img1H, 344, 444);
-      var f2 = fitBox(cfg.img2W, cfg.img2H, 428, 444);
+      var f2 = fitBox(cfg.img2W, cfg.img2H, 416, 440);
       var p1W = 392, p1H = 486, p2W = 468, p2H = 486;
       var l1 = Math.round((p1W - f1.w) / 2), t1 = Math.round((p1H - f1.h) / 2);
       var l2 = Math.round((p2W - f2.w) / 2), t2 = Math.round((p2H - f2.h) / 2);
@@ -12939,36 +12949,36 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
-      var p1In = seg(t, 0.04, 0.68, E.outBack);
-      r._g1.style.opacity = seg(t, 0.02, 0.25, E.outCubic).toFixed(3);
+      var p1In = seg(t, 0.04, 0.88, E.outBack);
+      r._g1.style.opacity = seg(t, 0.02, 0.35, E.outCubic).toFixed(3);
       r._g1.style.transform = 'translateX(' + lerp(-60, 0, clamp(p1In, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.88, 1.0, clamp(p1In, 0, 1.04)).toFixed(4) + ')';
 
-      var d1 = seg(t, 1.85, 2.95, E.inOutQuart) * (1 - seg(t, 4.15, 4.75, E.outCubic));
-      var z1 = lerp(1.0, 2.22, d1);
+      var d1 = seg(t, 2.20, 3.45, E.inOutQuart) * (1 - seg(t, 4.70, 5.55, E.inOutCubic));
+      var z1 = lerp(1.0, 2.05, d1);
       setMgCam(r._cam1, (196 - r._dmX) * (z1 - 1) * d1, (243 - r._dmY) * (z1 - 1) * d1, z1);
 
-      var dip = Math.sin(inv(t, 3.65, 3.98) * Math.PI);
-      r._dmHot.style.opacity = seg(t, 2.45, 2.95, E.outCubic).toFixed(3);
+      var dip = Math.sin(inv(t, 4.15, 4.52) * Math.PI);
+      r._dmHot.style.opacity = seg(t, 2.85, 3.40, E.outCubic).toFixed(3);
       r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
-      var cm = seg(t, 2.95, 3.58, E.outQuart);
-      r._cur.style.opacity = seg(t, 2.85, 3.18, E.outCubic).toFixed(3);
+      var cm = seg(t, 3.40, 4.08, E.outQuart);
+      r._cur.style.opacity = seg(t, 3.30, 3.65, E.outCubic).toFixed(3);
       r._cur.style.transform = 'translate3d(' + lerp(64, 0, cm).toFixed(1) + 'px,' + lerp(44, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-      var rp = inv(t, 3.74, 4.30);
+      var rp = inv(t, 4.24, 4.88);
       r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.94).toFixed(3);
       r._rip1.style.transform = 'scale(' + lerp(0.08, 1.08, E.outQuart(rp)).toFixed(3) + ')';
 
-      var p2In = seg(t, 4.12, 4.76, E.outBack);
-      r._g2.style.opacity = seg(t, 4.10, 4.34, E.outCubic).toFixed(3);
-      r._g2.style.transform = 'translateX(' + lerp(70, 0, clamp(p2In, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.86, 1.0, clamp(p2In, 0, 1.04)).toFixed(4) + ')';
+      var p2In = seg(t, 4.72, 5.66, E.outQuart);
+      r._g2.style.opacity = seg(t, 4.70, 5.08, E.outCubic).toFixed(3);
+      r._g2.style.transform = 'translateX(' + lerp(64, 0, clamp(p2In, 0, 1.04)).toFixed(1) + 'px) scale(' + lerp(0.88, 1.0, clamp(p2In, 0, 1.04)).toFixed(4) + ')';
 
-      var pull = seg(t, 6.18, 7.15, E.inOutQuart);
-      var zIn2 = seg(t, 4.60, 5.00, E.outQuart) * (1 - pull);
-      var z2 = lerp(1.0, 1.18, zIn2);
-      setMgCam(r._cam2, (234 - r._inX) * (z2 - 1) * zIn2, (320 - r._inY) * (z2 - 1) * zIn2, z2);
-      tickChatSequence(r, r._cfg, t, 4.86, 5.82, 6.02);
+      var pull = seg(t, 7.55, 8.65, E.inOutQuart);
+      var zIn2 = seg(t, 5.45, 5.95, E.inOutCubic) * (1 - pull);
+      var z2 = lerp(1.0, 1.05, zIn2);
+      setMgCam(r._cam2, (234 - r._inX) * (z2 - 1) * zIn2, (295 - r._inY) * (z2 - 1) * zIn2, z2);
+      tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
 
-      var bIn = seg(t, 6.65, 7.12, E.outBack);
-      r._badge.style.opacity = seg(t, 6.62, 6.90, E.outCubic).toFixed(3);
+      var bIn = seg(t, 8.35, 8.95, E.outBack);
+      r._badge.style.opacity = seg(t, 8.32, 8.68, E.outCubic).toFixed(3);
       r._badge.style.transform = 'rotate(-2deg) scale(' + lerp(0.65, 1.0, clamp(bIn, 0, 1.05)).toFixed(3) + ')';
     },
   };
@@ -12983,15 +12993,16 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     name: '丝带海报 · 动感弹幕片尾',
     en: 'Kinetic Marquee Ribbon Outro',
     tag: '丝带弹幕',
-    dur: 8.0,
-    rest: 6.75,
-    summary: '爆款短视频片尾海报风：背景缓慢斜向滚动关键词丝带弹幕，前景悬浮圆角视窗流畅完成点击私信 → 横向丝带扫屏切入图 2 打字，尾段底部弹出高转化行动胶囊条。',
-    refs: ['斜向滚动弹幕丝带', '横向流光转场', '悬浮行动胶囊', '短视频高转化片尾'],
+    dur: 10.0,
+    rest: 9.25,
+    summary: '爆款短视频片尾海报风：背景缓慢斜向滚动关键词丝带弹幕，点击私信后 1.0s 横向丝带扫屏切入图 2 完整输入关键词，尾段底部弹出高转化行动胶囊条。',
+    refs: ['斜向滚动弹幕丝带', '1.0s 横向流光转场', '防裁切关键词输入', '短视频高转化片尾'],
     beats: [
       { t: 0.0, label: '丝带弹幕与主页入场' },
-      { t: 2.3, label: '聚焦「私信」按键点击' },
-      { t: 4.5, label: '横向彩带扫屏切图2' },
-      { t: 6.4, label: '底部行动胶囊弹出' },
+      { t: 2.4, label: '聚焦「私信」按键点击' },
+      { t: 4.8, label: '1.0s 横向彩带扫屏切图2' },
+      { t: 6.1, label: '完整输入关键词并回复' },
+      { t: 8.6, label: '底部行动胶囊全景定格' },
     ],
     html: function (oa, pal) {
       var cfg = normCfg(oa);
@@ -13050,43 +13061,43 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
       r._inY = parseFloat(r._c2.style.top) + parseFloat(r._c2.style.height) * ipt.ny;
     },
     tick: function (r, t) {
-      r._rb1.style.transform = 'rotate(-6deg) translateX(' + (-t * 42).toFixed(1) + 'px)';
-      r._rb2.style.transform = 'rotate(-6deg) translateX(' + (t * 36 - 240).toFixed(1) + 'px)';
+      r._rb1.style.transform = 'rotate(-6deg) translateX(' + (-t * 36).toFixed(1) + 'px)';
+      r._rb2.style.transform = 'rotate(-6deg) translateX(' + (t * 30 - 240).toFixed(1) + 'px)';
 
-      var wp = seg(t, 4.42, 5.14, E.inOutQuart);
+      var wp = seg(t, 4.72, 5.74, E.inOutQuart);
       r._wipe.style.transform = 'translateX(' + lerp(-115, 115, wp).toFixed(1) + '%) skewX(-14deg)';
 
-      var show1 = t < 4.78;
+      var show1 = t < 5.24;
       r._cam1.style.display = show1 ? 'block' : 'none';
       if (show1) {
-        var pop1 = seg(t, 0.05, 0.78, E.outBack);
+        var pop1 = seg(t, 0.05, 0.95, E.outBack);
         r._c1.style.transform = 'translateY(' + lerp(44, 0, clamp(pop1, 0, 1.05)).toFixed(1) + 'px) scale(' + lerp(0.88, 1.0, clamp(pop1, 0, 1.04)).toFixed(4) + ')';
-        var d1 = seg(t, 2.20, 3.40, E.inOutQuart);
-        var z1 = lerp(1.0, 2.52, d1);
+        var d1 = seg(t, 2.35, 3.65, E.inOutQuart);
+        var z1 = lerp(1.0, 2.40, d1);
         setMgCam(r._cam1, (W * 0.5 - r._dmX) * (z1 - 1) * d1, (H * 0.5 - r._dmY) * (z1 - 1) * d1, z1);
 
-        var dip = Math.sin(inv(t, 3.96, 4.30) * Math.PI);
-        r._dmHot.style.opacity = seg(t, 2.75, 3.25, E.outCubic).toFixed(3);
+        var dip = Math.sin(inv(t, 4.22, 4.58) * Math.PI);
+        r._dmHot.style.opacity = seg(t, 2.95, 3.55, E.outCubic).toFixed(3);
         r._dmHot.style.transform = 'scale(' + (1 - dip * 0.09).toFixed(4) + ')';
-        var cm = seg(t, 3.25, 3.92, E.outQuart);
-        r._cur.style.opacity = seg(t, 3.15, 3.48, E.outCubic).toFixed(3);
+        var cm = seg(t, 3.48, 4.18, E.outQuart);
+        r._cur.style.opacity = seg(t, 3.38, 3.72, E.outCubic).toFixed(3);
         r._cur.style.transform = 'translate3d(' + lerp(68, 0, cm).toFixed(1) + 'px,' + lerp(50, 0, cm).toFixed(1) + 'px,0) scale(' + (1 - dip * 0.24).toFixed(3) + ')';
-        var rp = inv(t, 4.06, 4.60);
+        var rp = inv(t, 4.30, 4.94);
         r._rip1.style.opacity = (Math.sin(rp * Math.PI) * 0.94).toFixed(3);
         r._rip1.style.transform = 'scale(' + lerp(0.08, 1.08, E.outQuart(rp)).toFixed(3) + ')';
       }
 
-      var show2 = t >= 4.76;
+      var show2 = t >= 5.20;
       r._cam2.style.display = show2 ? 'block' : 'none';
       if (show2) {
-        var pull = seg(t, 6.26, 7.28, E.inOutQuart);
-        var z2 = lerp(2.08, 1.0, pull);
-        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.5 - r._inY) * (z2 - 1) * (1 - pull), z2);
-        tickChatSequence(r, r._cfg, t, 5.08, 5.98, 6.18);
+        var pull = seg(t, 7.55, 8.75, E.inOutQuart);
+        var z2 = lerp(1.66, 1.0, pull);
+        setMgCam(r._cam2, (W * 0.5 - r._inX) * (z2 - 1) * (1 - pull), (H * 0.52 - r._inY) * (z2 - 1) * (1 - pull), z2);
+        tickChatSequence(r, r._cfg, t, 5.90, 7.10, 7.45);
       }
 
-      var ctaP = seg(t, 6.62, 7.18, E.outBack);
-      r._cta.style.opacity = seg(t, 6.58, 6.92, E.outCubic).toFixed(3);
+      var ctaP = seg(t, 8.25, 8.90, E.outBack);
+      r._cta.style.opacity = seg(t, 8.20, 8.58, E.outCubic).toFixed(3);
       r._cta.style.transform = 'translateX(-50%) translateY(' + lerp(28, 0, clamp(ctaP, 0, 1.05)).toFixed(1) + 'px)';
     },
   };
@@ -14071,7 +14082,7 @@ body.render-mode .stage-box{width:100vw !important;height:100vh !important;borde
     if ($('brand-mark')) $('brand-mark').textContent = isOAMode() ? '13×' : (isImgMode() ? '20×' : '21×');
     if ($('brand-sub')) $('brand-sub').textContent = isOAMode() ? 'WECHAT OA' : (isImgMode() ? 'IMAGE MOTION' : 'WEB MOTION');
     if ($('gallery-title')) $('gallery-title').textContent = isOAMode() ? '13 套精选公众号回复模板（6 MG + 5 创意 + 2 线框）' : (isImgMode() ? '20 式精选图片动效（MG / 玻璃线框 / 叙事 / 创意）' : '21 式精选网页展示动效（含 5 式艺术先锋）');
-    if ($('stage-spec')) $('stage-spec').textContent = isOAMode() ? 'WECHAT OA TEMPLATE · 8.0s · 60fps · PRIVACY MASK' : (isImgMode() ? 'IMAGE MOTION · 60fps · ALPHA READY' : '2× PNG · 60fps · DOM DECONSTRUCT');
+    if ($('stage-spec')) $('stage-spec').textContent = isOAMode() ? 'WECHAT OA TEMPLATE · 10.0s · 60fps · PRIVACY MASK' : (isImgMode() ? 'IMAGE MOTION · 60fps · ALPHA READY' : '2× PNG · 60fps · DOM DECONSTRUCT');
     if ($('upload-trigger-btn')) $('upload-trigger-btn').textContent = isOAMode() ? '📁 替换图2回复' : '🖼 替换图片';
 
     state.groupFilter = isOAMode() ? state.oaGroupFilter : (isImgMode() ? state.imgGroupFilter : state.webGroupFilter);
